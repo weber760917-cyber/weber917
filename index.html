@@ -1074,8 +1074,8 @@ body { font-family: -apple-system, BlinkMacSystemFont, 'PingFang TC', 'Microsoft
 
   <!-- Banner -->
   <div style="background:linear-gradient(135deg,#1e1b4b,#4c1d95,#7c3aed);border-radius:14px;padding:16px 18px;margin-bottom:14px;color:white">
-    <div style="font-size:17px;font-weight:900">🔄 月月雙收輪轉策略</div>
-    <div style="font-size:12px;opacity:0.85;margin-top:4px">選2檔基金交替持有：A檔基金配息→轉換B檔基金→B檔基金配息→轉換A檔基金→A檔基金配息，每月領兩次息</div>
+    <div style="font-size:17px;font-weight:900">🔄 兩檔輪替領息試算</div>
+    <div style="font-size:12px;opacity:0.85;margin-top:4px">選2檔基金交替持有，逐次計算領回現金、換入單位與帳戶餘額。</div>
     <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">
       <div style="background:rgba(255,255,255,0.18);border-radius:16px;padding:3px 12px;font-size:11px">🟡 第2週 摩根（基準日約9日）</div>
       <div style="background:rgba(255,255,255,0.18);border-radius:16px;padding:3px 12px;font-size:11px">🟣 第3週 安聯（基準日約15日）</div>
@@ -1206,7 +1206,7 @@ body { font-family: -apple-system, BlinkMacSystemFont, 'PingFang TC', 'Microsoft
         <a href="https://www.moneydj.com/funddj/yp/wb05.djhtm?a=TLZF9" target="_blank" onclick="event.stopPropagation()" style="font-size:10px;color:#7c3aed;border:1px solid #7c3aed;border-radius:4px;padding:1px 6px;text-decoration:none">MoneyDJ ↗</a>
       </div>
       <div style="font-size:11px;color:var(--sub);margin-top:3px">
-        配息基準日約每月<b style="color:#7c3aed">15日</b>（第3週）　年化配息率 <b>9.09%</b>
+        配息基準日約每月<b style="color:#7c3aed">15日</b>（第3週）　參考每單位配息 <b>$0.07248</b>
       </div>
     </div>
     <div id="i2mo-aling" style="font-size:12px;font-weight:700;color:#7c3aed;white-space:nowrap;text-align:right"></div>
@@ -1215,18 +1215,18 @@ body { font-family: -apple-system, BlinkMacSystemFont, 'PingFang TC', 'Microsoft
     <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:10px">
       <div style="background:white;border-radius:7px;padding:7px 8px;font-size:11px">
         <div style="color:var(--sub);font-size:10px">最新淨值</div>
-        <div style="font-weight:700;color:#1f2937">$8.91 USD</div>
+        <div style="font-weight:700;color:#1f2937">$7.9965 USD（2026/12/22）</div>
       </div>
       <div style="background:white;border-radius:7px;padding:7px 8px;font-size:11px">
         <div style="color:var(--sub);font-size:10px">每單位配息</div>
-        <div style="font-weight:700;color:#7c3aed">$0.068</div>
+        <div style="font-weight:700;color:#7c3aed">$0.07248</div>
       </div>
       <div style="background:white;border-radius:7px;padding:7px 8px;font-size:11px">
         <div style="color:var(--sub);font-size:10px">每萬元月配</div>
-        <div style="font-weight:700;color:#7c3aed">≈76元</div>
+        <div style="font-weight:700;color:#7c3aed">≈91元</div>
       </div>
     </div>
-    <div style="font-size:11px;color:var(--sub);margin-bottom:10px">近4月配息（USD）：$0.068 ▸ $0.068 ▸ $0.068 ▸ $0.068</div>
+    <div style="font-size:11px;color:var(--sub);margin-bottom:10px">2026/10–12每單位配息：$0.07248（USD）</div>
     <div style="display:flex;align-items:center;gap:8px">
       <span style="font-size:11px;color:var(--sub);flex-shrink:0">配置</span>
       <input type="range" id="i2pct-aling" min="0" max="100" step="5" value="50" style="flex:1;accent-color:#7c3aed" oninput="calcIncome2()">
@@ -1290,7 +1290,7 @@ body { font-family: -apple-system, BlinkMacSystemFont, 'PingFang TC', 'Microsoft
         <a href="https://www.moneydj.com/funddj/yp/wb05.djhtm?a=ALBT8" target="_blank" onclick="event.stopPropagation()" style="font-size:10px;color:#dc2626;border:1px solid #dc2626;border-radius:4px;padding:1px 6px;text-decoration:none">MoneyDJ ↗</a>
       </div>
       <div style="font-size:11px;color:var(--sub);margin-top:3px">
-        配息基準日約每月<b style="color:#dc2626">29日</b>（第4週）　年化配息率 <b>12.95%</b>
+        配息基準日約每月<b style="color:#dc2626">29日</b>（第4週）　參考每單位配息 <b>$0.7155</b>
       </div>
     </div>
     <div id="i2mo-ab" style="font-size:12px;font-weight:700;color:#dc2626;white-space:nowrap;text-align:right"></div>
@@ -1299,18 +1299,18 @@ body { font-family: -apple-system, BlinkMacSystemFont, 'PingFang TC', 'Microsoft
     <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:10px">
       <div style="background:white;border-radius:7px;padding:7px 8px;font-size:11px">
         <div style="color:var(--sub);font-size:10px">最新淨值</div>
-        <div style="font-weight:700;color:#1f2937">$73.68 USD</div>
+        <div style="font-weight:700;color:#1f2937">$67.49 USD（2026/12/23）</div>
       </div>
       <div style="background:white;border-radius:7px;padding:7px 8px;font-size:11px">
         <div style="color:var(--sub);font-size:10px">每單位配息</div>
-        <div style="font-weight:700;color:#dc2626">$0.8322</div>
+        <div style="font-weight:700;color:#dc2626">$0.7155</div>
       </div>
       <div style="background:white;border-radius:7px;padding:7px 8px;font-size:11px">
         <div style="color:var(--sub);font-size:10px">每萬元月配</div>
-        <div style="font-weight:700;color:#dc2626">≈108元</div>
+        <div style="font-weight:700;color:#dc2626">≈106元</div>
       </div>
     </div>
-    <div style="font-size:11px;color:var(--sub);margin-bottom:10px">近4月配息（USD）：$0.8322 ▸ $0.8322 ▸ $0.8322 ▸ $0.8322</div>
+    <div style="font-size:11px;color:var(--sub);margin-bottom:10px">已公告2026/12該期起：$0.8322 → $0.7155（USD）</div>
     <div style="display:flex;align-items:center;gap:8px">
       <span style="font-size:11px;color:var(--sub);flex-shrink:0">配置</span>
       <input type="range" id="i2pct-ab" min="0" max="100" step="5" value="50" style="flex:1;accent-color:#dc2626" oninput="calcIncome2()">
@@ -1374,22 +1374,62 @@ body { font-family: -apple-system, BlinkMacSystemFont, 'PingFang TC', 'Microsoft
     </div>
   </div>
 
+<style>
+#rview-income2 .i2-input-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:10px 0}
+#rview-income2 .i2-input-grid label{font-size:12px;color:#374151;display:flex;flex-direction:column;gap:5px;min-width:0}
+#rview-income2 .i2-input-grid input{box-sizing:border-box;width:100%;min-width:0;border:1px solid #cbd5e1;border-radius:7px;padding:9px;font:inherit;background:white;color:#172033}
+#rview-income2 .i2-quote{padding:12px;background:#f8fafc;border-radius:9px;margin:10px 0}
+#rview-income2 small{color:#64748b;font-size:11px;line-height:1.7}
+#rview-income2 .i2-result-line{display:flex;justify-content:space-between;gap:12px;padding:9px 0;font-size:12px;border-bottom:1px solid #e2e8f0;flex-wrap:wrap}
+#rview-income2 .i2-step{font-size:12px;line-height:1.8;padding:10px;margin:8px 0;background:#f5f3ff;border-radius:8px}
+#rview-income2 .i2-table{border-collapse:collapse;width:100%;min-width:530px;font-size:11px}
+#rview-income2 .i2-table th,#rview-income2 .i2-table td{padding:9px 7px;border-bottom:1px solid #e2e8f0;text-align:right;vertical-align:top}
+#rview-income2 .i2-table th{background:#eef2ff;color:#3730a3}
+#rview-income2 .i2-table th:first-child,#rview-income2 .i2-table td:first-child{text-align:left}
+#rview-income2 .i2-kpi{background:#f0fdf4;border-radius:8px;padding:10px;min-width:0}
+#rview-income2 .i2-kpi span{display:block;font-size:10px;color:#475569}
+#rview-income2 .i2-kpi b{display:block;font-size:15px;color:#166534;margin-top:5px;overflow-wrap:anywhere}
+#rview-income2 .i2-note{font-size:12px;line-height:1.8;padding:10px 12px;background:#eff6ff;color:#1e40af;border-radius:8px;margin:10px 0}
+@media(max-width:420px){#rview-income2 .i2-input-grid{gap:8px}#rview-income2 .i2-input-grid label{font-size:11px}}
+</style>
+<div class="card" id="i2-model-controls" style="margin-bottom:12px;border:1.5px solid #8b5cf6" data-income2-version="income2-units-20261224-v1">
+  <div class="card-head"><div class="card-title">逐次換倉：配息與本金一起算</div></div>
+  <div class="card-body">
+    <div class="i2-note">第一檔配息 → 扣除息後贖回 → 依第二檔買入淨值重算單位 → 第二檔配息 → 換回第一檔。領出的現金會從基金淨值扣除。</div>
+    <div class="i2-input-grid">
+      <label>實際可輪替金額（台幣）<input id="i2-active-capital" type="number" min="0.01" step="any" placeholder="留白使用上方已配置本金" oninput="calcIncome2()"></label>
+      <label>起始美元／台幣匯率<input id="i2-fx" type="number" min="0.0001" step="0.01" value="33.05" oninput="calcIncome2()"></label>
+      <label>年含息報酬假設（%）<input id="i2-total-return" type="number" min="-99" max="500" step="0.5" value="0" oninput="calcIncome2()"></label>
+      <label>每次轉換費率（%）<input id="i2-switch-fee" type="number" min="0" max="50" step="0.01" value="0" oninput="calcIncome2()"></label>
+      <label>每月保單費率（%）<input id="i2-policy-fee" type="number" min="0" max="50" step="0.01" value="0" oninput="calcIncome2()"></label>
+      <label>每月固定保單費（台幣）<input id="i2-fixed-fee" type="number" min="0" step="1" value="0" oninput="calcIncome2()"></label>
+      <label>第一檔每輪持有天數<input id="i2-hold-days" type="number" min="1" max="29" value="15" oninput="calcIncome2()"></label>
+      <label>美元匯率每年變化（%）<input id="i2-fx-change" type="number" min="-99" max="500" step="0.5" value="0" oninput="calcIncome2()"></label>
+      <label>每單位配息每年調整（%）<input id="i2-div-change" type="number" min="-99" max="500" step="0.5" value="0" oninput="calcIncome2()"></label>
+    </div>
+    <small>含息報酬假設已包含基金內扣費用，保單及轉換費用另填。0%代表本次未假設投資增益；費用填0代表尚未計入。每輪以30天估算，第二檔持有剩餘天數。請確認轉換計價日能取得兩次配息資格。</small>
+    <div id="i2-price-inputs"></div>
+    <div class="i2-note">聯博AP美元級別：自2026年12月該期配息起，每單位由0.8322調整為0.7155美元，預計2027年1月初發放。<a href="https://www.firstlife.com.tw/FirstWeb/file/DOCUMENT/11531" target="_blank" rel="noopener noreferrer">配息調整公告</a>。<br>參考價格：<a href="https://tcbbank.moneydj.com/w/wb/wb902.djhtm?a=ALBT8-072I" target="_blank" rel="noopener noreferrer">聯博2026/12/23淨值</a>；<a href="https://funds.cmoney.tw/funds/allianz-income-and-growth/LU2023250330" target="_blank" rel="noopener noreferrer">安聯配息紀錄</a>。參考價格供起算，實際交易以平台計價為準。</div>
+    <div id="i2-model-status" role="status" aria-live="polite" style="font-size:12px;color:#5b21b6;font-weight:700;margin-top:10px"></div>
+  </div>
+</div>
+
   <!-- 試算結果 -->
-  <div class="card" style="margin-bottom:10px">
+  <div class="card" id="i2-results-card" style="margin-bottom:10px">
     <div class="card-head"><div class="card-title">💰 月配息試算</div></div>
     <div class="card-body">
       <div id="i2-res-rows" style="margin-bottom:12px"></div>
       <div style="background:linear-gradient(135deg,#ecfdf5,#d1fae5);border-radius:10px;padding:12px;display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
         <div>
-          <div style="font-size:12px;color:#065f46;font-weight:600">💵 合計每月配息（標準）</div>
-          <div style="font-size:10px;color:#6ee7b7">USD/TWD＝32 換算</div>
+          <div style="font-size:12px;color:#065f46;font-weight:600">💵 首輪配息（分別持有）</div>
+          <div id="i2-fx-label" style="font-size:10px;color:#047857">依下方匯率假設換算</div>
         </div>
         <div id="inc2-totmo" style="font-size:24px;font-weight:900;color:#064e3b">—</div>
       </div>
       <div style="background:linear-gradient(135deg,#fdf4ff,#f3e8ff);border-radius:10px;padding:12px;display:flex;justify-content:space-between;align-items:center">
         <div>
-          <div style="font-size:12px;color:#6b21a8;font-weight:600">🔄 輪轉策略月配息（2倍效果）</div>
-          <div style="font-size:10px;color:#a855f7">同一本金輪流吃兩檔配息率</div>
+          <div style="font-size:12px;color:#6b21a8;font-weight:600">🔄 首輪配息（全額輪替）</div>
+          <div style="font-size:10px;color:#a855f7">先除息扣回淨值，再依剩餘金額換入</div>
         </div>
         <div id="inc2-rotmo" style="font-size:24px;font-weight:900;color:#6b21a8">—</div>
       </div>
@@ -1397,10 +1437,10 @@ body { font-family: -apple-system, BlinkMacSystemFont, 'PingFang TC', 'Microsoft
   </div>
 
   <!-- 輪轉流程 -->
-  <div class="card" style="margin-bottom:10px">
+  <div class="card" id="i2-flow-card" style="margin-bottom:10px">
     <div class="card-head"><div class="card-title">🔄 輪轉提領策略說明</div></div>
     <div class="card-body">
-      <div style="font-size:11px;color:var(--sub);margin-bottom:12px">選2檔不同基準日的基金，以全額本金輪流持有，每月各領一次配息後贖回轉入另一檔。</div>
+      <div style="font-size:11px;color:var(--sub);margin-bottom:12px">假設兩次均取得配息資格。以下依每次除息後的贖回金額與下一檔淨值，重新計算單位數；非實際成交紀錄。</div>
       <div id="i2-rot-flow" style="margin-bottom:12px"></div>
       <div style="border:1px solid var(--border);border-radius:10px;overflow:hidden">
         <div style="background:var(--border);display:grid;grid-template-columns:1fr 60px 1fr 1fr;padding:7px 10px;font-size:11px;font-weight:700;text-align:center">
@@ -1411,325 +1451,12 @@ body { font-family: -apple-system, BlinkMacSystemFont, 'PingFang TC', 'Microsoft
     </div>
   </div>
 
-  <!-- 組合推薦＋策略 -->
-  <div class="card" style="margin-bottom:10px;border:1.5px solid #8b5cf6">
-    <div class="card-head" style="background:linear-gradient(90deg,#f5f3ff,#eff6ff)">
-      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:4px">
-        <div>
-          <div class="card-title" style="color:#5b21b6">🎯 輪轉組合推薦＋操作策略</div>
-          <div style="font-size:9px;color:#7c3aed;margin-top:2px">選擇組合 → 自動套用基金 → 查看SOP → 執行回測</div>
-        </div>
-        <div id="combo-sel-badge" style="font-size:9px;font-weight:700;color:#5b21b6;background:#ede9fe;padding:2px 10px;border-radius:12px;white-space:nowrap">未選擇組合</div>
-      </div>
-    </div>
-    <div class="card-body" style="padding:10px">
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px" id="combo-grid"></div>
-      <div id="combo-sop-wrap" style="display:none;margin-top:10px;border-top:1px solid #e5e7eb;padding-top:10px">
-        <div id="combo-sop-content"></div>
-        <div style="text-align:center;margin-top:10px">
-          <button onclick="(function(){if(window.runDynBT){var bd=document.getElementById('i2-bt-body');if(bd)bd.style.display='block';window.runDynBT();setTimeout(function(){var el=document.getElementById('dynbt-kpi');if(el)el.scrollIntoView({behavior:'smooth'});},350);}})();return false"
-            style="font-size:11px;font-weight:700;color:white;background:#4338ca;border:none;border-radius:8px;padding:6px 22px;cursor:pointer">▶ 依此組合執行回測</button>
-        </div>
-      </div>
-    </div>
-  </div>
-  <script>
-  (function(){
-    var COMBOS=[
-      {id:'jpm-aling-pima2',title:'三檔均衡首選',emoji:'🏆',funds:['jpm','aling','pima2'],
-       divAvg:'29.0',capAvg:'-1.3',spacing:'9 / 15 / 28 日',
-       desc:'三週均勻配息，週期分散最完整，本金波動最低，最適合長期穩健領息',
-       color:'#7c3aed',bg:'#f5f3ff',badge:'#ede9fe',rec:true},
-      {id:'jpm-pima2',title:'最穩定雙檔',emoji:'💎',funds:['jpm','pima2'],
-       divAvg:'19.9',capAvg:'-1.0',spacing:'9 / 28 日（上下旬）',
-       desc:'本金跌幅預估最小的雙檔組合，保守型優先；配息間距達19天，操作寬裕',
-       color:'#0369a1',bg:'#eff6ff',badge:'#dbeafe',rec:false},
-      {id:'aling-pima2',title:'TLZF9×PIMA2',emoji:'🔄',funds:['aling','pima2'],
-       divAvg:'18.0',capAvg:'-1.5',spacing:'15 / 28 日（中下旬）',
-       desc:'本站5年回測組合，有 MoneyDJ 實際NAV數據支撐，可對比圖表驗證',
-       color:'#059669',bg:'#f0fdf4',badge:'#d1fae5',rec:false},
-      {id:'aling-ab',title:'高息雙檔',emoji:'💰',funds:['aling','ab'],
-       divAvg:'22.6',capAvg:'-2.0',spacing:'15 / 29 日（中下旬）',
-       desc:'年化配息率最高，適合積極追求現金流；本金波動略大，需留意NAV趨勢',
-       color:'#dc2626',bg:'#fff1f2',badge:'#fee2e2',rec:false}
-    ];
-    var FALLBACK_NAMES={jpm:'摩根多重',aling:'安聯AMg7',pima2:'品浩平衡',ab:'聯博AP',mg:'M&G入息',blk:'貝萊德環球',brwt:'貝萊德科技'};
-    var FALLBACK_COLORS={jpm:'#d97706',aling:'#7c3aed',pima2:'#059669',ab:'#dc2626',mg:'#0369a1',blk:'#6366f1',brwt:'#0ea5e9'};
-    var FALLBACK_DAYS={jpm:9,aling:15,pima2:28,ab:29,mg:19,blk:30,brwt:30};
-    function gName(id){return(window.I2_NAMES&&window.I2_NAMES[id])||FALLBACK_NAMES[id]||id;}
-    function gColor(id){return(window.I2_FUNDS&&window.I2_FUNDS[id]&&window.I2_FUNDS[id].col)||FALLBACK_COLORS[id]||'#888';}
-    function gDay(id){return(window.I2_FUNDS&&window.I2_FUNDS[id]&&window.I2_FUNDS[id].payDay)||FALLBACK_DAYS[id]||0;}
-    function renderCombos(){
-      var grid=document.getElementById('combo-grid');
-      if(!grid)return;
-      grid.innerHTML=COMBOS.map(function(c){
-        return '<div style="border:2px solid '+c.color+';border-radius:10px;padding:9px;background:'+c.bg+'" id="combo-card-'+c.id+'">'
-          +'<div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:3px">'
-          +'<div style="font-size:10px;font-weight:800;color:'+c.color+'">'+c.emoji+' '+c.title+'</div>'
-          +(c.rec?'<span style="font-size:7px;background:'+c.color+';color:#fff;padding:1px 5px;border-radius:8px;white-space:nowrap">推薦</span>':'')
-          +'</div>'
-          +'<div style="font-size:10px;font-weight:700;color:#1a1a1a;margin-bottom:5px">'+c.funds.map(gName).join(' × ')+'</div>'
-          +'<div style="display:grid;grid-template-columns:1fr 1fr;gap:3px;font-size:9px;margin-bottom:5px">'
-          +'<div style="background:'+c.badge+';border-radius:5px;padding:3px 6px"><div style="color:#6b7280">輪轉年化配息</div><div style="font-weight:800;color:'+c.color+'">~'+c.divAvg+'%</div></div>'
-          +'<div style="background:'+c.badge+';border-radius:5px;padding:3px 6px"><div style="color:#6b7280">本金±</div><div style="font-weight:800;color:'+(parseFloat(c.capAvg)>=0?'#059669':'#dc2626')+'">'+c.capAvg+'%/年</div></div>'
-          +'</div>'
-          +'<div style="font-size:8px;color:#6b7280;margin-bottom:5px">📅 '+c.spacing+'</div>'
-          +'<div style="font-size:8px;color:#374151;line-height:1.5;margin-bottom:8px">'+c.desc+'</div>'
-          +'<button onclick="window._applyCombo(\''+c.id+'\')" style="font-size:9px;font-weight:700;color:white;background:'+c.color+';border:none;border-radius:6px;padding:4px 0;cursor:pointer;width:100%">✓ 套用此組合</button>'
-          +'</div>';
-      }).join('');
-    }
-    function getSOP(comboId){
-      var combo=COMBOS.filter(function(c){return c.id===comboId;})[0];
-      if(!combo)return'';
-      var fds=combo.funds.map(function(id){return{id:id,name:gName(id),day:gDay(id),color:gColor(id)};});
-      fds.sort(function(a,b){return a.day-b.day;});
-      var stepsHtml=fds.map(function(fd,i){
-        var next=fds[(i+1)%fds.length];
-        return '<div style="display:flex;gap:8px;margin-bottom:8px">'
-          +'<div style="display:flex;flex-direction:column;align-items:center;flex-shrink:0">'
-          +'<div style="width:26px;height:26px;border-radius:50%;background:'+fd.color+';color:#fff;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:800">'+(i+1)+'</div>'
-          +(i<fds.length-1?'<div style="width:2px;min-height:20px;flex:1;background:#e5e7eb;margin:3px 0"></div>':'')
-          +'</div>'
-          +'<div style="flex:1;padding-bottom:4px">'
-          +'<div style="font-size:10px;font-weight:800;color:'+fd.color+';margin-bottom:2px">每月 '+fd.day+' 日 ─ <span style="font-weight:700">'+fd.name+'</span> 配息</div>'
-          +'<div style="font-size:9px;color:#374151;line-height:1.9">'
-          +'<b>T+0</b>：除息日，配息單位數到帳<br>'
-          +'<b>T+2</b>（'+fd.day+'日後2天）：確認配息現金入帳<br>'
-          +'<b>T+3</b>：贖回 <span style="color:'+fd.color+';font-weight:700">'+fd.name+'</span> → 當日申購 <span style="color:'+next.color+';font-weight:700">'+next.name+'</span>'
-          +'</div></div></div>';
-      }).join('');
-      return '<div style="font-size:11px;font-weight:800;color:#5b21b6;margin-bottom:10px">'+combo.emoji+' '+combo.title+' 操作SOP（每月循環）</div>'
-        +stepsHtml
-        +'<div style="background:#fef9c3;border:1px solid #fde047;border-radius:8px;padding:9px;margin-top:2px;font-size:9px;color:#713f12;line-height:1.9">'
-        +'<b>🔑 關鍵守則</b><br>'
-        +'① 等 <b>T+2</b> 配息現金入帳後，<b>T+3</b> 才執行轉換（避免配息被沖銷）<br>'
-        +'② <b>避免週五</b>下單 ─ T+3 落週一，空窗兩天本金曝險<br>'
-        +'③ 本金跌超 <b>5%</b> 時暫停輪轉，持有等待回穩<br>'
-        +'④ <b>先申購新基金，確認成功後再贖回舊基金</b>（避免空倉）<br>'
-        +'⑤ 每筆轉換完成後，記錄入帳金額以對比下月是否有異常<br>'
-        +'⑥ <b>建議轉換時機：週一～三上午</b>，T+3 可在同週內完成；避開 Fed 利率決議、美國 CPI 公布當日（NAV 劇烈波動，不利進出）'
-        +'</div>';
-    }
-    window._applyCombo=function(comboId){
-      var combo=COMBOS.filter(function(c){return c.id===comboId;})[0];
-      if(!combo)return;
-      COMBOS.forEach(function(c){
-        var el=document.getElementById('combo-card-'+c.id);
-        if(el){el.style.boxShadow=c.id===comboId?'0 0 0 3px '+combo.color:'none';el.style.opacity=c.id===comboId?'1':'0.55';}
-      });
-      var badge=document.getElementById('combo-sel-badge');
-      if(badge){badge.textContent=combo.emoji+' '+combo.title;badge.style.background=combo.bg;badge.style.color=combo.color;badge.style.border='1px solid '+combo.color;}
-      if(window.I2_IDS&&window._i2ApplyChk){
-        var eachPct=Math.floor(100/combo.funds.length);
-        window.I2_IDS.forEach(function(id){
-          var chk=combo.funds.indexOf(id)>=0;
-          if(window._i2Chk)window._i2Chk[id]=chk;
-          window._i2ApplyChk(id,chk);
-          // 同步更新配置滑桿：選中的基金平分100%，未選中歸零
-          var pct=chk?eachPct:0;
-          var sl=document.getElementById('i2pct-'+id);
-          var ll=document.getElementById('i2pctlbl-'+id);
-          if(sl)sl.value=pct;
-          if(ll)ll.textContent=pct+'%';
-        });
-        if(window.calcIncome2)window.calcIncome2();
-      }
-      var w=document.getElementById('combo-sop-wrap'),cc=document.getElementById('combo-sop-content');
-      if(w&&cc){cc.innerHTML=getSOP(comboId);w.style.display='block';}
-    };
-    if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',renderCombos);}
-    else{setTimeout(renderCombos,50);}
-  })();
-  </script>
 
-  <!-- 歷史回測（動態） -->
-  <div class="card" style="margin-bottom:10px;border:1.5px solid #6366f1">
-    <div class="card-head" style="background:#eef2ff">
-      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px">
-        <div>
-          <div class="card-title" style="color:#4338ca">📊 輪轉回測（依選取基金）</div>
-          <div id="dynbt-sub" style="font-size:10px;color:#6366f1;margin-top:2px">請先勾選基金，再點「執行回測」</div>
-        </div>
-        <button onclick="runDynBT()" style="font-size:11px;font-weight:700;color:white;background:#4338ca;border:none;border-radius:8px;padding:5px 12px;cursor:pointer;flex-shrink:0">▶ 執行回測</button>
-      </div>
-    </div>
-    <div id="i2-bt-body" class="card-body" style="display:none;padding:10px">
-      <div id="dynbt-kpi" style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:10px"></div>
-      <div id="dynbt-tbl" style="overflow-x:auto"></div>
-      <div id="dynbt-note" style="font-size:9px;color:var(--sub);margin-top:8px;line-height:1.5"></div>
-    </div>
-  </div>
-  <script>
-  // 2024：依市場走勢估算（est:1）；2025/01–2026/06：MoneyDJ 實際除息數據
-  window.BT_NAV_RAW = [
-    {month:'2024/01',a_nav:9.10, a_div:0.069,b_nav:84.50,b_div:0.8322,est:1},
-    {month:'2024/02',a_nav:9.18, a_div:0.069,b_nav:84.20,b_div:0.8322,est:1},
-    {month:'2024/03',a_nav:9.25, a_div:0.069,b_nav:83.50,b_div:0.8322,est:1},
-    {month:'2024/04',a_nav:9.08, a_div:0.069,b_nav:82.30,b_div:0.8322,est:1},
-    {month:'2024/05',a_nav:9.20, a_div:0.069,b_nav:83.80,b_div:0.8322,est:1},
-    {month:'2024/06',a_nav:9.28, a_div:0.069,b_nav:84.60,b_div:0.8322,est:1},
-    {month:'2024/07',a_nav:9.35, a_div:0.069,b_nav:85.80,b_div:0.8322,est:1},
-    {month:'2024/08',a_nav:9.30, a_div:0.069,b_nav:86.20,b_div:0.8322,est:1},
-    {month:'2024/09',a_nav:9.22, a_div:0.069,b_nav:85.50,b_div:0.8322,est:1},
-    {month:'2024/10',a_nav:9.05, a_div:0.069,b_nav:83.50,b_div:0.8322,est:1},
-    {month:'2024/11',a_nav:8.98, a_div:0.069,b_nav:82.80,b_div:0.8322,est:1},
-    {month:'2024/12',a_nav:8.78, a_div:0.069,b_nav:82.00,b_div:0.8322,est:1},
-    {month:'2025/01',a_nav:8.643,a_div:0.069,b_nav:81.19,b_div:0.8322},
-    {month:'2025/02',a_nav:8.856,a_div:0.069,b_nav:75.199,b_div:0.8322},
-    {month:'2025/03',a_nav:8.347,a_div:0.069,b_nav:69.689,b_div:0.8322},
-    {month:'2025/04',a_nav:8.087,a_div:0.068,b_nav:69.933,b_div:0.8322},
-    {month:'2025/05',a_nav:8.482,a_div:0.068,b_nav:74.749,b_div:0.8322},
-    {month:'2025/06',a_nav:8.482,a_div:0.068,b_nav:78.448,b_div:0.8322},
-    {month:'2025/07',a_nav:8.644,a_div:0.068,b_nav:79.132,b_div:0.8322},
-    {month:'2025/08',a_nav:8.718,a_div:0.068,b_nav:79.51,b_div:0.8322},
-    {month:'2025/09',a_nav:8.793,a_div:0.068,b_nav:79.573,b_div:0.8322},
-    {month:'2025/10',a_nav:8.709,a_div:0.06822,b_nav:80.083,b_div:0.8322},
-    {month:'2025/11',a_nav:8.718,a_div:0.06822,b_nav:79.006,b_div:0.8322},
-    {month:'2025/12',a_nav:8.803,a_div:0.06822,b_nav:78.08,b_div:0.8322},
-    {month:'2026/01',a_nav:8.803,a_div:0.06822,b_nav:76.701,b_div:0.8322},
-    {month:'2026/02',a_nav:8.727,a_div:0.06822,b_nav:73.755,b_div:0.8322},
-    {month:'2026/03',a_nav:8.501,a_div:0.06822,b_nav:65.442,b_div:0.8322},
-    {month:'2026/04',a_nav:8.713,a_div:0.06796,b_nav:74.47,b_div:0.8322},
-    {month:'2026/05',a_nav:9.041,a_div:0.06796,b_nav:77.115,b_div:0.8322},
-    {month:'2026/06',a_nav:8.972,a_div:0.06796,b_nav:73.7,b_div:0.8322}
-  ];
-
-  function runDynBT() {
-    var P = _i2P || 0;
-    if (!P) { alert('請先設定本金'); return; }
-    var sel = I2_IDS.filter(function(id){ return _i2Chk[id]; });
-    if (sel.length < 2) { alert('請先勾選至少 2 檔基金'); return; }
-
-    // 若只選安聯+聯博 → 用MoneyDJ真實歷史數據
-    var useReal = sel.length === 2 && _i2Chk['aling'] && _i2Chk['ab'] && window.BT_NAV_RAW;
-
-    var capital = P, totalDiv = 0, tableRows = '';
-    function fmt(v) { return Math.round(v).toLocaleString(); }
-    function fmtW(v) { return (v/10000).toFixed(1)+'萬'; }
-
-    if (useReal) {
-      // ── 真實數據路徑 ──
-      // 原理：配息 與 本金漲跌 完全分離
-      //   配息 = capital × (div/nav)          ← 現金收入，獨立
-      //   本金 = capital × (nav_下月/nav_本月)^0.5  ← NAV漲跌（每檔持有≈2週取平方根）
-      var raw = window.BT_NAV_RAW;
-      raw.forEach(function(r, mi) {
-        var next = raw[mi+1];
-        var bg = mi%2===0 ? '' : 'background:#f8f9ff';
-
-        // 配息（獨立，不動本金）
-        var da = capital * r.a_div / r.a_nav;
-        var db = capital * r.b_div / r.b_nav;
-        var mDiv = da + db;
-        totalDiv += mDiv;
-
-        // 本金漲跌：依下月NAV vs 本月NAV，各持約2週 → 取^0.5
-        var pr_a = next ? Math.pow(next.a_nav / r.a_nav, 0.5) : 1.0;
-        var pr_b = next ? Math.pow(next.b_nav / r.b_nav, 0.5) : 1.0;
-        var newCap = capital * pr_a * pr_b;
-        var capChg = newCap - capital;
-
-        // 顯示：NAV月變動%
-        var nc_a = next ? ((next.a_nav/r.a_nav-1)*100).toFixed(1) : '0.0';
-        var nc_b = next ? ((next.b_nav/r.b_nav-1)*100).toFixed(1) : '0.0';
-        var ca_col = parseFloat(nc_a)>=0?'#16a34a':'#dc2626';
-        var cb_col = parseFloat(nc_b)>=0?'#16a34a':'#dc2626';
-
-        capital = newCap;
-
-        tableRows += '<tr style="'+bg+'">'
-          +'<td style="padding:4px 5px;font-weight:700;color:#4338ca;font-size:11px;white-space:nowrap">'+r.month+(r.est?' <span style="font-size:8px;background:#fef9c3;color:#92400e;padding:0 3px;border-radius:3px">估</span>':'')+'</td>'
-          +'<td style="padding:4px 5px;font-size:10px">'
-            +'<span style="color:#7c3aed;font-weight:700">安聯</span>'
-            +' 配息+'+fmt(da)
-            +'<span style="font-size:9px;color:'+ca_col+'"> NAV'+(parseFloat(nc_a)>=0?'+':'')+nc_a+'%</span>'
-            +'　<span style="color:#dc2626;font-weight:700">聯博</span>'
-            +' 配息+'+fmt(db)
-            +'<span style="font-size:9px;color:'+cb_col+'"> NAV'+(parseFloat(nc_b)>=0?'+':'')+nc_b+'%</span>'
-          +'</td>'
-          +'<td style="padding:4px 5px;text-align:right;font-weight:800;color:#16a34a">+'+fmt(mDiv)+'</td>'
-          +'<td style="padding:4px 5px;text-align:right;font-size:10px;color:'+(capChg>=0?'#16a34a':'#dc2626')+'">'+(capChg>=0?'▲':'▼')+fmt(Math.abs(capChg))+'</td>'
-          +'<td style="padding:4px 5px;text-align:right;font-size:10px;color:#1e40af">'+fmt(capital)+'</td>'
-          +'</tr>';
-      });
-    } else {
-      // ── 理論模型路徑（18個月）──
-      // 配息 = capital × divRate/12/100   （獨立，不動本金）
-      // 本金 = capital × (1+capRate/100)^holdFrac  （純NAV漲跌）
-      var holdFrac = 1/(12*sel.length);
-      var _now = new Date();
-      var totalMoT = (_now.getFullYear()-2024)*12+(_now.getMonth()+1);
-      var y = 2024, m = 1;
-      for (var mo=0; mo<totalMoT; mo++) {
-        var ym = y+'/'+('0'+m).slice(-2);
-        var bg = mo%2===0 ? '' : 'background:#f8f9ff';
-        var moCapStart = capital, mDiv = 0, fundDetails = '';
-        sel.forEach(function(id) {
-          var f = I2_FUNDS[id];
-          var divInc = capital * f.divRate/100/12;          // 配息（獨立）
-          var capChg = capital * (Math.pow(1+f.capRate/100, holdFrac)-1); // 本金漲跌
-          mDiv += divInc; totalDiv += divInc;
-          fundDetails += '<span style="color:'+f.col+';font-weight:700">'+I2_NAMES[id]+'</span>'
-            +' 配息+'+fmt(divInc)
-            +'<span style="font-size:9px;color:'+(capChg>=0?'#16a34a':'#dc2626')+'"> 本金'+(capChg>=0?'▲':'▼')+fmt(Math.abs(capChg))+'</span>　';
-          capital += capChg;
-        });
-        var moCapChg = capital-moCapStart;
-        tableRows += '<tr style="'+bg+'">'
-          +'<td style="padding:4px 5px;font-weight:700;color:#4338ca;font-size:11px;white-space:nowrap">'+ym+'</td>'
-          +'<td style="padding:4px 5px;font-size:10px">'+fundDetails+'</td>'
-          +'<td style="padding:4px 5px;text-align:right;font-weight:800;color:#16a34a">+'+fmt(mDiv)+'</td>'
-          +'<td style="padding:4px 5px;text-align:right;font-size:10px;color:'+(moCapChg>=0?'#16a34a':'#dc2626')+'">'+(moCapChg>=0?'▲':'▼')+fmt(Math.abs(moCapChg))+'</td>'
-          +'<td style="padding:4px 5px;text-align:right;font-size:10px;color:#1e40af">'+fmt(capital)+'</td>'
-          +'</tr>';
-        if (++m>12){m=1;y++;}
-      }
-    }
-
-    var nMo = useReal ? window.BT_NAV_RAW.length : (function(){var n=new Date();return(n.getFullYear()-2024)*12+(n.getMonth()+1);})();
-    var avgMo = totalDiv/nMo;
-    var capChgTot = capital-P;
-    var capSign = capChgTot>=0?'+':'';
-    var capCol = capChgTot>=0?'#16a34a':'#dc2626';
-    var capPct = (capChgTot/P*100).toFixed(1);
-
-    document.getElementById('dynbt-kpi').innerHTML =
-      '<div style="background:#f0fdf4;border-radius:8px;padding:8px;text-align:center">'
-      +'<div style="font-size:9px;color:#166534;font-weight:700">月均配息</div>'
-      +'<div style="font-size:15px;font-weight:800;color:#16a34a">'+fmtW(avgMo)+'</div>'
-      +'<div style="font-size:9px;color:#166534">'+nMo+'個月平均</div></div>'
-      +'<div style="background:#fff7ed;border-radius:8px;padding:8px;text-align:center">'
-      +'<div style="font-size:9px;color:#c2410c;font-weight:700">最終本金</div>'
-      +'<div style="font-size:15px;font-weight:800;color:#ea580c">'+fmtW(capital)+'</div>'
-      +'<div style="font-size:9px;color:'+capCol+'">'+capSign+Math.round(capChgTot/10000)+'萬 ('+capSign+capPct+'%)</div></div>'
-      +'<div style="background:#eff6ff;border-radius:8px;padding:8px;text-align:center">'
-      +'<div style="font-size:9px;color:#1e40af;font-weight:700">累計配息</div>'
-      +'<div style="font-size:15px;font-weight:800;color:#2563eb">'+fmtW(totalDiv)+'</div>'
-      +'<div style="font-size:9px;color:#1e40af">總財富 '+fmtW(capital+totalDiv)+'</div></div>';
-
-    document.getElementById('dynbt-tbl').innerHTML =
-      '<table style="width:100%;border-collapse:collapse;font-size:10px">'
-      +'<thead><tr style="background:#eef2ff;color:#3730a3;font-weight:700">'
-      +'<td style="padding:5px;border-bottom:1px solid #c7d2fe">月份</td>'
-      +'<td style="padding:5px;border-bottom:1px solid #c7d2fe">各基金配息明細</td>'
-      +'<td style="padding:5px;border-bottom:1px solid #c7d2fe;text-align:right">月配息</td>'
-      +'<td style="padding:5px;border-bottom:1px solid #c7d2fe;text-align:right">本金±</td>'
-      +'<td style="padding:5px;border-bottom:1px solid #c7d2fe;text-align:right">剩餘本金</td>'
-      +'</tr></thead><tbody>'+tableRows+'</tbody></table>';
-
-    document.getElementById('dynbt-note').innerHTML = useReal
-      ? '✅ 2025/01–2026/06：MoneyDJ 實際除息數據｜2024/01–12：依市場走勢估算（表格標示「估」）｜假設無T+3空窗、匯率32固定。'
-      : '⚠️ 理論模型（2024/01 至今）：以各基金年化配息率與本金漲跌率估算，非真實歷史數據。';
-
-    document.getElementById('dynbt-sub').textContent =
-      (useReal ? '✅ MoneyDJ 實際數據　' : '📐 理論模型　')
-      + sel.map(function(id){return I2_NAMES[id];}).join(' × ')
-      + '｜本金 '+(P/10000).toFixed(0)+'萬';
-
-    document.getElementById('i2-bt-body').style.display = 'block';
-  }
-  </script>
+<div class="card" id="i2-monthly-card" style="margin:12px 0;border:1.5px solid #6366f1">
+  <div class="card-head"><div class="card-title">未來12輪逐次換倉試算</div><div id="dynbt-sub" style="font-size:11px;color:#6366f1;margin:6px 0">依輸入假設試算</div></div>
+  <div class="card-body"><button type="button" onclick="runDynBT()" style="padding:8px 16px;background:#4338ca;color:white;border:0;border-radius:7px;cursor:pointer">查看每輪單位數與領回</button>
+  <div id="i2-bt-body" style="display:none;margin-top:10px"><div id="dynbt-kpi" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:12px"></div><div id="dynbt-tbl" style="overflow-x:auto;max-height:460px"></div><div id="dynbt-note" style="font-size:11px;line-height:1.8;color:#64748b;margin-top:10px"></div></div></div>
+</div>
 
   <!-- 風險提示 -->
   <div class="card" style="margin-bottom:10px;border:1.5px solid #fca5a5">
@@ -1745,15 +1472,15 @@ body { font-family: -apple-system, BlinkMacSystemFont, 'PingFang TC', 'Microsoft
         </div>
         <div style="background:#fff7ed;border-radius:8px;padding:9px 12px;border-left:3px solid #f97316">
           <div style="font-weight:700;color:#c2410c;margin-bottom:2px">⏳ 贖回空窗期</div>
-          贖回後資金入帳需 T+3～5 工作天，這段期間閒置不生息。若下一檔除息日落在空窗期內，可能直接錯過當月配息。
+          轉換計價與入帳時間依保單或平台條款而異。須以實際生效日確認能否取得下一檔配息資格；本情境尚未扣除作業空窗。
         </div>
         <div style="background:#fffbeb;border-radius:8px;padding:9px 12px;border-left:3px solid #eab308">
           <div style="font-weight:700;color:#854d0e;margin-bottom:2px">💱 匯率風險</div>
-          基金以 USD 計價，台幣升值時換回的金額縮水。美元每跌 1%，相當於當月配息打九折。
+          基金以 USD 計價，台幣升值時換回的金額縮水。美元對台幣匯率下降1%，同額美元配息換得的台幣約減少1%。
         </div>
         <div style="background:#f0fdf4;border-radius:8px;padding:9px 12px;border-left:3px solid #16a34a">
           <div style="font-weight:700;color:#166534;margin-bottom:2px">🪨 資本侵蝕（長期）</div>
-          各基金 NAV 長期緩跌（capRate），部分配息來自本金。20 年後本金可能剩 60～80%，侵蝕速度因基金而異。
+          配息超過持有期間投資增益與費用後的餘額時，帳戶價值會下降。剩餘金額與配息能維持多久，依下方逐次換倉模型計算。
         </div>
         <div style="background:#f5f3ff;border-radius:8px;padding:9px 12px;border-left:3px solid #7c3aed">
           <div style="font-weight:700;color:#5b21b6;margin-bottom:2px">✂️ 配息調降風險</div>
@@ -1764,52 +1491,51 @@ body { font-family: -apple-system, BlinkMacSystemFont, 'PingFang TC', 'Microsoft
   </div>
 
   <!-- 5/10/20年 -->
-  <div class="card">
+  <div class="card" id="i2-longterm-card">
     <div class="card-head"><div class="card-title">📈 長期預估（5／10／20年）</div></div>
     <div class="card-body">
       <div style="display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap">
         <label style="display:flex;align-items:center;gap:5px;cursor:pointer;font-size:12px;background:#f5f3ff;border-radius:8px;padding:6px 12px;border:1.5px solid #7c3aed">
-          <input type="radio" name="i2mode" value="std" checked onchange="calcIncome2()"> 標準分配提領
+          <input type="radio" name="i2mode" value="std" onchange="calcIncome2()"> 標準分配提領
         </label>
         <label style="display:flex;align-items:center;gap:5px;cursor:pointer;font-size:12px;background:var(--bg);border-radius:8px;padding:6px 12px;border:1.5px solid var(--border)">
-          <input type="radio" name="i2mode" value="rot" onchange="calcIncome2()"> 🔄 輪轉提領
+          <input type="radio" name="i2mode" value="rot" checked onchange="calcIncome2()"> 🔄 輪轉提領
         </label>
       </div>
       <div style="font-size:9px;background:#f0fdf4;border-radius:7px;padding:7px 10px;color:#166534;margin-bottom:8px;line-height:1.7">
-        📈 <b>樂觀</b>：依 2024–2026 歷史回測水準，配息率維持現況，本金依各基金 capRate 估算<br>
-        📊 <b>中立</b>：配息率 ×0.85（預留降配空間），本金侵蝕加速 ×2.0（保守估算）
+        <b>目前設定</b>：依上方含息報酬、匯率、每單位配息與費用推算。<br><b>壓力試算</b>：年含息報酬取0%或比目前設定低3個百分點之較低者，且每單位配息再打85折。兩者皆為假設，非歷史績效。
       </div>
       <div style="border:1px solid var(--border);border-radius:10px;overflow:hidden">
         <div style="background:var(--border);display:grid;grid-template-columns:72px 1fr 1fr 1fr 60px;padding:7px 10px;font-size:10px;font-weight:700;text-align:center">
-          <div style="text-align:left">年度・情境</div><div>帳戶價值</div><div>累積配息</div><div>合計資產</div><div>IRR</div>
+          <div style="text-align:left">年度・情境</div><div>帳戶價值</div><div>累積配息</div><div>帳戶＋領回</div><div>該期月配</div>
         </div>
         <div style="display:grid;grid-template-columns:72px 1fr 1fr 1fr 60px;padding:8px 10px;font-size:11px;border-bottom:1px solid #d1fae5;text-align:center;background:#f0fdf4">
-          <div style="font-weight:800;text-align:left;line-height:1.5">5年<br><span style="font-size:8px;background:#16a34a;color:#fff;border-radius:4px;padding:1px 5px">📈 樂觀</span></div>
-          <div id="inc2-acc-5" style="font-weight:700">—</div><div id="inc2-div-5" style="color:#16a34a;font-weight:700">—</div><div id="inc2-tot-5" style="font-weight:800;color:#1d4ed8">—</div><div id="inc2-irr-5" style="font-weight:800">—</div>
+          <div style="font-weight:800;text-align:left;line-height:1.5">5年<br><span style="font-size:8px;background:#16a34a;color:#fff;border-radius:4px;padding:1px 5px">目前設定</span></div>
+          <div id="inc2-acc-5" style="font-weight:700">—</div><div id="inc2-div-5" style="color:#16a34a;font-weight:700">—</div><div id="inc2-tot-5" style="font-weight:800;color:#1d4ed8">—</div><div id="inc2-mo-5" style="font-weight:800">—</div>
         </div>
         <div style="display:grid;grid-template-columns:72px 1fr 1fr 1fr 60px;padding:8px 10px;font-size:11px;border-bottom:1px solid #fde68a;text-align:center;background:#fffbeb">
-          <div style="font-weight:800;text-align:left;line-height:1.5">5年<br><span style="font-size:8px;background:#d97706;color:#fff;border-radius:4px;padding:1px 5px">📊 中立</span></div>
-          <div id="inc2n-acc-5" style="font-weight:700">—</div><div id="inc2n-div-5" style="color:#d97706;font-weight:700">—</div><div id="inc2n-tot-5" style="font-weight:800;color:#1d4ed8">—</div><div id="inc2n-irr-5" style="font-weight:800">—</div>
+          <div style="font-weight:800;text-align:left;line-height:1.5">5年<br><span style="font-size:8px;background:#d97706;color:#fff;border-radius:4px;padding:1px 5px">壓力試算</span></div>
+          <div id="inc2n-acc-5" style="font-weight:700">—</div><div id="inc2n-div-5" style="color:#d97706;font-weight:700">—</div><div id="inc2n-tot-5" style="font-weight:800;color:#1d4ed8">—</div><div id="inc2n-mo-5" style="font-weight:800">—</div>
         </div>
         <div style="display:grid;grid-template-columns:72px 1fr 1fr 1fr 60px;padding:8px 10px;font-size:11px;border-bottom:1px solid #d1fae5;text-align:center;background:#f0fdf4">
-          <div style="font-weight:800;text-align:left;line-height:1.5">10年<br><span style="font-size:8px;background:#16a34a;color:#fff;border-radius:4px;padding:1px 5px">📈 樂觀</span></div>
-          <div id="inc2-acc-10" style="font-weight:700">—</div><div id="inc2-div-10" style="color:#16a34a;font-weight:700">—</div><div id="inc2-tot-10" style="font-weight:800;color:#1d4ed8">—</div><div id="inc2-irr-10" style="font-weight:800">—</div>
+          <div style="font-weight:800;text-align:left;line-height:1.5">10年<br><span style="font-size:8px;background:#16a34a;color:#fff;border-radius:4px;padding:1px 5px">目前設定</span></div>
+          <div id="inc2-acc-10" style="font-weight:700">—</div><div id="inc2-div-10" style="color:#16a34a;font-weight:700">—</div><div id="inc2-tot-10" style="font-weight:800;color:#1d4ed8">—</div><div id="inc2-mo-10" style="font-weight:800">—</div>
         </div>
         <div style="display:grid;grid-template-columns:72px 1fr 1fr 1fr 60px;padding:8px 10px;font-size:11px;border-bottom:1px solid #fde68a;text-align:center;background:#fffbeb">
-          <div style="font-weight:800;text-align:left;line-height:1.5">10年<br><span style="font-size:8px;background:#d97706;color:#fff;border-radius:4px;padding:1px 5px">📊 中立</span></div>
-          <div id="inc2n-acc-10" style="font-weight:700">—</div><div id="inc2n-div-10" style="color:#d97706;font-weight:700">—</div><div id="inc2n-tot-10" style="font-weight:800;color:#1d4ed8">—</div><div id="inc2n-irr-10" style="font-weight:800">—</div>
+          <div style="font-weight:800;text-align:left;line-height:1.5">10年<br><span style="font-size:8px;background:#d97706;color:#fff;border-radius:4px;padding:1px 5px">壓力試算</span></div>
+          <div id="inc2n-acc-10" style="font-weight:700">—</div><div id="inc2n-div-10" style="color:#d97706;font-weight:700">—</div><div id="inc2n-tot-10" style="font-weight:800;color:#1d4ed8">—</div><div id="inc2n-mo-10" style="font-weight:800">—</div>
         </div>
         <div style="display:grid;grid-template-columns:72px 1fr 1fr 1fr 60px;padding:8px 10px;font-size:11px;border-bottom:1px solid #d1fae5;text-align:center;background:#f0fdf4">
-          <div style="font-weight:800;text-align:left;line-height:1.5">20年<br><span style="font-size:8px;background:#16a34a;color:#fff;border-radius:4px;padding:1px 5px">📈 樂觀</span></div>
-          <div id="inc2-acc-20" style="font-weight:700">—</div><div id="inc2-div-20" style="color:#16a34a;font-weight:700">—</div><div id="inc2-tot-20" style="font-weight:800;color:#1d4ed8">—</div><div id="inc2-irr-20" style="font-weight:800">—</div>
+          <div style="font-weight:800;text-align:left;line-height:1.5">20年<br><span style="font-size:8px;background:#16a34a;color:#fff;border-radius:4px;padding:1px 5px">目前設定</span></div>
+          <div id="inc2-acc-20" style="font-weight:700">—</div><div id="inc2-div-20" style="color:#16a34a;font-weight:700">—</div><div id="inc2-tot-20" style="font-weight:800;color:#1d4ed8">—</div><div id="inc2-mo-20" style="font-weight:800">—</div>
         </div>
         <div style="display:grid;grid-template-columns:72px 1fr 1fr 1fr 60px;padding:8px 10px;font-size:11px;text-align:center;background:#fffbeb">
-          <div style="font-weight:800;text-align:left;line-height:1.5">20年<br><span style="font-size:8px;background:#d97706;color:#fff;border-radius:4px;padding:1px 5px">📊 中立</span></div>
-          <div id="inc2n-acc-20" style="font-weight:700">—</div><div id="inc2n-div-20" style="color:#d97706;font-weight:700">—</div><div id="inc2n-tot-20" style="font-weight:800;color:#1d4ed8">—</div><div id="inc2n-irr-20" style="font-weight:800">—</div>
+          <div style="font-weight:800;text-align:left;line-height:1.5">20年<br><span style="font-size:8px;background:#d97706;color:#fff;border-radius:4px;padding:1px 5px">壓力試算</span></div>
+          <div id="inc2n-acc-20" style="font-weight:700">—</div><div id="inc2n-div-20" style="color:#d97706;font-weight:700">—</div><div id="inc2n-tot-20" style="font-weight:800;color:#1d4ed8">—</div><div id="inc2n-mo-20" style="font-weight:800">—</div>
         </div>
       </div>
       <div id="i2-warn" style="background:#fef3c7;border-radius:8px;padding:10px 12px;margin-top:10px;font-size:11px;color:#92400e">
-        ⚠️ 假設：每月配息如期提領、本金依資本增值率估算（輪轉模式兩檔各持半月）。實際績效視市場而異，僅供參考。
+        依上方假設逐次計算；參考淨值不足以延續配息時，停止推估並標示缺值。
       </div>
 
       <!-- 列印報表按鈕 -->
@@ -1817,10 +1543,28 @@ body { font-family: -apple-system, BlinkMacSystemFont, 'PingFang TC', 'Microsoft
         <button onclick="printIncome2Report()" style="display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,#1e3a5f,#2563eb);color:white;border:none;border-radius:12px;padding:14px 28px;font-size:14px;font-weight:700;cursor:pointer;box-shadow:0 4px 12px rgba(37,99,235,0.3)">
           🖨️ 產生客戶報表（列印 / 儲存PDF）
         </button>
-        <div style="font-size:11px;color:var(--sub);margin-top:8px">包含策略說明、試算結果、基金介紹與持股分析</div>
+        <div style="font-size:11px;color:var(--sub);margin-top:8px">依目前輸入輸出同一套逐次換倉結果</div>
       </div>
     </div>
   </div>
+
+
+<div class="card" id="i2-actuals-card" style="margin:14px 0">
+  <div class="card-head"><div class="card-title">實際領回與帳戶對帳</div></div>
+  <div class="card-body">
+    <div class="i2-input-grid">
+      <label>累積投入（台幣）<input id="i2-actual-invested" type="number" min="0.01" step="any" oninput="i2Reconcile()"></label>
+      <label>目前帳戶價值（台幣）<input id="i2-actual-account" type="number" min="0" step="any" oninput="i2Reconcile()"></label>
+      <label>累積已領現金（台幣）<input id="i2-actual-received" type="number" min="0" step="any" oninput="i2Reconcile();i2RenderActuals()"></label>
+      <label>已列示累積費用（台幣）<input id="i2-actual-fees" type="number" min="0" step="any" oninput="i2Reconcile()"></label>
+    </div>
+    <div class="i2-note" id="i2-recon-result">填入實際金額，即可核對帳戶與已領回現金。</div>
+    <label style="display:block;font-size:12px;margin:12px 0">載入本機對帳資料 <input type="file" accept="application/json,.json" onchange="i2ImportActual(this.files[0])"></label>
+    <small>資料僅在目前瀏覽器計算；不會由本工具上傳或寫入網站。配息對帳與未來情境試算分開呈現。若有額外投入、其他領回或借款，請先整理同一口徑的現金流。</small>
+    <div id="i2-actual-table" style="overflow-x:auto;margin-top:10px"></div>
+    <div id="i2-actual-check" style="font-size:11px;color:#64748b;line-height:1.8;margin-top:8px"></div>
+  </div>
+</div>
 
 </div><!-- end rview-income2 -->
 
@@ -2774,6 +2518,7 @@ body { font-family: -apple-system, BlinkMacSystemFont, 'PingFang TC', 'Microsoft
 <!-- ===== TAB: 世界盃 ===== -->
 
 <script>
+var _initialIncome2DeepLink = window.location.hash === '#income2';
 // ── DATE ──
 const NOW = new Date();
 (function(){
@@ -5074,9 +4819,9 @@ function calcPlatform(){
 // ── 月配息2 ──
 var I2_FUNDS = {
   jpm:  { payDay:9,  grp:'w2', divRate:10.99,  capRate:-1.0, navUSD:72.87, divUSD:0.685,  col:'#d97706', defChk:false, defPct:0  },
-  aling:{ payDay:15, grp:'w3', divRate:9.48,  capRate:-2.0, navUSD:8.4959,  divUSD:0.06796,  col:'#7c3aed', defChk:true,  defPct:50 },
+  aling:{ payDay:15, grp:'w3', divRate:9.48,  capRate:-2.0, navUSD:7.9965,  divUSD:0.07248,  col:'#7c3aed', defChk:true,  defPct:50 },
   mg:   { payDay:19, grp:'w3', divRate:10.03, capRate:-6.0, navUSD:76.4067, divUSD:0.654,  col:'#0369a1', defChk:false, defPct:0  },
-  ab:   { payDay:29, grp:'w4', divRate:13.59, capRate:-2.0, navUSD:72.37, divUSD:0.8322, col:'#dc2626', defChk:true,  defPct:50 },
+  ab:   { payDay:29, grp:'w4', divRate:13.59, capRate:-2.0, navUSD:67.49, divUSD:0.7155, col:'#dc2626', defChk:true,  defPct:50 },
   blk:  { payDay:30, grp:'w4', divRate:7.86,  capRate:-2.0, navUSD:11.3,  divUSD:0.076, col:'#6366f1', defChk:false, defPct:0  },
   pima2:{ payDay:28, grp:'w4', divRate:8.74,  capRate:-1.0, navUSD:11.69, divUSD:0.087,  col:'#059669', defChk:false, defPct:0  },
   brwt: { payDay:30, grp:'w4', divRate:8.46,  capRate: 5.0, navUSD:21.69, divUSD:0.153, col:'#0ea5e9', defChk:false, defPct:0  }
@@ -5405,835 +5150,308 @@ var I2_PROFILES = {
   },
 };
 
-function printIncome2Report() {
-  // ── 讀取目前狀態 ──
-  var sel = I2_IDS.filter(function(id){ return _i2Chk[id]; });
-  if (!sel.length) { alert('請先勾選基金後再產生報表'); return; }
-
-  var principal = _i2P || 5000000;
-  var _modeEl = document.querySelector('input[name="i2mode"][value="rot"]');
-  var isRot = _modeEl && _modeEl.checked;
-  var mode = isRot ? 'rot' : 'std';
-
-  // 讀試算結果
-  function txt(id) { var el = document.getElementById(id); return el ? el.textContent : '—'; }
-
-  // 樂觀情境
-  var res5  = { acc: txt('inc2-acc-5'),  div: txt('inc2-div-5'),  tot: txt('inc2-tot-5'),  irr: txt('inc2-irr-5')  };
-  var res10 = { acc: txt('inc2-acc-10'), div: txt('inc2-div-10'), tot: txt('inc2-tot-10'), irr: txt('inc2-irr-10') };
-  var res20 = { acc: txt('inc2-acc-20'), div: txt('inc2-div-20'), tot: txt('inc2-tot-20'), irr: txt('inc2-irr-20') };
-
-  // 中立情境
-  var res5n  = { acc: txt('inc2n-acc-5'),  div: txt('inc2n-div-5'),  tot: txt('inc2n-tot-5'),  irr: txt('inc2n-irr-5')  };
-  var res10n = { acc: txt('inc2n-acc-10'), div: txt('inc2n-div-10'), tot: txt('inc2n-tot-10'), irr: txt('inc2n-irr-10') };
-  var res20n = { acc: txt('inc2n-acc-20'), div: txt('inc2n-div-20'), tot: txt('inc2n-tot-20'), irr: txt('inc2n-irr-20') };
-
-  // 回測結果
-  var btKpiEl  = document.getElementById('dynbt-kpi');
-  var btTblEl  = document.getElementById('dynbt-tbl');
-  var btNoteEl = document.getElementById('dynbt-note');
-  var btKpiHtml  = btKpiEl  ? btKpiEl.innerHTML  : '';
-  var btTblHtml  = btTblEl  ? btTblEl.innerHTML  : '';
-  var btNoteText = btNoteEl ? btNoteEl.textContent : '';
-  var btRan = btKpiHtml.trim() !== '';
-
-  // 月收益
-  var moIncome = '';
-  var rows = document.querySelectorAll('#i2-res-rows > div');
-  if (rows && rows.length) {
-    var last = rows[rows.length-1];
-    moIncome = last ? (last.textContent||'').replace(/\s+/g,' ').trim() : '';
+/* Income2 model: distributions, market return and switching are separate cash flows. */
+(function (root) {
+  'use strict';
+  function number(value, name, min, max) {
+    var n = Number(value);
+    if (!Number.isFinite(n) || n < min || n > max) throw new Error(name + '超出可計算範圍');
+    return n;
   }
+  function reconcile(invested, account, received, fees) {
+    invested = number(invested, '累積投入', 0.01, 1e12);
+    account = number(account, '帳戶價值', 0, 1e12);
+    received = number(received, '累積領回', 0, 1e12);
+    fees = number(fees || 0, '已列示費用', 0, 1e12);
+    return { invested: invested, account: account, received: received,
+      combined: account + received, profit: account + received - invested,
+      returnRate: (account + received) / invested - 1,
+      feeAddedBackRate: (account + received + fees) / invested - 1 };
+  }
+  function estimateUnits(cash, perUnit) {
+    return number(cash, '原幣配息', 0, 1e12) / number(perUnit, '每單位配息', 1e-12, 1e6);
+  }
+  function simulate(options) {
+    var o = options || {};
+    var capital = number(o.capital, '試算金額', 0.01, 1e12);
+    var initialFx = number(o.fx, '美元匯率', 0.0001, 1e6);
+    var months = number(o.months == null ? 12 : o.months, '試算月數', 1, 600);
+    if (!Number.isInteger(months)) throw new Error('試算月數須為整數');
+    var annualReturn = number(o.annualReturn || 0, '年含息報酬假設', -0.99, 5);
+    var fxChange = number(o.annualFxChange || 0, '年匯率變化', -0.99, 5);
+    var dividendChange = number(o.annualDividendChange || 0, '年配息調整', -0.99, 5);
+    var switchFee = number(o.switchFee || 0, '每次轉換費率', 0, 0.5);
+    var monthlyFee = number(o.monthlyFee || 0, '每月保單費率', 0, 0.5);
+    var fixedFee = number(o.fixedMonthlyFee || 0, '每月固定費用', 0, 1e9);
+    var mode = o.mode === 'standard' ? 'standard' : 'rotation';
+    var funds = (o.funds || []).map(function (f) {
+      return { id: String(f.id), name: String(f.name || f.id),
+        nav: number(f.nav, '基金參考淨值', 0.000001, 1e8),
+        dividend: number(f.dividend, '每單位配息', 0, 1e6),
+        weight: number(f.weight == null ? 1 : f.weight, '配置權重', 0, 1e6) };
+    });
+    if (!funds.length) throw new Error('請先選擇基金');
+    if (new Set(funds.map(function (f) { return f.id; })).size !== funds.length) throw new Error('基金不可重複');
+    if (mode === 'rotation' && funds.length !== 2) throw new Error('輪替試算請選擇兩檔基金');
+    var weights = funds.reduce(function (s, f) { return s + f.weight; }, 0);
+    if (weights <= 0) throw new Error('配置比例合計須大於零');
+    var firstDays = number(o.firstHoldingDays == null ? 15 : o.firstHoldingDays, '第一檔持有天數', 1, 29);
+    var periods = mode === 'rotation' ? [firstDays / 30, 1 - firstDays / 30]
+      : funds.map(function () { return 1 / funds.length; });
+    var navs = funds.map(function (f) { return f.nav; });
+    var units = funds.map(function (f, i) {
+      return mode === 'rotation' ? (i === 0 ? capital / initialFx / f.nav : 0)
+        : capital / initialFx * f.weight / weights / f.nav;
+    });
+    var cumulativeCash = 0, cumulativeFees = 0, rows = [], stopped = null, completed = 0;
+    var timeMonths = 0;
+    function fxAt(t) { return initialFx * Math.pow(1 + fxChange, t / 12); }
+    function accountUsd() { return units.reduce(function (s, q, i) { return s + q * navs[i]; }, 0); }
+    for (var m = 1; m <= months; m++) {
+      var startValue = accountUsd() * fxAt(timeMonths), monthCash = 0, monthFees = 0, events = [];
+      for (var i = 0; i < funds.length; i++) {
+        var fraction = periods[i];
+        var growth = Math.pow(1 + annualReturn, fraction / 12);
+        navs = navs.map(function (nav) { return nav * growth; });
+        timeMonths += fraction;
+        var eventFx = fxAt(timeMonths);
+        var perUnit = funds[i].dividend * Math.pow(1 + dividendChange, Math.floor((m - 1) / 12));
+        if (navs[i] <= perUnit) {
+          stopped = { month: m, fund: funds[i].name, reason: '參考淨值不足以延續設定的每單位配息' };
+          break;
+        }
+        var quantity = units[i], preNav = navs[i];
+        var dividendUsd = quantity * perUnit;
+        navs[i] -= perUnit;
+        monthCash += dividendUsd * eventFx;
+        var event = { month: m, id: funds[i].id, name: funds[i].name, units: quantity,
+          preNav: preNav, perUnit: perUnit, exNav: navs[i], dividendUsd: dividendUsd,
+          dividendTwd: dividendUsd * eventFx, fx: eventFx, feeTwd: 0,
+          redemptionTwd: null, nextUnits: null, nextName: null, nextNav: null };
+        if (mode === 'rotation') {
+          var grossUsd = quantity * navs[i], feeUsd = grossUsd * switchFee;
+          var nextIndex = (i + 1) % funds.length;
+          units[i] = 0;
+          units[nextIndex] = (grossUsd - feeUsd) / navs[nextIndex];
+          event.feeTwd = feeUsd * eventFx;
+          event.redemptionTwd = (grossUsd - feeUsd) * eventFx;
+          event.nextUnits = units[nextIndex];
+          event.nextName = funds[nextIndex].name;
+          event.nextNav = navs[nextIndex];
+          monthFees += event.feeTwd;
+        }
+        events.push(event);
+      }
+      var balanceUsd = accountUsd(), closingFx = fxAt(timeMonths);
+      if (!stopped) {
+        var policyFeeUsd = Math.min(balanceUsd, balanceUsd * monthlyFee + fixedFee / closingFx);
+        var ratio = balanceUsd > 0 ? (balanceUsd - policyFeeUsd) / balanceUsd : 0;
+        units = units.map(function (q) { return q * ratio; });
+        monthFees += policyFeeUsd * closingFx;
+        completed = m;
+        if (accountUsd() <= 1e-10) stopped = { month: m, reason: '帳戶餘額不足以延續提領與費用' };
+      }
+      cumulativeCash += monthCash;
+      cumulativeFees += monthFees;
+      rows.push({ month: m, complete: completed >= m, startValue: startValue,
+        cash: monthCash, fees: monthFees, account: accountUsd() * closingFx,
+        cumulativeCash: cumulativeCash, cumulativeFees: cumulativeFees, events: events,
+        fx: closingFx, combined: accountUsd() * closingFx + cumulativeCash });
+      if (stopped) break;
+    }
+    var last = rows[rows.length - 1];
+    return { capital: capital, mode: mode, monthsRequested: months, completedMonths: completed,
+      stopped: stopped, rows: rows, cash: cumulativeCash, fees: cumulativeFees,
+      account: last.account, combined: last.combined, profit: last.combined - capital,
+      endingUnits: units.slice(), endingNavs: navs.slice() };
+  }
+  var api = { simulate: simulate, reconcile: reconcile, estimateUnits: estimateUnits,
+    version: 'income2-units-20261224-v1' };
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+  root.Income2Model = api;
+})(typeof window !== 'undefined' ? window : globalThis);
 
-  // 配置比例 & 每月配息試算
-  var allocMap = {};
-  var selFunds = [];
-  var stdTotMo = 0;
-  var totAlloc2 = 0;
-  sel.forEach(function(id){
-    var el = document.getElementById('i2pct-'+id);
-    var pct = el ? +el.value : 0;
-    allocMap[id] = pct+'%';
-    totAlloc2 += pct;
-    var fp = principal * pct / 100;
-    var f = I2_FUNDS[id];
-    var mo = fp * f.divRate / 100 / 12;
-    stdTotMo += mo;
-    selFunds.push({id:id, name:I2_NAMES[id], pct:pct, fp:fp, mo:mo, f:f});
-  });
-  var rotP2 = principal * totAlloc2 / 100;
-  var totalDivRate2 = selFunds.reduce(function(s,x){return s+x.f.divRate;},0);
-  var rotMo2 = rotP2 * totalDivRate2 / 100 / 12;
-  var dispMo = (mode==='rot') ? rotMo2 : stdTotMo;
-
-  var today = new Date().toLocaleDateString('zh-TW', {year:'numeric',month:'long',day:'numeric'});
-  var pTw = Math.round(principal/10000);
-
-  // ── 基金介紹 HTML ──
-  var fundSections = sel.map(function(id) {
-    var p = I2_PROFILES[id]; if (!p) return '';
-    var f = I2_FUNDS[id];
-    var prosHtml = (p.pros||[]).map(function(t){ return '<li style="margin-bottom:5px">'+t+'</li>'; }).join('');
-    return '<div style="page-break-inside:avoid;border:1.5px solid #e2e8f0;border-radius:12px;padding:20px;margin-bottom:18px">'
-      + '<div style="display:flex;align-items:center;gap:10px;margin-bottom:10px">'
-      + '<div style="width:10px;height:36px;background:'+(f&&f.col?f.col:'#64748b')+';border-radius:3px;flex-shrink:0"></div>'
-      + '<div><div style="font-size:15px;font-weight:800;color:#1e293b">'+I2_NAMES[id]+'</div>'
-      + '<div style="font-size:11px;color:#64748b;margin-top:1px">'+p.full+'</div></div></div>'
-      + '<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:12px;font-size:11px">'
-      + '<div style="background:#f8fafc;border-radius:7px;padding:8px"><div style="color:#64748b;margin-bottom:2px">資產類別</div><div style="font-weight:700;color:#1e293b">'+p.cat+'</div></div>'
-      + '<div style="background:#f8fafc;border-radius:7px;padding:8px"><div style="color:#64748b;margin-bottom:2px">風險等級</div><div style="font-weight:700;color:'+(p.risk==='中'?'#0891b2':'#d97706')+'">'+p.risk+'</div></div>'
-      + '<div style="background:#f8fafc;border-radius:7px;padding:8px"><div style="color:#64748b;margin-bottom:2px">年化配息率</div><div style="font-weight:700;color:#16a34a">'+(f?f.divRate+'%':'—')+'</div></div>'
-      + '</div>'
-      + '<div style="font-size:12px;color:#475569;margin-bottom:10px;line-height:1.6">'+p.intro+'</div>'
-      + '<div style="margin-bottom:10px"><div style="font-size:11px;font-weight:700;color:#1e293b;margin-bottom:5px">✅ 核心優點</div>'
-      + '<ul style="margin:0;padding-left:18px;font-size:11px;color:#334155;line-height:1.7">'+prosHtml+'</ul></div>'
-      + '<div style="background:#f1f5f9;border-radius:7px;padding:9px;font-size:11px"><div style="font-weight:700;color:#1e293b;margin-bottom:3px">📊 持股配置</div><div style="color:#475569">'+p.holdings+'</div></div>'
-      + '<div style="background:#f0fdf4;border-radius:7px;padding:8px;margin-top:8px;font-size:11px"><div style="font-weight:700;color:#15803d;margin-bottom:2px">📈 歷史績效概覽</div><div style="color:#166534">'+p.perf+'</div></div>'
-      + '<div style="margin-top:10px;font-size:11px;color:#64748b"><b>管理機構：</b>'+p.mgr+'</div>'
-      + '</div>';
-  }).join('');
-
-  // ── 產生報告 HTML ──
-  var html = '<!DOCTYPE html><html lang="zh-TW"><head><meta charset="UTF-8">'
-    + '<title>月配息策略投資規劃報告 – Weber理財顧問</title>'
-    + '<style>*{box-sizing:border-box;margin:0;padding:0} body{font-family:"Helvetica Neue",Arial,"Microsoft JhengHei",sans-serif;font-size:13px;color:#1e293b;background:#fff;padding:32px 40px}'
-    + 'h1{font-size:22px;font-weight:900;color:#1e3a5f} h2{font-size:14px;font-weight:800;color:#1e3a5f;margin-bottom:10px;padding-bottom:4px;border-bottom:2px solid #1e3a5f}'
-    + 'table{width:100%;border-collapse:collapse;font-size:12px} th{background:#1e3a5f;color:white;padding:9px 12px;text-align:left} td{padding:8px 12px;border-bottom:1px solid #e2e8f0}'
-    + 'tr:nth-child(even) td{background:#f8fafc}'
-    + '@media print{body{padding:15px 20px} @page{size:A4 portrait;margin:15mm} .no-print{display:none}}'
-    + '.section{margin-bottom:24px} .badge{display:inline-block;padding:2px 8px;border-radius:4px;font-size:11px;font-weight:700}'
-    + '.opt-row td{background:#f0fdf4 !important} .neu-row td{background:#fefce8 !important}'
-    + '</style></head><body>'
-
-    // Header
-    + '<div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:24px;padding-bottom:16px;border-bottom:3px solid #1e3a5f">'
-    + '<div><h1>📊 月配息策略投資規劃報告</h1><div style="font-size:12px;color:#64748b;margin-top:4px">Weber 理財顧問｜為您量身打造的配息策略</div></div>'
-    + '<div style="text-align:right;font-size:11px;color:#94a3b8"><div>報告日期：'+today+'</div><div style="margin-top:2px">weber760917@gmail.com</div></div>'
-    + '</div>'
-
-    // 一、投資策略配置
-    + '<div class="section">'
-    + '<h2>一、投資策略配置</h2>'
-    + '<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:12px">'
-    + '<div style="background:#eff6ff;border-radius:9px;padding:12px"><div style="font-size:11px;color:#1e40af;font-weight:700">投入本金</div><div style="font-size:18px;font-weight:900;color:#1e3a5f;margin-top:3px">'+pTw+'萬元</div></div>'
-    + '<div style="background:#f0fdf4;border-radius:9px;padding:12px"><div style="font-size:11px;color:#15803d;font-weight:700">策略模式</div><div style="font-size:15px;font-weight:900;color:#15803d;margin-top:3px">'+(mode==='rot'?'🔄 輪轉策略':'📊 標準加權')+'</div></div>'
-    + '<div style="background:#fdf4ff;border-radius:9px;padding:12px"><div style="font-size:11px;color:#7e22ce;font-weight:700">選取基金</div><div style="font-size:13px;font-weight:700;color:#7e22ce;margin-top:3px">'+sel.map(function(id){return I2_NAMES[id];}).join('、')+'</div></div>'
-    + '</div>'
-    + '<table><tr><th>基金</th><th>配置比例</th><th>年化配息率</th><th>每月配息/單位 (USD)</th><th>最新NAV</th></tr>'
-    + sel.map(function(id){
-        var f = I2_FUNDS[id];
-        return '<tr><td style="font-weight:700">'+I2_NAMES[id]+'</td>'
-          +'<td>'+allocMap[id]+'</td>'
-          +'<td style="color:#16a34a;font-weight:700">'+(f?f.divRate+'%':'—')+'</td>'
-          +'<td>'+(f?'$'+f.divUSD:'—')+'</td>'
-          +'<td>'+(f?'$'+f.navUSD:'—')+'</td></tr>';
-      }).join('')
-    + '</table></div>'
-
-    // 二、月配息試算結果
-    + '<div class="section"><h2>二、月配息試算結果</h2>'
-    + '<table style="margin-bottom:10px"><thead><tr>'
-    + '<th>基金名稱</th><th style="text-align:right">配置比例</th>'
-    + '<th style="text-align:right">投入金額</th>'
-    + '<th style="text-align:right">年化配息率</th>'
-    + '<th style="text-align:right">每月預估配息</th>'
-    + '<th style="text-align:center">配息基準日</th></tr></thead><tbody>'
-    + selFunds.map(function(s){
-        var dispFp   = (mode==='rot') ? rotP2 : s.fp;
-        var dispMoFund = dispFp * s.f.divRate / 100 / 12;
-        var fmtFp    = Math.round(dispFp/10000)+'萬';
-        var allocLbl = (mode==='rot') ? '全額輪入' : s.pct+'%';
-        return '<tr>'
-          +'<td style="font-weight:700;color:'+s.f.col+'">'+s.name+'</td>'
-          +'<td style="text-align:right">'+allocLbl+'</td>'
-          +'<td style="text-align:right">'+fmtFp+'</td>'
-          +'<td style="text-align:right;color:#16a34a;font-weight:700">'+s.f.divRate.toFixed(2)+'%</td>'
-          +'<td style="text-align:right;font-weight:800;color:'+s.f.col+'">'+incFmtP(Math.round(dispMoFund))+'元</td>'
-          +'<td style="text-align:center;color:#64748b">約'+s.f.payDay+'日</td>'
-          +'</tr>';
-      }).join('')
-    + '<tr style="background:#0f172a">'
-    + '<td colspan="4" style="color:white;font-weight:800;font-size:13px">'
-    + (mode==='rot'?'🔄 輪轉模式合計月配息':'📊 標準模式合計月配息')+'</td>'
-    + '<td style="text-align:right;font-size:16px;font-weight:900;color:#fde68a">'+incFmtP(Math.round(dispMo))+'元</td>'
-    + '<td style="color:#94a3b8;font-size:11px;text-align:center">每月</td>'
-    + '</tr></tbody></table>'
-    + (mode==='rot'?'<div style="background:#f5f3ff;border-radius:8px;padding:10px 14px;font-size:11px;color:#4c1d95;margin-bottom:8px">'
-    + '💡 <b>輪轉月配息邏輯：</b>本金 '+incFmtP(rotP2)+'元 × 各基金配息率加總 '+totalDivRate2.toFixed(2)+'% ÷ 12，實現每月均衡收益。</div>':'')
-    + '</div>'
-
-    // 三、歷史回測結果
-    + '<div class="section" style="page-break-inside:avoid"><h2>三、歷史回測結果（2024/01–2026/06）</h2>'
-    + (btRan
-        ? '<div style="margin-bottom:10px;display:grid;grid-template-columns:repeat(3,1fr);gap:8px">' + btKpiHtml + '</div>'
-          + '<div style="overflow-x:auto">' + btTblHtml + '</div>'
-          + (btNoteText ? '<div style="background:#f0f9ff;border-radius:6px;padding:8px 12px;margin-top:8px;font-size:11px;color:#0369a1">' + btNoteText + '</div>' : '')
-        : '<div style="background:#fef3c7;border-radius:8px;padding:12px 16px;font-size:12px;color:#92400e">'
-          + '⚠️ 尚未執行回測。請回到試算頁點選「▶ 執行回測」後，再重新產生報表，以取得實際回測數據。'
-          + '</div>')
-    + '</div>'
-
-    // 四、長期複利預估（樂觀＋中立）
-    + '<div class="section" style="page-break-inside:avoid"><h2>四、長期複利預估（5 / 10 / 20 年）</h2>'
-    + '<div style="display:flex;gap:12px;margin-bottom:10px;font-size:11px">'
-    + '<div style="background:#f0fdf4;border-radius:6px;padding:7px 12px;flex:1"><b style="color:#15803d">📈 樂觀</b>：依 2024–2026 歷史回測水準估算</div>'
-    + '<div style="background:#fefce8;border-radius:6px;padding:7px 12px;flex:1"><b style="color:#a16207">📊 中立</b>：配息率×0.85，本金侵蝕加速×2.0</div>'
-    + '</div>'
-    + '<table>'
-    + '<tr><th>期間</th><th>情境</th><th style="text-align:right">期末帳戶價值</th><th style="text-align:right">累計已領配息</th><th style="text-align:right">總資產合計</th><th style="text-align:right">IRR</th></tr>'
-    + '<tr class="opt-row"><td rowspan="2" style="font-weight:800;color:#7c3aed;vertical-align:middle;border-right:1px solid #e2e8f0">📌 5年</td><td style="color:#15803d;font-weight:700">📈 樂觀</td><td style="text-align:right">'+res5.acc+'</td><td style="text-align:right;color:#16a34a;font-weight:700">'+res5.div+'</td><td style="text-align:right;color:#1d4ed8;font-weight:800">'+res5.tot+'</td><td style="text-align:right;color:#dc2626;font-weight:800">'+res5.irr+'</td></tr>'
-    + '<tr class="neu-row"><td style="color:#a16207;font-weight:700">📊 中立</td><td style="text-align:right">'+res5n.acc+'</td><td style="text-align:right;color:#16a34a;font-weight:700">'+res5n.div+'</td><td style="text-align:right;color:#1d4ed8;font-weight:800">'+res5n.tot+'</td><td style="text-align:right;color:#dc2626;font-weight:800">'+res5n.irr+'</td></tr>'
-    + '<tr class="opt-row"><td rowspan="2" style="font-weight:800;color:#7c3aed;vertical-align:middle;border-right:1px solid #e2e8f0;border-top:2px solid #c7d2fe">📌 10年</td><td style="color:#15803d;font-weight:700">📈 樂觀</td><td style="text-align:right">'+res10.acc+'</td><td style="text-align:right;color:#16a34a;font-weight:700">'+res10.div+'</td><td style="text-align:right;color:#1d4ed8;font-weight:800">'+res10.tot+'</td><td style="text-align:right;color:#dc2626;font-weight:800">'+res10.irr+'</td></tr>'
-    + '<tr class="neu-row"><td style="color:#a16207;font-weight:700">📊 中立</td><td style="text-align:right">'+res10n.acc+'</td><td style="text-align:right;color:#16a34a;font-weight:700">'+res10n.div+'</td><td style="text-align:right;color:#1d4ed8;font-weight:800">'+res10n.tot+'</td><td style="text-align:right;color:#dc2626;font-weight:800">'+res10n.irr+'</td></tr>'
-    + '<tr class="opt-row"><td rowspan="2" style="font-weight:800;color:#7c3aed;vertical-align:middle;border-right:1px solid #e2e8f0;border-top:2px solid #c7d2fe">📌 20年</td><td style="color:#15803d;font-weight:700">📈 樂觀</td><td style="text-align:right">'+res20.acc+'</td><td style="text-align:right;color:#16a34a;font-weight:700">'+res20.div+'</td><td style="text-align:right;color:#1d4ed8;font-weight:800">'+res20.tot+'</td><td style="text-align:right;color:#dc2626;font-weight:800">'+res20.irr+'</td></tr>'
-    + '<tr class="neu-row"><td style="color:#a16207;font-weight:700">📊 中立</td><td style="text-align:right">'+res20n.acc+'</td><td style="text-align:right;color:#16a34a;font-weight:700">'+res20n.div+'</td><td style="text-align:right;color:#1d4ed8;font-weight:800">'+res20n.tot+'</td><td style="text-align:right;color:#dc2626;font-weight:800">'+res20n.irr+'</td></tr>'
-    + '</table>'
-    + '<div style="background:#fef3c7;border-radius:7px;padding:8px 12px;margin-top:10px;font-size:11px;color:#92400e">⚠️ 假設：每月配息如期提領、本金依資本增值率估算。IRR 以牛頓迭代法計算。實際績效視市場而異，僅供參考。</div>'
-    + '</div>'
-
-    // 五、投資注意事項
-    + '<div class="section" style="page-break-inside:avoid"><h2>五、投資注意事項</h2>'
-    + '<table><thead><tr><th style="width:28%">注意項目</th><th>說明</th></tr></thead><tbody>'
-    + '<tr><td style="font-weight:700;color:#dc2626">📉 NAV 波動風險</td><td>基金淨值受市場利率、信用利差及股市波動影響，可能下跌。本金價值並非保本，投資人需承擔資本損失風險。</td></tr>'
-    + '<tr><td style="font-weight:700;color:#d97706">⚠️ 降配息風險</td><td>配息率可能因市場環境改變而調降，且部分配息可能來自本金，並非保證收益。請定期確認各基金公告。</td></tr>'
-    + '<tr><td style="font-weight:700;color:#7c3aed">💱 匯率風險</td><td>境外基金以美元計價，台幣升值時換算收益縮減。匯率波動可能影響實際到手金額，建議評估匯率趨勢。</td></tr>'
-    + '<tr><td style="font-weight:700;color:#0369a1">🔄 轉換空窗期</td><td>輪轉策略中 T+0（申購）至 T+3（到位）約需 3 個工作日。建議週一～三上午執行轉換，避開 Fed 及 CPI 公布日前後。</td></tr>'
-    + '<tr><td style="font-weight:700;color:#475569">📉 本金侵蝕</td><td>持續提領配息且本金持續下跌時，帳戶價值將隨時間遞減，配息金額亦可能縮小。請定期檢視並評估是否調整。</td></tr>'
-    + '<tr><td style="font-weight:700;color:#065f46">📅 配息入帳時間</td><td>各基金配息基準日後約 3–5 個工作日到帳，實際入帳日以基金公告為準，勿以到帳日推算轉換時機。</td></tr>'
-    + '</tbody></table>'
-    + '</div>'
-
-    // 六、基金介紹與持股分析
-    + '<div class="section"><h2>六、基金介紹與持股分析</h2>'
-    + fundSections
-    + '</div>'
-
-    // 風險揭示
-    + '<div style="background:#f8fafc;border-radius:10px;padding:14px;font-size:11px;color:#64748b;page-break-inside:avoid;border:1px solid #e2e8f0">'
-    + '<div style="font-weight:700;color:#334155;margin-bottom:6px">⚠️ 風險揭示與免責聲明</div>'
-    + '本報告由Weber理財顧問提供，僅供參考，不構成投資建議或保證。境外基金投資涉及市場風險、匯率風險、信用風險及流動性風險。基金過去績效不代表未來表現。配息可能來自本金，配息率可能隨市場波動。投資人申購前應詳閱公開說明書，並自行評估風險承受能力。'
-    + '</div>'
-
-    // Print button
-    + '<div class="no-print" style="text-align:center;margin-top:24px">'
-    + '<button onclick="window.print()" style="background:#1e3a5f;color:white;border:none;padding:12px 32px;border-radius:8px;font-size:14px;font-weight:700;cursor:pointer;margin-right:8px">🖨️ 列印 / 儲存PDF</button>'
-    + '<button onclick="window.close()" style="background:#e2e8f0;color:#334155;border:none;padding:12px 24px;border-radius:8px;font-size:14px;cursor:pointer">✕ 關閉</button>'
-    + '</div>'
-    + '</body></html>';
-
-  var w = window.open('', '_blank', 'width=880,height=900,scrollbars=yes');
-  if (!w) { alert('請允許彈出視窗後再試'); return; }
-  w.document.write(html);
-  w.document.close();
+// UI shared by the headline, monthly schedule, long-term table and print report.
+var _i2ModelState = null;
+var _i2QuoteKey = '';
+var _i2ActualRecords = [];
+var I2_REFERENCE = {
+  aling: { nav: 7.9965, dividend: 0.07248, date: '2026/12/22', note: '10–12月每單位配息0.07248美元' },
+  ab: { nav: 67.49, dividend: 0.7155, date: '2026/12/23', note: '2026/12該期起0.7155美元，預計2027/01初發放；舊額0.8322' }
+};
+Object.keys(I2_REFERENCE).forEach(function (id) {
+  // During the announced December change, do not let a last-paid November
+  // distribution overwrite the known upcoming payment in a weekly data sync.
+  if(id==='ab' && new Date() < new Date('2027-01-10T00:00:00+08:00') && Math.abs(I2_FUNDS[id].divUSD-0.8322)<1e-9)I2_FUNDS[id].divUSD=0.7155;
+  I2_FUNDS[id].divRate = I2_FUNDS[id].divUSD / I2_FUNDS[id].navUSD * 1200;
+});
+function i2Text(id, value) { var el = document.getElementById(id); if (el) el.textContent = value; }
+function i2Html(id, value) { var el = document.getElementById(id); if (el) el.innerHTML = value; }
+function i2Esc(value) { return String(value).replace(/[&<>"']/g, function (c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+function i2Money(value) { return Number(value).toLocaleString('zh-TW', { maximumFractionDigits: 0 }); }
+function i2Number(id, fallback) {
+  var el = document.getElementById(id);
+  if (!el || el.value.trim() === '') return fallback;
+  var n = Number(el.value);
+  if (!Number.isFinite(n)) throw new Error('請檢查輸入的數字');
+  return n;
 }
-
+function i2Selected() { return I2_IDS.filter(function (id) { return _i2Chk[id]; }).sort(function (a, b) { return I2_FUNDS[a].payDay - I2_FUNDS[b].payDay; }); }
+function i2QuoteChange(id, field, value) {
+  var n = Number(value);
+  if (!Number.isFinite(n) || n < 0 || (field === 'navUSD' && n === 0)) { i2Text('i2-model-status', '請輸入有效的基金淨值與每單位配息'); return; }
+  I2_FUNDS[id][field] = n;
+  I2_FUNDS[id].divRate = I2_FUNDS[id].divUSD / I2_FUNDS[id].navUSD * 1200;
+  calcIncome2();
+}
+function i2RenderQuotes(ids) {
+  var key = ids.join('|');
+  if (key === _i2QuoteKey) return;
+  _i2QuoteKey = key;
+  i2Html('i2-price-inputs', ids.map(function (id) {
+    var f = I2_FUNDS[id], ref = I2_REFERENCE[id];
+    return '<div class="i2-quote"><strong style="color:'+f.col+'">'+i2Esc(I2_NAMES[id])+'</strong>'
+      +'<div class="i2-input-grid"><label>參考買入淨值（美元）<input type="number" min="0.000001" step="any" value="'+f.navUSD+'" oninput="i2QuoteChange(\''+id+'\',\'navUSD\',this.value)"></label>'
+      +'<label>每單位配息（美元）<input type="number" min="0" step="any" value="'+f.divUSD+'" oninput="i2QuoteChange(\''+id+'\',\'divUSD\',this.value)"></label></div>'
+      +'<small>'+(ref ? (Math.abs(f.navUSD-ref.nav)<1e-9?'參考淨值日期 '+ref.date:'依目前輸入或同步淨值，日期待核對')+'；'+i2Esc(ref.note) : '沿用原頁參考資料，日期待核對；可依最新公告修改')+'</small></div>';
+  }).join(''));
+}
+function i2Options(mode, months, pressure) {
+  var ids = i2Selected(), total = 0;
+  var funds = ids.map(function (id) {
+    var f = I2_FUNDS[id], pct = i2Number('i2pct-'+id, f.defPct || 0);
+    total += pct;
+    return {id:id, name:I2_NAMES[id], nav:f.navUSD, dividend:f.divUSD * (pressure ? 0.85 : 1), weight:pct};
+  });
+  if (total > 100.00001) throw new Error('標準配置合計超過100%，請調整配置');
+  var annual = i2Number('i2-total-return', 0) / 100;
+  return { capital:i2Number('i2-active-capital', _i2P * total / 100),
+    fx:i2Number('i2-fx', 33.05), annualReturn:pressure ? Math.min(0, annual-0.03) : annual,
+    annualFxChange:i2Number('i2-fx-change',0)/100,
+    annualDividendChange:i2Number('i2-div-change',0)/100,
+    switchFee:i2Number('i2-switch-fee',0)/100, monthlyFee:i2Number('i2-policy-fee',0)/100,
+    fixedMonthlyFee:i2Number('i2-fixed-fee',0), firstHoldingDays:i2Number('i2-hold-days',15),
+    months:months, mode:mode, funds:funds };
+}
+function i2ClearOutputs(message) {
+  _i2ModelState = null;
+  ['inc2-totmo','inc2-rotmo'].forEach(function(id){i2Text(id,'—');});
+  ['','n'].forEach(function(p){[5,10,20].forEach(function(y){['acc','div','tot','mo'].forEach(function(k){i2Text('inc2'+p+'-'+k+'-'+y,'—');});});});
+  ['i2-rot-flow','i2-conv-rows','dynbt-kpi','dynbt-tbl','i2-res-rows'].forEach(function(id){i2Html(id,'');});
+  i2Text('i2-model-status', message);
+}
+function i2RenderMonthly(result) {
+  var first = result.rows[0];
+  i2Html('dynbt-kpi', '<div class="i2-kpi"><span>首輪配息</span><b>'+i2Money(first.cash)+'元</b></div>'
+    +'<div class="i2-kpi"><span>試算期末帳戶</span><b>'+i2Money(result.account)+'元</b></div>'
+    +'<div class="i2-kpi"><span>累積領回</span><b>'+i2Money(result.cash)+'元</b></div>');
+  i2Html('dynbt-tbl','<table class="i2-table"><thead><tr><th>輪次</th><th>各檔配息／持有單位</th><th>領回現金</th><th>期末帳戶</th><th>帳戶＋領回</th></tr></thead><tbody>'
+    +result.rows.map(function(r){return '<tr><td>第'+r.month+'輪'+(r.complete?'':'（未完成）')+'</td><td>'
+      +r.events.map(function(e){return i2Esc(e.name)+' '+e.units.toFixed(2)+'單位 → '+i2Money(e.dividendTwd)+'元';}).join('<br>')
+      +'</td><td>'+i2Money(r.cash)+'</td><td>'+i2Money(r.account)+'</td><td>'+i2Money(r.combined)+'</td></tr>';}).join('')+'</tbody></table>');
+  i2Text('dynbt-sub', '未來12輪情境試算；依上方價格與假設推算');
+  i2Text('dynbt-note','每輪先計入持有期間投資漲跌，再扣除每檔配息；賣出後扣轉換費，再依換入淨值重算單位。保單費用另外扣除。這是情境試算，不是歷史成交回測。'
+    +(result.stopped?' 第'+result.stopped.month+'輪停止：'+result.stopped.reason+'。':''));
+}
 function calcIncome2() {
-  var p = _i2P;
-  function $t(i,v){var e=document.getElementById(i);if(e)e.textContent=v;}
-
-  var w2Mo=0, w3Mo=0, w4Mo=0, stdTotMo=0, totAlloc=0;
-  var sel = [];
-
-  I2_IDS.forEach(function(id) {
-    if (!_i2Chk[id]) { var m=document.getElementById('i2mo-'+id);if(m)m.textContent=''; return; }
-    var pEl = document.getElementById('i2pct-'+id), pct = pEl ? +pEl.value : 0;
-    var ll  = document.getElementById('i2pctlbl-'+id); if(ll) ll.textContent = pct + '%';
-    totAlloc += pct;
-    var fp = p * pct / 100;
-    var mo = fp * I2_FUNDS[id].divRate / 100 / 12;
-    stdTotMo += mo;
-    var f = I2_FUNDS[id];
-    if (f.grp==='w2') w2Mo += mo;
-    else if (f.grp==='w3') w3Mo += mo;
-    else if (f.grp==='w4') w4Mo += mo;
-    var mEl = document.getElementById('i2mo-'+id);
-    if (mEl) mEl.textContent = incFmtP(mo) + '元';
-    sel.push({id:id, fp:fp, mo:mo, pct:pct});
-  });
-
-  $t('inc2-alloc', totAlloc+'%');
-  $t('inc2-w2lbl', w2Mo>0 ? incFmtP(w2Mo)+'元' : '—');
-  $t('inc2-w3lbl', w3Mo>0 ? incFmtP(w3Mo)+'元' : '—');
-  $t('inc2-w4lbl', w4Mo>0 ? incFmtP(w4Mo)+'元' : '—');
-  var bar = document.getElementById('inc2-bar');
-  if (bar) bar.style.width = Math.min(totAlloc,100)+'%';
-
-  // 輪轉月配：本金以 totAlloc% × P 輪轉吃所有選取基金的配息率總和
-  var rotP = p * totAlloc / 100;
-  var totalDivRate = sel.reduce(function(s,x){return s+I2_FUNDS[x.id].divRate;},0);
-  var rotMo = rotP * totalDivRate / 100 / 12;
-
-  $t('inc2-totmo', stdTotMo > 0 ? incFmtP(stdTotMo)+'元' : '—');
-  $t('inc2-rotmo', rotMo > 0 ? incFmtP(rotMo)+'元' : '—');
-
-  // result rows
-  var rr = '';
-  sel.forEach(function(s) {
-    var f = I2_FUNDS[s.id];
-    rr += '<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--border)">';
-    rr += '<div><span style="font-size:12px;font-weight:700;color:'+f.col+'">'+I2_NAMES[s.id]+'</span>';
-    rr += '<span style="font-size:10px;color:var(--sub);margin-left:6px">基準日約'+f.payDay+'日</span></div>';
-    rr += '<div style="font-size:14px;font-weight:700;color:'+f.col+'">'+incFmtP(s.mo)+'元</div></div>';
-  });
-  var rEl = document.getElementById('i2-res-rows');
-  if (rEl) rEl.innerHTML = rr || '<div style="padding:10px;text-align:center;color:var(--sub);font-size:12px">請勾選基金</div>';
-
-  // 輪轉流程
-  var flowHtml = '';
-  if (sel.length >= 2) {
-    flowHtml = '<div style="display:flex;align-items:center;flex-wrap:wrap;gap:4px;font-size:11px">';
-    sel.forEach(function(s, i) {
-      var f = I2_FUNDS[s.id];
-      flowHtml += '<div style="background:'+f.col+';color:white;border-radius:8px;padding:4px 10px;font-weight:700">'+I2_NAMES[s.id]+'<br><span style="font-size:10px;font-weight:400">基準日'+f.payDay+'日</span></div>';
-      var nxt = sel[(i+1)%sel.length];
-      var nf = I2_FUNDS[nxt.id];
-      flowHtml += '<div style="display:flex;flex-direction:column;align-items:center;font-size:10px;color:var(--sub);gap:1px">';
-      flowHtml += '<span>配息領取</span><span style="font-size:16px">→</span><span>贖回轉入</span></div>';
+  try {
+    var ids = i2Selected();
+    i2RenderQuotes(ids);
+    if (!ids.length) { i2ClearOutputs('請先選擇基金'); return; }
+    var stdOptions = i2Options('standard',1,false);
+    var standard = Income2Model.simulate(stdOptions);
+    var totalAlloc=0, groups={w2:0,w3:0,w4:0};
+    ids.forEach(function(id){var pct=i2Number('i2pct-'+id,0);totalAlloc+=pct;i2Text('i2pctlbl-'+id,pct+'%');});
+    i2Text('inc2-alloc',totalAlloc+'%');
+    var bar=document.getElementById('inc2-bar');if(bar)bar.style.width=Math.min(totalAlloc,100)+'%';
+    var stdEvents=standard.rows[0].events;
+    i2Html('i2-res-rows',stdEvents.map(function(e){groups[I2_FUNDS[e.id].grp]+=e.dividendTwd;i2Text('i2mo-'+e.id,i2Money(e.dividendTwd)+'元');return '<div class="i2-result-line"><span>'+i2Esc(e.name)+'（標準持有）</span><b>'+i2Money(e.dividendTwd)+'元</b></div>';}).join(''));
+    ['w2','w3','w4'].forEach(function(g){i2Text('inc2-'+g+'lbl',i2Money(groups[g])+'元');});
+    i2Text('inc2-totmo',i2Money(standard.rows[0].cash)+'元');
+    i2Text('i2-fx-label','按配息時匯率假設換算；起始 USD/TWD='+stdOptions.fx);
+    var rotation=null, rotationOptions=null;
+    if(ids.length===2){rotationOptions=i2Options('rotation',12,false);rotation=Income2Model.simulate(rotationOptions);}
+    i2Text('inc2-rotmo',rotation?i2Money(rotation.rows[0].cash)+'元':'請選兩檔');
+    if(rotation){
+      var first=rotation.rows[0];
+      i2Html('i2-rot-flow','<div class="i2-result-line"><span>本輪可輪替金額</span><b>'+i2Money(rotation.capital)+'元</b></div>'
+        +first.events.map(function(e){return '<div class="i2-step"><strong>'+i2Esc(e.name)+'</strong>：'+e.units.toFixed(2)+'單位 × '+e.perUnit.toFixed(5)+'美元'
+          +'<br>領回 <b>'+i2Money(e.dividendTwd)+'元</b>；扣除息與轉換費後轉入 <b>'+i2Money(e.redemptionTwd)+'元</b>'
+          +'<br>換入'+i2Esc(e.nextName)+'：'+e.nextUnits.toFixed(2)+'單位（淨值'+e.nextNav.toFixed(5)+'美元）</div>';}).join('')
+        +'<div class="i2-result-line"><span>本輪結束帳戶／費用合計</span><b>'+i2Money(first.account)+'元／'+i2Money(first.fees)+'元</b></div>');
+      i2Html('i2-conv-rows',first.events.map(function(e){return '<div style="display:grid;grid-template-columns:1fr 60px 1fr 1fr;padding:8px;font-size:11px;text-align:center"><b>'+i2Esc(e.name)+'</b><span>依公告</span><span>'+i2Money(e.dividendTwd)+'元</span><span>$'+e.exNav.toFixed(5)+'</span></div>';}).join(''));
+      i2RenderMonthly(rotation);
+    }else{i2Html('i2-rot-flow','輪替試算需選擇兩檔基金，並確認除息與轉換時程。');i2Html('i2-conv-rows','');i2Html('dynbt-tbl','');i2Html('dynbt-kpi','');}
+    var modeEl=document.querySelector('input[name="i2mode"]:checked');
+    var mode=modeEl&&modeEl.value==='rot'?'rotation':'standard';
+    var longResults=[];
+    [false,true].forEach(function(pressure,index){
+      var prefix=index?'n':'';
+      var result=null;
+      if(mode!=='rotation'||ids.length===2)result=Income2Model.simulate(i2Options(mode,240,pressure));
+      longResults.push(result);
+      [5,10,20].forEach(function(year){
+        var row=result&&result.rows[year*12-1];
+        ['acc','div','tot','mo'].forEach(function(kind){
+          var value=row&&row.complete?i2Money({acc:row.account,div:row.cumulativeCash,tot:row.combined,mo:row.cash}[kind])+'元':'—';
+          i2Text('inc2'+prefix+'-'+kind+'-'+year,value);
+        });
+      });
     });
-    flowHtml += '</div>';
-    flowHtml += '<div style="margin-top:8px;background:#f5f3ff;border-radius:8px;padding:8px 12px;font-size:11px">';
-    flowHtml += '💡 輪轉月配息 <b style="color:#7c3aed">' + incFmtP(rotMo) + '元</b>';
-    flowHtml += '　＝本金'+incFmtP(rotP)+'元 × 合計配息率<b style="color:#7c3aed">'+totalDivRate.toFixed(2)+'%</b>/12';
-    flowHtml += '　（標準分配：'+incFmtP(stdTotMo)+'元）</div>';
-  } else if (sel.length === 1) {
-    flowHtml = '<div style="padding:10px;text-align:center;color:var(--sub);font-size:12px">請再勾選1檔基金以啟動輪轉策略</div>';
-  } else {
-    flowHtml = '<div style="padding:10px;text-align:center;color:var(--sub);font-size:12px">請勾選至少2檔基金</div>';
-  }
-  var flEl = document.getElementById('i2-rot-flow');
-  if (flEl) flEl.innerHTML = flowHtml;
-
-  // 轉換表格（輪轉視角）
-  var cr = '';
-  sel.forEach(function(s) {
-    var f = I2_FUNDS[s.id];
-    var rotFp = rotP; // 輪轉模式下全額進每檔
-    var rotMoFund = rotFp * f.divRate / 100 / 12;
-    var exNavUSD = f.navUSD - f.divUSD;
-    cr += '<div style="display:grid;grid-template-columns:1fr 60px 1fr 1fr;padding:8px 10px;font-size:11px;border-bottom:1px solid var(--border);align-items:center">';
-    cr += '<div><span style="font-weight:700;color:'+f.col+'">'+I2_NAMES[s.id]+'</span><br>';
-    cr += '<span style="font-size:10px;color:var(--sub)">淨值 $'+f.navUSD+' USD</span></div>';
-    cr += '<div style="text-align:center;color:var(--sub)">'+f.payDay+'日</div>';
-    cr += '<div style="text-align:center;color:#16a34a;font-weight:600">'+incFmtP(rotMoFund)+'元</div>';
-    cr += '<div style="text-align:center;font-size:10px;color:#7c3aed">除息後淨值<br>≈$'+exNavUSD.toFixed(3)+'</div>';
-    cr += '</div>';
-  });
-  var cEl = document.getElementById('i2-conv-rows');
-  if (cEl) cEl.innerHTML = cr || '<div style="padding:12px;text-align:center;color:var(--sub);font-size:12px">請先勾選基金</div>';
-
-  // 5/10/20 yr + IRR（逐年實際現金流法 + 情境分析）
-  if (sel.length === 0) return;
-  var mode = (document.querySelector('input[name="i2mode"]:checked')||{value:'std'}).value;
-
-  var effDivRate, effCapRate;
-  if (mode === 'rot') {
-    effDivRate = sel.reduce(function(s,x){return s+I2_FUNDS[x.id].divRate;},0);
-    effCapRate = sel.length > 0 ? sel.reduce(function(s,x){return s+I2_FUNDS[x.id].capRate;},0)/sel.length : 0;
-  } else {
-    effDivRate = totAlloc > 0 ? sel.reduce(function(s,x){return s+I2_FUNDS[x.id].divRate*x.pct;},0)/totAlloc : 0;
-    effCapRate = totAlloc > 0 ? sel.reduce(function(s,x){return s+I2_FUNDS[x.id].capRate*x.pct;},0)/totAlloc : 0;
-  }
-
-  // 情境參數：capMultiplier=資本侵蝕倍率；shock=第1個月NAV一次性衝擊（負值=下跌）
-  var _sc = window._i2Scene || 'opt';
-  var scMap = {
-    opt: { capMult:1.0, shock:0    },
-    neu: { capMult:1.5, shock:0    },
-    pes: { capMult:2.5, shock:-0.12 }
-  };
-  var sc = scMap[_sc] || scMap['opt'];
-  var adjCapRate = effCapRate * sc.capMult;
-  var monthlyCapFactor = Math.pow(1 + adjCapRate/100, 1/12);
-
-  // 配息模型差異：
-  // 標準持有：單位數固定 → 每月配息固定（NAV漲跌不影響配息）
-  // 輪轉策略：每次贖回後拿到「當時淨值×單位數」作為下一檔本金
-  //   → 若NAV跌，贖回金額減少 → 下一檔投入本金變少 → 下一檔配息也跟著減少
-  var isRotMode = (mode === 'rot');
-  var fixedMonthlyDiv = rotP * effDivRate / 100 / 12; // 標準模式：固定
-
-  // 樂觀：依歷史回測配息水準（divMult=1.0）
-  // 中立：配息率×0.85（降配空間），本金侵蝕×2.0
-  [{pfx:'',  divMult:1.0, capMult:1.0, shock:0},
-   {pfx:'n', divMult:0.85,capMult:2.0, shock:0}
-  ].forEach(function(sv) {
-    var adjDivR = effDivRate * sv.divMult;
-    var adjCapR = effCapRate * sv.capMult;
-    var mcf = Math.pow(1 + adjCapR/100, 1/12);
-    var fixedMo = rotP * adjDivR / 100 / 12;
-    [5,10,20].forEach(function(yr) {
-      var n = yr * 12;
-      var cap = rotP, cumDiv = 0;
-      var annDivs = new Array(yr).fill(0);
-      for (var m = 1; m <= n; m++) {
-        if (m === 1 && sv.shock !== 0) cap *= (1 + sv.shock);
-        if (isRotMode) {
-          var mDiv = cap * adjDivR / 100 / 12;
-          cumDiv += mDiv;
-          annDivs[Math.floor((m-1)/12)] += mDiv;
-        } else {
-          cumDiv += fixedMo;
-          annDivs[Math.floor((m-1)/12)] += fixedMo;
-        }
-        cap *= mcf;
-      }
-      var terminal = cap;
-      var r = 0.05;
-      for (var i = 0; i < 200; i++) {
-        var f = -rotP, df = 0;
-        for (var t = 0; t < yr; t++) {
-          var v = Math.pow(1+r, t+1);
-          f  += annDivs[t] / v;
-          df -= (t+1) * annDivs[t] / (v * (1+r));
-        }
-        var vn = Math.pow(1+r, yr);
-        f  += terminal / vn;
-        df -= yr * terminal / (vn * (1+r));
-        if (Math.abs(df) < 1e-15) break;
-        var delta = f / df;
-        r -= delta;
-        if (Math.abs(delta) < 1e-10) break;
-        if (r < -0.5) r = 0.01;
-      }
-      var irrColor = r >= 0.05 ? '#16a34a' : (r >= 0 ? '#d97706' : '#dc2626');
-      var p = 'inc2' + sv.pfx;
-      $t(p+'-acc-'+yr, incFmtP(cap)+'元');
-      $t(p+'-div-'+yr, incFmtP(cumDiv)+'元');
-      $t(p+'-tot-'+yr, incFmtP(cap+cumDiv)+'元');
-      var irrEl = document.getElementById(p+'-irr-'+yr);
-      if (irrEl) { irrEl.textContent = (r*100).toFixed(2)+'%'; irrEl.style.color = irrColor; }
-    });
-  });
+    var stopped=longResults.map(function(r,index){return r&&r.stopped?(index?'壓力':'目前設定')+'於第'+r.stopped.month+'輪停止：'+r.stopped.reason:null;}).filter(Boolean);
+    i2Text('i2-warn','假設每輪均取得配息資格、轉換即時完成。參考淨值依含息報酬假設變動，每次除息全額扣回淨值；轉換和保單費用依輸入扣除。未輸入的費用未計入。'+stopped.join('；'));
+    i2Text('i2-model-status',rotation?'已依單位數逐次換倉重算；兩次領息不等於兩倍投資報酬。':'已計算標準持有；輪替請選兩檔基金。');
+    _i2ModelState={standard:standard,rotation:rotation,options:rotationOptions||stdOptions,longResults:longResults,mode:mode};
+    i2Reconcile();
+  } catch(error){i2ClearOutputs(error.message);}
 }
-
-// 真實歷史回測模擬（安聯+聯博，2025/01~2026/06 MoneyDJ實際NAV）
-function runHistoricalSim(P, USD) {
-  var data = window.BT_NAV_RAW;
-  var capital = P, totalDiv = 0;
-  var tableRows = '';
-  var prevANav = null, prevBNav = null;
-  var monthlyData = [];
-
-  data.forEach(function(r, i) {
-    var moCapStart = capital;
-    var aDir = prevANav === null ? '' : r.a_nav > prevANav ? '↑' : r.a_nav < prevANav ? '↓' : '→';
-    var bDir = prevBNav === null ? '' : r.b_nav > prevBNav ? '↑' : r.b_nav < prevBNav ? '↓' : '→';
-    var aDirCol = aDir==='↑'?'#16a34a':aDir==='↓'?'#dc2626':'#64748b';
-    var bDirCol = bDir==='↑'?'#16a34a':bDir==='↓'?'#dc2626':'#64748b';
-
-    var units_a = capital / (r.a_nav * USD);
-    var div_a = units_a * r.a_div * USD;
-    var ex_nav_a = r.a_nav - r.a_div;
-    var redeem_a = units_a * ex_nav_a * USD;
-    var capChg_a = redeem_a - capital;
-    capital = redeem_a;
-
-    var units_b = capital / (r.b_nav * USD);
-    var div_b = units_b * r.b_div * USD;
-    var ex_nav_b = r.b_nav - r.b_div;
-    var redeem_b = units_b * ex_nav_b * USD;
-    var capChg_b = redeem_b - capital;
-    capital = redeem_b;
-
-    var monthDiv = div_a + div_b;
-    totalDiv += monthDiv;
-    var moCapChg = capital - moCapStart;
-    prevANav = r.a_nav; prevBNav = r.b_nav;
-
-    monthlyData.push({
-      r:r, i:i, moCapStart:moCapStart, moCapChg:moCapChg,
-      div_a:div_a, div_b:div_b, monthDiv:monthDiv,
-      capChg_a:capChg_a, capChg_b:capChg_b,
-      ex_nav_a:ex_nav_a, ex_nav_b:ex_nav_b,
-      aDir:aDir, bDir:bDir, aDirCol:aDirCol, bDirCol:bDirCol,
-      capital:capital
-    });
-
-    var bg = i%2===0 ? '#f8faff' : 'white';
-    tableRows += '<div style="display:grid;grid-template-columns:58px 1fr 70px 1fr 70px 72px 80px;padding:6px 8px;font-size:10px;border-bottom:1px solid #e2e8f0;align-items:center;background:'+bg+'">';
-    tableRows += '<div style="font-weight:800;color:#4338ca;font-size:11px">'+r.month+'</div>';
-    tableRows += '<div style="color:#7c3aed;font-weight:700">安聯<br><span style="font-size:9px;font-weight:400;color:'+aDirCol+'">'+aDir+' $'+r.a_nav.toFixed(3)+'</span></div>';
-    tableRows += '<div style="text-align:right;color:#7c3aed;font-weight:700">+'+Math.round(div_a).toLocaleString()+'<br><span style="font-size:9px;color:'+(capChg_a>=0?'#16a34a':'#dc2626')+'">'+(capChg_a>=0?'+':'')+Math.round(capChg_a).toLocaleString()+'</span></div>';
-    tableRows += '<div style="color:#dc2626;font-weight:700">聯博<br><span style="font-size:9px;font-weight:400;color:'+bDirCol+'">'+bDir+' $'+r.b_nav.toFixed(2)+'</span></div>';
-    tableRows += '<div style="text-align:right;color:#dc2626;font-weight:700">+'+Math.round(div_b).toLocaleString()+'<br><span style="font-size:9px;color:'+(capChg_b>=0?'#16a34a':'#dc2626')+'">'+(capChg_b>=0?'+':'')+Math.round(capChg_b).toLocaleString()+'</span></div>';
-    tableRows += '<div style="text-align:right;font-weight:900;color:#16a34a;font-size:11px">+'+Math.round(monthDiv).toLocaleString()+'<br><span style="font-size:9px;color:'+(moCapChg>=0?'#16a34a':'#dc2626')+';font-weight:700">'+(moCapChg>=0?'▲':'▼')+Math.round(Math.abs(moCapChg)).toLocaleString()+'</span></div>';
-    tableRows += '<div style="text-align:right;font-size:10px;font-weight:700;color:#1e40af">'+Math.round(capital).toLocaleString()+'</div>';
-    tableRows += '</div>';
-  });
-
-  var capLeft = capital;
-  var avgMonthly = totalDiv / data.length;
-
-  // ── 填息分析 ──
-  var fillRows = '';
-  var fillCountA=0, fillCountB=0, bothFill=0, neitherFill=0;
-  var nPairs = monthlyData.length - 1;
-
-  for (var fi = 0; fi < monthlyData.length; fi++) {
-    var md = monthlyData[fi];
-    var hasNext = fi < data.length - 1;
-    var aFill=false, bFill=false;
-    var aFillHtml='<span style="color:#94a3b8">—</span>';
-    var bFillHtml='<span style="color:#94a3b8">—</span>';
-    var rowBg = fi%2===0?'#f9fafb':'white';
-
-    if (hasNext) {
-      var nextR = data[fi+1];
-      var aGap = nextR.a_nav - md.ex_nav_a;
-      var bGap = nextR.b_nav - md.ex_nav_b;
-      aFill = aGap > 0.005;
-      bFill = bGap > 0.05;
-      if (aFill) fillCountA++;
-      if (bFill) fillCountB++;
-      if (aFill && bFill) bothFill++;
-      if (!aFill && !bFill) neitherFill++;
-
-      if (aGap > 0.02) {
-        aFillHtml = '<span style="color:#16a34a;font-weight:700">✅ +$'+aGap.toFixed(3)+'</span>';
-      } else if (aGap > -0.02) {
-        aFillHtml = '<span style="color:#d97706">🟡 '+aGap.toFixed(3)+'</span>';
-      } else {
-        aFillHtml = '<span style="color:#dc2626;font-weight:700">❌ -$'+Math.abs(aGap).toFixed(3)+'</span>';
-      }
-      if (bGap > 0.05) {
-        bFillHtml = '<span style="color:#16a34a;font-weight:700">✅ +$'+bGap.toFixed(2)+'</span>';
-      } else if (bGap > -0.05) {
-        bFillHtml = '<span style="color:#d97706">🟡 '+bGap.toFixed(2)+'</span>';
-      } else {
-        bFillHtml = '<span style="color:#dc2626;font-weight:700">❌ -$'+Math.abs(bGap).toFixed(2)+'</span>';
-      }
-      if (aFill && bFill) rowBg='#f0fff4';
-      else if (!aFill && !bFill) rowBg='#fff5f5';
-    }
-    fillRows += '<div style="display:grid;grid-template-columns:60px 1fr 1fr 68px;padding:5px 8px;font-size:10px;border-bottom:1px solid #e2e8f0;align-items:center;background:'+rowBg+'">';
-    fillRows += '<div style="font-weight:800;color:#4338ca;font-size:11px">'+md.r.month+'</div>';
-    fillRows += '<div style="font-size:9px;line-height:1.6">除息:$'+md.ex_nav_a.toFixed(3)+'<br>'+aFillHtml+'</div>';
-    fillRows += '<div style="font-size:9px;line-height:1.6">除息:$'+md.ex_nav_b.toFixed(2)+'<br>'+bFillHtml+'</div>';
-    fillRows += '<div style="text-align:right;font-weight:700;color:#16a34a;font-size:10px">+'+Math.round(md.monthDiv).toLocaleString()+'</div>';
-    fillRows += '</div>';
-  }
-
-  // ── 長期真實收益分析 ──
-  var firstD=data[0], lastD=data[data.length-1];
-  var aNavChg = lastD.a_nav - firstD.a_nav;
-  var bNavChg = lastD.b_nav - firstD.b_nav;
-  var aTotalDiv=0, bTotalDiv=0;
-  data.forEach(function(r){ aTotalDiv+=r.a_div; bTotalDiv+=r.b_div; });
-  var aTotalRet = (aNavChg + aTotalDiv) / firstD.a_nav * 100;
-  var bTotalRet = (bNavChg + bTotalDiv) / firstD.b_nav * 100;
-  // 聯博：配息中有多少是補本金（NAV跌多少）
-  var bNavLossAmt = Math.max(0, -bNavChg);
-  var bDivCompPct = bTotalDiv > 0 ? Math.min(100, bNavLossAmt / bTotalDiv * 100) : 0;
-  var bRealIncomePct = 100 - bDivCompPct;
-
-  // ── 組裝 HTML ──
-  var html = '';
-
-  // 說明欄（新加：本金必然補貼原理）
-  html += '<div style="font-size:10px;background:#fef3c7;border-radius:8px;padding:8px 10px;margin-bottom:8px;color:#92400e;line-height:1.6;border:1px solid #fcd34d">'
-    +'📡 <b>真實歷史數據回測</b>（MoneyDJ除息記錄 2025/01～2026/06，共'+data.length+'個月）<br>'
-    +'↑ 綠色 = NAV較上月漲；↓ 紅色 = 跌。NAV漲時月收入少（單位數少），NAV跌時月收入反而多。</div>';
-
-  // 主表格
-  html += '<div style="display:grid;grid-template-columns:58px 1fr 70px 1fr 70px 72px 80px;padding:6px 8px;font-size:10px;font-weight:700;background:#1e293b;color:white;border-radius:8px 8px 0 0">';
-  html += '<div>月份</div><div>安聯NAV</div><div style="text-align:right;color:#c4b5fd">安聯配息</div>';
-  html += '<div>聯博NAV</div><div style="text-align:right;color:#fca5a5">聯博配息</div>';
-  html += '<div style="text-align:right;color:#86efac">月收入<br><span style="font-size:9px;font-weight:400;color:#94a3b8">本金變化</span></div>';
-  html += '<div style="text-align:right;color:#93c5fd">剩餘本金</div>';
-  html += '</div>';
-  html += '<div style="border:1px solid #e2e8f0;border-top:none;border-radius:0 0 8px 8px;max-height:340px;overflow-y:auto">'+tableRows+'</div>';
-
-  // 摘要
-  html += '<div style="margin-top:10px;display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:6px">';
-  html += '<div style="background:#f0fdf4;border-radius:8px;padding:8px;text-align:center"><div style="font-size:9px;color:#166534;font-weight:700">平均月收入</div><div style="font-size:14px;font-weight:900;color:#16a34a">'+Math.round(avgMonthly).toLocaleString()+'</div><div style="font-size:9px;color:#166534">元/月</div></div>';
-  html += '<div style="background:#ecfdf5;border-radius:8px;padding:8px;text-align:center"><div style="font-size:9px;color:#166534;font-weight:700">'+data.length+'個月總配息</div><div style="font-size:14px;font-weight:900;color:#059669">'+Math.round(totalDiv).toLocaleString()+'</div></div>';
-  html += '<div style="background:#fff7ed;border-radius:8px;padding:8px;text-align:center"><div style="font-size:9px;color:#c2410c;font-weight:700">最終本金</div><div style="font-size:14px;font-weight:900;color:#ea580c">'+Math.round(capLeft).toLocaleString()+'</div><div style="font-size:9px;color:#c2410c">'+(((capLeft/P)-1)*100).toFixed(1)+'%</div></div>';
-  html += '<div style="background:#eff6ff;border-radius:8px;padding:8px;text-align:center"><div style="font-size:9px;color:#1e40af;font-weight:700">本金＋配息合計</div><div style="font-size:14px;font-weight:900;color:#2563eb">'+Math.round(totalDiv+capLeft).toLocaleString()+'</div><div style="font-size:9px;color:#1e40af">'+(((totalDiv+capLeft)/P-1)*100>=0?'+':'')+((totalDiv+capLeft)/P*100-100).toFixed(1)+'%</div></div>';
-  html += '</div>';
-
-  // ━━━ 填息分析 ━━━
-  html += '<div style="margin-top:14px;border-radius:8px;border:1px solid #c7d2fe;overflow:hidden">';
-  html += '<div style="background:#4338ca;color:white;padding:7px 10px;font-size:11px;font-weight:800">📊 填息追蹤（除息後隔月NAV vs 除息NAV）</div>';
-  html += '<div style="font-size:9px;background:#eef2ff;padding:5px 10px;color:#4338ca;line-height:1.5">'
-    +'✅ = 隔月NAV > 除息後NAV（已填息，配息為真實收益）｜❌ = 未填息（NAV繼續跌，配息部分補本金）｜🟡 = 持平<br>'
-    +'📌 注意：此為月度比較，實際2週填息情況需更細資料；且除息瞬間「配息≡本金損失」是數學必然，填息後才變真實收益。'
-    +'</div>';
-  html += '<div style="display:grid;grid-template-columns:60px 1fr 1fr 68px;padding:5px 8px;font-size:10px;font-weight:700;background:#312e81;color:white">';
-  html += '<div>月份</div><div>安聯 除息→填息?</div><div>聯博 除息→填息?</div><div style="text-align:right;color:#86efac">月配息</div>';
-  html += '</div>';
-  html += '<div style="max-height:340px;overflow-y:auto">'+fillRows+'</div>';
-
-  // 填息統計
-  html += '<div style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:6px;padding:8px;background:#f5f3ff">';
-  html += '<div style="text-align:center"><div style="font-size:9px;color:#6d28d9;font-weight:700">安聯填息率</div><div style="font-size:16px;font-weight:900;color:#7c3aed">'+fillCountA+'/'+nPairs+'</div><div style="font-size:10px;color:#7c3aed">'+(fillCountA/nPairs*100).toFixed(0)+'%</div></div>';
-  html += '<div style="text-align:center"><div style="font-size:9px;color:#991b1b;font-weight:700">聯博填息率</div><div style="font-size:16px;font-weight:900;color:#dc2626">'+fillCountB+'/'+nPairs+'</div><div style="font-size:10px;color:#dc2626">'+(fillCountB/nPairs*100).toFixed(0)+'%</div></div>';
-  html += '<div style="text-align:center"><div style="font-size:9px;color:#166534;font-weight:700">雙雙填息月</div><div style="font-size:16px;font-weight:900;color:#16a34a">'+bothFill+'月</div><div style="font-size:9px;color:#166534">'+nPairs+'月中佔'+(bothFill/nPairs*100).toFixed(0)+'%</div></div>';
-  html += '<div style="text-align:center"><div style="font-size:9px;color:#b91c1c;font-weight:700">雙雙未填息</div><div style="font-size:16px;font-weight:900;color:#ef4444">'+neitherFill+'月</div><div style="font-size:9px;color:#b91c1c">'+nPairs+'月中佔'+(neitherFill/nPairs*100).toFixed(0)+'%</div></div>';
-  html += '</div>';
-  html += '</div>';
-
-  // ━━━ 長期真實收益 vs 補本金分析 ━━━
-  html += '<div style="margin-top:10px;border-radius:8px;border:1px solid '+(bNavChg<0?'#fecaca':'#bbf7d0')+';overflow:hidden">';
-  html += '<div style="background:'+(bNavChg<0?'#7f1d1d':'#14532d')+';color:white;padding:7px 10px;font-size:11px;font-weight:800">💰 18個月真實收益 vs 補本金分析</div>';
-
-  html += '<div style="display:grid;grid-template-columns:1fr 1fr;gap:0">';
-
-  // 安聯
-  html += '<div style="padding:10px 12px;border-right:1px solid #e5e7eb">';
-  html += '<div style="font-size:11px;font-weight:800;color:#7c3aed;margin-bottom:6px">安聯AMg7（TLZF9）</div>';
-  html += '<div style="font-size:9px;color:#4b5563;line-height:2">'
-    +'NAV變化：$'+firstD.a_nav.toFixed(3)+' → $'+lastD.a_nav.toFixed(3)
-    +' <span style="color:'+(aNavChg>=0?'#16a34a':'#dc2626')+';font-weight:700">'+(aNavChg>=0?'▲':'▼')+'$'+Math.abs(aNavChg).toFixed(3)+' ('+(aNavChg/firstD.a_nav*100).toFixed(1)+'%)</span><br>'
-    +'18個月累計配息：$'+aTotalDiv.toFixed(4)+'/單位<br>'
-    +'總報酬（NAV+配息）：<span style="color:#16a34a;font-weight:800">+'+aTotalRet.toFixed(1)+'%</span>（18個月）</div>';
-  if (aNavChg >= 0) {
-    html += '<div style="margin-top:8px;padding:6px 8px;background:#dcfce7;border-radius:6px;font-size:10px;color:#166534;font-weight:700">✅ NAV上漲 → 配息100%是真實收益<br>本金未侵蝕，甚至還有資本利得</div>';
-  } else {
-    var aCompPct = Math.min(100, Math.abs(aNavChg)/aTotalDiv*100);
-    html += '<div style="margin-top:8px;padding:6px 8px;background:#fff7ed;border-radius:6px;font-size:10px;color:#92400e;font-weight:700">'
-      +'⚠️ 配息中 '+aCompPct.toFixed(0)+'% 補本金<br>真實收益約 '+(100-aCompPct).toFixed(0)+'%</div>';
-  }
-  html += '</div>';
-
-  // 聯博
-  html += '<div style="padding:10px 12px">';
-  html += '<div style="font-size:11px;font-weight:800;color:#dc2626;margin-bottom:6px">聯博美國成長（ALBT8）</div>';
-  html += '<div style="font-size:9px;color:#4b5563;line-height:2">'
-    +'NAV變化：$'+firstD.b_nav.toFixed(2)+' → $'+lastD.b_nav.toFixed(2)
-    +' <span style="color:'+(bNavChg>=0?'#16a34a':'#dc2626')+';font-weight:700">'+(bNavChg>=0?'▲':'▼')+'$'+Math.abs(bNavChg).toFixed(2)+' ('+(bNavChg/firstD.b_nav*100).toFixed(1)+'%)</span><br>'
-    +'18個月累計配息：$'+bTotalDiv.toFixed(4)+'/單位<br>'
-    +'總報酬（NAV+配息）：<span style="color:'+(bTotalRet>=0?'#16a34a':'#dc2626')+';font-weight:800">'+(bTotalRet>=0?'+':'')+bTotalRet.toFixed(1)+'%</span>（18個月）</div>';
-  if (bNavChg < 0) {
-    html += '<div style="margin-top:8px;padding:6px 8px;background:#fef2f2;border-radius:6px;font-size:10px;color:#991b1b;font-weight:700">'
-      +'⚠️ NAV跌 $'+Math.abs(bNavChg).toFixed(2)+'/單位<br>'
-      +'配息中 <b>'+bDivCompPct.toFixed(0)+'%</b> 補本金損失<br>'
-      +'真實淨收益約 <b>'+bRealIncomePct.toFixed(0)+'%</b> × 配息</div>';
-  } else {
-    html += '<div style="margin-top:8px;padding:6px 8px;background:#dcfce7;border-radius:6px;font-size:10px;color:#166534;font-weight:700">✅ NAV上漲 → 配息100%是真實收益</div>';
-  }
-  html += '</div>';
-  html += '</div>';
-
-  // 底部警示
-  html += '<div style="padding:8px 12px;background:#fafafa;font-size:9px;color:#64748b;border-top:1px solid #e5e7eb;line-height:1.6">'
-    +'💡 <b>核心原理</b>：除息當下，配息 = 本金損失（數學恆等）。要配息成為「真實收益」，需要NAV在你贖回後能填息回來。'
-    +'安聯（65%月填息率）整體NAV小漲，配息品質佳；聯博（53%填息率）NAV波動較大，約'+bDivCompPct.toFixed(0)+'%配息實為本金返還，但總報酬仍為正。'
-    +'</div>';
-
-  html += '</div>'; // end 長期分析
-
-  // ━━━ 5年情境預測 ━━━
-  var scenarios5Y = [
-    {
-      name:'樂觀：填息出場 ✅', color:'#15803d', bgHead:'#14532d', bgCard:'#f0fff4', borderColor:'#bbf7d0',
-      desc:'安聯NAV穩升＋聯博回穩，填息率高',
-      aTrend:0.002, bTrend:0.003, pA:0.75, pB:0.65,
-    },
-    {
-      name:'中性：歷史均值 📊', color:'#1d4ed8', bgHead:'#1e3a5f', bgCard:'#eff6ff', borderColor:'#bfdbfe',
-      desc:'沿用18個月實測趨勢（安聯小漲/聯博小跌）',
-      aTrend:0.0021, bTrend:-0.0053, pA:0.65, pB:0.53,
-    },
-    {
-      name:'悲觀：未填息惡化 ❌', color:'#b91c1c', bgHead:'#7f1d1d', bgCard:'#fff5f5', borderColor:'#fecaca',
-      desc:'NAV持續下跌，填息率低',
-      aTrend:-0.0017, bTrend:-0.0083, pA:0.20, pB:0.15,
-    },
-  ];
-
-  var aN0 = lastD.a_nav; // 用最新NAV起算
-  var bN0 = lastD.b_nav;
-  var aDivM = (aTotalDiv / data.length);  // 平均月配/unit
-  var bDivM = (bTotalDiv / data.length);
-
-  function calc5Y(sc) {
-    var cap = P, cumDiv = 0, cumReal = 0;
-    var aN = aN0, bN = bN0;
-    var years = [];
-    for (var m = 1; m <= 60; m++) {
-      var aY = aDivM / aN;
-      var aDivInc = cap * aY;
-      var aCapLoss = cap * (1-sc.pA) * aY;
-      var aReal = cap * sc.pA * aY;
-      var capA = cap - aCapLoss;
-
-      var bY = bDivM / bN;
-      var bDivInc = capA * bY;
-      var bCapLoss = capA * (1-sc.pB) * bY;
-      var bReal = capA * sc.pB * bY;
-      cap = capA - bCapLoss;
-
-      cumDiv += aDivInc + bDivInc;
-      cumReal += aReal + bReal;
-      aN *= (1+sc.aTrend); bN *= (1+sc.bTrend);
-
-      if (m%12===0) years.push({yr:m/12, cap:cap, cumDiv:cumDiv, cumReal:cumReal, aN:aN, bN:bN});
-    }
-    return years;
-  }
-
-  html += '<div style="margin-top:14px;border-radius:8px;border:1px solid #e2e8f0;overflow:hidden">';
-  html += '<div style="background:#0f172a;color:white;padding:8px 12px;font-size:12px;font-weight:800">🔮 5年情境預測（本金'+Math.round(P/10000)+'萬元）</div>';
-  html += '<div style="font-size:9px;background:#f1f5f9;padding:5px 10px;color:#475569">'
-    +'三種情境下，5年配息總額、本金餘額與年化報酬率預測。填息月 = 配息為真實收益；未填息月 = 配息補本金損失。</div>';
-
-  // 三情境並排
-  html += '<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:0;border-top:1px solid #e2e8f0">';
-  scenarios5Y.forEach(function(sc) {
-    var yrs = calc5Y(sc);
-    var y5 = yrs[4];
-    var annRet = (Math.pow(y5.cap+y5.cumDiv === 0 ? 1 : (y5.cap+y5.cumDiv)/P, 0.2) - 1) * 100;
-    var realPct = y5.cumDiv > 0 ? (y5.cumReal/y5.cumDiv*100).toFixed(0) : 0;
-    var lossCapPct = ((1-y5.cap/P)*100).toFixed(1);
-
-    html += '<div style="border-right:1px solid #e2e8f0;padding:0">';
-    html += '<div style="background:'+sc.bgHead+';color:white;padding:6px 8px;font-size:10px;font-weight:800">'+sc.name+'</div>';
-    html += '<div style="font-size:8.5px;color:#64748b;padding:4px 8px;background:#f8fafc;border-bottom:1px solid #e2e8f0">'+sc.desc+'</div>';
-
-    // 逐年小表格
-    html += '<table style="width:100%;border-collapse:collapse;font-size:9px">';
-    html += '<tr style="background:#e2e8f0"><th style="padding:3px 4px;text-align:left">年</th><th style="text-align:right;padding:3px 4px">本金</th><th style="text-align:right;padding:3px 4px;color:#16a34a">配息</th><th style="text-align:right;padding:3px 4px">合計</th></tr>';
-    yrs.forEach(function(y,i) {
-      var bg = i%2===0?'#fafafa':'white';
-      var tw = y.cap+y.cumDiv;
-      var twRet = ((tw/P-1)*100).toFixed(0);
-      html += '<tr style="background:'+bg+'"><td style="padding:3px 4px;font-weight:700;color:#4338ca">第'+y.yr+'年</td>'
-        +'<td style="text-align:right;padding:3px 4px">'+Math.round(y.cap/10000)+'萬</td>'
-        +'<td style="text-align:right;padding:3px 4px;color:#16a34a">+'+Math.round(y.cumDiv/10000)+'萬</td>'
-        +'<td style="text-align:right;padding:3px 4px;font-weight:700;color:'+(tw>=P?'#15803d':'#dc2626')+'">'
-        +Math.round(tw/10000)+'萬 ('+( tw>=P?'+':'')+twRet+'%)</td></tr>';
-    });
-    html += '</table>';
-
-    // 結論框
-    html += '<div style="padding:7px 8px;background:'+sc.bgCard+';border-top:1px solid '+sc.borderColor+'">';
-    html += '<div style="font-size:10px;font-weight:800;color:'+sc.color+'">5年結算</div>';
-    html += '<div style="font-size:9px;color:#374151;margin-top:3px;line-height:1.8">'
-      +'本金剩：<b>'+Math.round(y5.cap/10000)+'萬</b>（-'+lossCapPct+'%）<br>'
-      +'總配息：<b>+'+Math.round(y5.cumDiv/10000)+'萬</b><br>'
-      +'真實收益佔比：<b>'+realPct+'%</b><br>'
-      +'補本金損失：<b>'+(100-parseInt(realPct))+'%</b><br>'
-      +'年化報酬（本金+配息）：<b style="color:'+sc.color+'">'+annRet.toFixed(1)+'%/年</b>'
-      +'</div>';
-    html += '</div>';
-    html += '</div>';
-  });
-  html += '</div>'; // grid
-
-  // 底部對比表
-  html += '<div style="background:#0f172a;padding:7px 12px;font-size:9px;color:#cbd5e1;border-top:1px solid #1e293b">';
-  html += '⚠️ <b>免責聲明：</b>以上情境預測基於歷史18個月真實數據外推，非保證報酬。NAV走勢、填息率可能顯著偏離預測。建議定期檢視實際NAV趨勢，適時調整或退出。';
-  html += '</div>';
-  html += '</div>'; // 5年情境
-
-  document.getElementById('i2-rot-sim').innerHTML = html;
+function runDynBT(){calcIncome2();var body=document.getElementById('i2-bt-body');if(body)body.style.display='block';}
+function runRotationSim(){runDynBT();}
+function i2Reconcile(){
+  var ids=['i2-actual-invested','i2-actual-account','i2-actual-received'];
+  if(ids.some(function(id){var el=document.getElementById(id);return !el||el.value.trim()==='';})){i2Text('i2-recon-result','填入實際金額，即可核對帳戶與已領回現金。');return;}
+  try{var r=Income2Model.reconcile(i2Number(ids[0],NaN),i2Number(ids[1],NaN),i2Number(ids[2],NaN),i2Number('i2-actual-fees',0));
+    i2Text('i2-recon-result','帳戶＋已領回 '+i2Money(r.combined)+'元；總損益 '+(r.profit>=0?'+':'')+i2Money(r.profit)+'元（'+(r.returnRate*100).toFixed(2)+'%）。費用已反映在帳戶結果，不再重複扣除。加回列示費用的參考值為 '+(r.feeAddedBackRate*100).toFixed(2)+'%；不含解約費與年化換算。');
+  }catch(error){i2Text('i2-recon-result',error.message);}
 }
-
-// 逐月輪轉模擬（同月雙配息版）
-function runRotationSim() {
-  var P = _i2P || 0;
-  if (!P) { alert('請先在上方設定本金金額'); return; }
-  var USD = 32;
-
-  var sel = I2_IDS.filter(function(id){ return _i2Chk[id]; });
-  if (sel.length < 2) {
-    document.getElementById('i2-rot-sim').innerHTML =
-      '<div style="font-size:11px;color:#dc2626;text-align:center;padding:8px">請先勾選至少 2 檔基金</div>';
-    return;
-  }
-
-  // 若只勾安聯+聯博 → 改用真實歷史資料（18個月 MoneyDJ 實際NAV）
-  var useReal = sel.length === 2 && _i2Chk['aling'] && _i2Chk['ab']
-                && !_i2Chk['jpm'] && !_i2Chk['mg'] && !_i2Chk['blk'] && !_i2Chk['pima2']
-                && window.BT_NAV_RAW;
-  if (useReal) { runHistoricalSim(P, USD); return; }
-
-  var MONTHS = 12;
-
-  var nFunds = sel.length;
-  // 每次持有時間 = 1個月 / n檔基金（以年為單位用於capRate計算）
-  var holdFrac = 1 / (12 * nFunds);
-
-  // 週次標籤（2檔 → 第2週/第4週；3檔 → W1/W2/W3；其他 → 輪1..n）
-  var weekLabels;
-  if (nFunds === 2) weekLabels = ['🗓 月中（W2）','🗓 月底（W4）'];
-  else if (nFunds === 3) weekLabels = ['W1','W2','W3'];
-  else weekLabels = sel.map(function(_,i){ return '輪'+(i+1); });
-
-  var capital = P;
-  var totalDiv = 0;
-  var tableRows = '';
-
-  for (var mo = 0; mo < MONTHS; mo++) {
-    var moCapStart = capital;
-    var moDiv = 0;
-
-    // 月分隔header
-    tableRows += '<div style="display:grid;grid-template-columns:30px 1fr 1fr 1fr 1fr;padding:5px 8px;font-size:10px;font-weight:800;background:#1e293b;color:#94a3b8">'
-      +'<div style="color:#e2e8f0">第'+(mo+1)+'月</div>'
-      +'<div style="text-align:right">買入本金</div>'
-      +'<div style="text-align:right;color:#86efac">配息</div>'
-      +'<div style="text-align:right;color:#93c5fd">除息後NAV</div>'
-      +'<div style="text-align:right;color:#fca5a5">贖回</div>'
-      +'</div>';
-
-    for (var fi = 0; fi < nFunds; fi++) {
-      var fundId = sel[fi];
-      var f = I2_FUNDS[fundId];
-      // 持有 holdFrac 年的capRate侵蝕
-      var capFactor = Math.pow(1 + f.capRate / 100, holdFrac);
-      var units = capital / (f.navUSD * USD);
-      var divIncome = units * f.divUSD * USD;
-      var exDivNav = f.navUSD * capFactor - f.divUSD;
-      var redeemAmt = units * exDivNav * USD;
-      var capChange = redeemAmt - capital;
-
-      moDiv += divIncome;
-      totalDiv += divIncome;
-
-      var bgCol = fi % 2 === 0 ? '#f8faff' : 'white';
-      tableRows += '<div style="display:grid;grid-template-columns:30px 1fr 1fr 1fr 1fr;padding:6px 8px;font-size:10px;border-bottom:1px solid #f1f5f9;align-items:center;background:'+bgCol+'">';
-      tableRows += '<div style="font-size:9px;color:#64748b;line-height:1.3">'+weekLabels[fi]+'</div>';
-      tableRows += '<div style="font-weight:700;color:'+f.col+'">'+I2_NAMES[fundId]+'<br><span style="font-size:9px;font-weight:400;color:var(--sub)">'+incFmtP(capital)+'</span></div>';
-      tableRows += '<div style="text-align:right;color:#16a34a;font-weight:700">+'+incFmtP(divIncome)+'<br><span style="font-size:9px;font-weight:400;color:var(--sub)">yield '+(f.divUSD/f.navUSD*100).toFixed(2)+'%</span></div>';
-      tableRows += '<div style="text-align:right">$'+exDivNav.toFixed(3)+'<br><span style="font-size:9px;color:#dc2626">'+(exDivNav-f.navUSD>=0?'+':'')+(exDivNav-f.navUSD).toFixed(3)+'</span></div>';
-      tableRows += '<div style="text-align:right;font-weight:700">'+incFmtP(redeemAmt)+'<br><span style="font-size:9px;color:'+(capChange>=0?'#16a34a':'#dc2626')+'">'+(capChange>=0?'+':'')+incFmtP(capChange)+'</span></div>';
-      tableRows += '</div>';
-
-      capital = redeemAmt;
-    }
-
-    // 月小計
-    var moCapChange = capital - moCapStart;
-    tableRows += '<div style="display:grid;grid-template-columns:30px 1fr 1fr 1fr 1fr;padding:6px 8px;font-size:10px;font-weight:700;background:#f0fdf4;border-bottom:2px solid #bbf7d0">';
-    tableRows += '<div></div>';
-    tableRows += '<div style="color:#166534">月小計</div>';
-    tableRows += '<div style="text-align:right;color:#16a34a;font-size:12px">+'+incFmtP(moDiv)+'</div>';
-    tableRows += '<div></div>';
-    tableRows += '<div style="text-align:right;font-size:11px;color:'+(moCapChange>=0?'#16a34a':'#dc2626')+'">本金'+(moCapChange>=0?'+':'')+incFmtP(moCapChange)+'</div>';
-    tableRows += '</div>';
-  }
-
-  var capLeft = capital;
-  var netChange = capLeft - P;
-  var avgMonthly = totalDiv / MONTHS;
-
-  var html = '<div style="font-size:10px;background:#eff6ff;border-radius:8px;padding:8px 10px;margin-bottom:8px;color:#1e40af;line-height:1.6">'
-    +'📌 模擬邏輯：每月內依序買入 '+sel.map(function(id){return I2_NAMES[id];}).join('→')
-    +'，每檔持有約 '+Math.round(30/nFunds)+' 天後除息贖回，當月共領 '+nFunds+' 次配息。'
-    +'</div>';
-
-  html += '<div style="overflow-x:auto;max-height:400px;overflow-y:auto;border:1px solid #e2e8f0;border-radius:8px">'+tableRows+'</div>';
-
-  html += '<div style="margin-top:10px;display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:6px">';
-  html += '<div style="background:#f0fdf4;border-radius:8px;padding:8px;text-align:center"><div style="font-size:10px;color:#166534;font-weight:700">平均月配息</div><div style="font-size:14px;font-weight:900;color:#16a34a">+'+incFmtP(avgMonthly)+'</div></div>';
-  html += '<div style="background:#ecfdf5;border-radius:8px;padding:8px;text-align:center"><div style="font-size:10px;color:#166534;font-weight:700">12月總配息</div><div style="font-size:14px;font-weight:900;color:#059669">+'+incFmtP(totalDiv)+'</div></div>';
-  html += '<div style="background:'+(netChange>=0?'#f0fdf4':'#fff1f2')+';border-radius:8px;padding:8px;text-align:center"><div style="font-size:10px;color:'+(netChange>=0?'#166534':'#991b1b')+';font-weight:700">本金剩餘</div><div style="font-size:14px;font-weight:900;color:'+(netChange>=0?'#16a34a':'#dc2626')+'">'+incFmtP(capLeft)+'</div><div style="font-size:9px;color:'+(netChange>=0?'#166534':'#991b1b')+'">'+(netChange>=0?'+':'')+incFmtP(netChange)+'</div></div>';
-  html += '<div style="background:#f5f3ff;border-radius:8px;padding:8px;text-align:center"><div style="font-size:10px;color:#5b21b6;font-weight:700">配息＋本金合計</div><div style="font-size:14px;font-weight:900;color:#7c3aed">'+incFmtP(totalDiv+capLeft)+'</div></div>';
-  html += '</div>';
-  html += '<div style="margin-top:8px;font-size:10px;color:#94a3b8;line-height:1.6">💡 持有期間約'+Math.round(30/nFunds)+'天，capRate侵蝕按比例縮短計算。本金縮水主要來自capRate（NAV長期下滑），配息收入是真實現金入袋。</div>';
-
-  document.getElementById('i2-rot-sim').innerHTML = html;
+function i2RenderActuals(){
+  var total=0;
+  i2Html('i2-actual-table','<table class="i2-table"><thead><tr><th>基準日／領回日</th><th>基金</th><th>美元領回</th><th>匯率</th><th>台幣領回</th><th>推估單位</th></tr></thead><tbody>'
+    +_i2ActualRecords.map(function(r){var cash=r.twd==null?Math.round(r.usd*r.fx):r.twd;total+=cash;return '<tr><td>'+i2Esc(r.recordDate||'')+'<br>'+i2Esc(r.paidDate||'')+'</td><td>'+i2Esc(r.fund)+'</td><td>'+r.usd.toFixed(2)+'</td><td>'+r.fx+'</td><td>'+i2Money(cash)+'</td><td>'+Income2Model.estimateUnits(r.usd,r.perUnit).toFixed(2)+'</td></tr>';}).join('')+'</tbody></table>');
+  var actual=i2Number('i2-actual-received',NaN);
+  i2Text('i2-actual-check','共'+_i2ActualRecords.length+'筆，合計領回 '+i2Money(total)+'元'+(Number.isFinite(actual)?'；與累積領回差額 '+i2Money(total-actual)+'元':'')+'。推估單位受原幣配息四捨五入影響；配息紀錄不能單獨還原轉換成交價。');
+}
+async function i2ImportActual(file){
+  if(!file)return;
+  try{
+    if(file.size>1000000)throw new Error('對帳資料超過可讀取大小');
+    var data=JSON.parse(await file.text());
+    var r=Income2Model.reconcile(data.invested,data.account,data.received,data.fees);
+    var records=(data.records||[]).map(function(row){
+      var usd=Number(row.usd),fx=Number(row.fx),perUnit=Number(row.perUnit),twd=row.twd==null?null:Number(row.twd);
+      if(!Number.isFinite(usd)||usd<0||!Number.isFinite(fx)||fx<=0||!Number.isFinite(perUnit)||perUnit<=0||(twd!==null&&(!Number.isFinite(twd)||twd<0)))throw new Error('配息紀錄有無效金額');
+      return {fund:String(row.fund||''),recordDate:String(row.recordDate||''),paidDate:String(row.paidDate||''),usd:usd,fx:fx,perUnit:perUnit,twd:twd};
+    });
+    [['invested',r.invested],['account',r.account],['received',r.received],['fees',Number(data.fees)||0]].forEach(function(entry){document.getElementById('i2-actual-'+entry[0]).value=entry[1];});
+    _i2ActualRecords=records;
+    if(Number.isFinite(Number(data.rotationCapital))&&Number(data.rotationCapital)>0)document.getElementById('i2-active-capital').value=Number(data.rotationCapital);
+    if(Number.isFinite(Number(data.fx))&&Number(data.fx)>0)document.getElementById('i2-fx').value=Number(data.fx);
+    i2RenderActuals();calcIncome2();
+  }catch(error){i2Text('i2-actual-check','無法讀取：'+error.message);}
+}
+function printIncome2Report(){
+  calcIncome2();if(!_i2ModelState)return;
+  var w=window.open('','_blank');if(!w){alert('請允許開啟列印視窗');return;}
+  var sections=['i2-model-controls','i2-results-card','i2-flow-card','i2-monthly-card','i2-longterm-card'];
+  var body=sections.map(function(id){var el=document.getElementById(id);return el?el.outerHTML:'';}).join('');
+  var holder=document.createElement('div');holder.innerHTML=body;
+  var liveInputs=sections.flatMap(function(id){return Array.from(document.getElementById(id).querySelectorAll('input'));});
+  holder.querySelectorAll('input').forEach(function(input,index){input.value=liveInputs[index].value;input.checked=liveInputs[index].checked;});
+  holder.querySelectorAll('input').forEach(function(input){var span=document.createElement('span');span.textContent=input.type==='radio'?(input.checked?'已選':'未選'):input.value||'留白';input.replaceWith(span);});
+  holder.querySelectorAll('button,input[type="file"]').forEach(function(el){el.remove();});
+  holder.querySelectorAll('[style*="display:none"]').forEach(function(el){el.style.display='block';});
+  w.document.write('<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><title>基金輪替情境試算</title><style>body{font:13px "Microsoft JhengHei",sans-serif;max-width:960px;margin:24px auto;color:#172033}table{width:100%;border-collapse:collapse}td,th{border-bottom:1px solid #ddd;padding:7px;text-align:right}td:first-child,th:first-child{text-align:left}.card{margin:18px 0;padding:12px;border:1px solid #ddd;break-inside:avoid}small{display:block;color:#555}.i2-input-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.i2-step{padding:9px;border-bottom:1px solid #ddd}button{display:none}@media print{body{margin:0}}</style><h1>基金輪替情境試算</h1><p>依本頁輸入假設計算；非歷史成交回測。產生日期 '+new Date().toLocaleDateString('zh-TW')+'</p>'+holder.innerHTML+'<p>含息報酬先反映於淨值，每次配息再從淨值扣除，換入單位按當時價格重算。資料與假設日期請見上方；未輸入的費用未計入。</p></html>');
+  w.document.close();w.focus();setTimeout(function(){w.print();},250);
 }
 
 // 選擇平台情境切換
@@ -6442,8 +5660,12 @@ function calcFund() {
     calcLoan();
     // Deep link: auto-navigate based on URL hash
     (function() {
-      var h = window.location.hash;
-      if (h === '#income') {
+      var h = _initialIncome2DeepLink ? '#income2' : window.location.hash;
+      if (h === '#income2') {
+        switchTab('retire');
+        switchRetireSub('rview-income2','rtab-income2');
+        initIncome2Tab();
+      } else if (h === '#income') {
         switchTab('retire');
         switchRetireSub('rview-income','rtab-income');
         initIncomeTab();
