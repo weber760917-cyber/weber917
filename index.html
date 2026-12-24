@@ -1375,18 +1375,59 @@ body { font-family: -apple-system, BlinkMacSystemFont, 'PingFang TC', 'Microsoft
   </div>
 
 <style>
-#i2-simple-transfer .i2-simple-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
-#i2-simple-transfer label{display:flex;flex-direction:column;gap:5px;font-size:12px;color:#374151;min-width:0}
-#i2-simple-transfer input,#i2-simple-transfer select{width:100%;min-width:0;box-sizing:border-box;border:1px solid #cbd5e1;padding:9px;border-radius:7px;background:white;font:inherit;color:#172033}
-#i2-simple-transfer .i2-simple-result{padding:12px;border-radius:9px;background:#f5f3ff;margin:8px 0;font-size:12px;line-height:1.8}
-#i2-simple-transfer .i2-simple-result b{font-size:19px;color:#6d28d9}
-#dynbt-tbl table{min-width:650px;border-collapse:collapse;width:100%;font-size:11px}
-#dynbt-tbl th,#dynbt-tbl td{padding:8px 7px;border-bottom:1px solid #e2e8f0;text-align:right;vertical-align:top}
-#dynbt-tbl th{background:#eef2ff;color:#3730a3}#dynbt-tbl th:first-child,#dynbt-tbl td:first-child{text-align:left}
+#i2-simple-transfer,#i2-projection{--i2-ink:#15213b;--i2-muted:#66758c;--i2-purple:#6252d9;--i2-green:#087f73;border:1px solid #e2e7f1!important;border-radius:20px;overflow:hidden;margin-bottom:18px!important;box-shadow:0 8px 28px rgba(22,35,70,.06)}
+#i2-simple-transfer .i2-designed-head{padding:22px;background:linear-gradient(125deg,#14213d,#34366d 75%,#514b9d);color:white}
+.i2-eyebrow{font-size:10px;font-weight:700;letter-spacing:1.7px;opacity:.7;margin-bottom:8px}
+#i2-simple-transfer h2,#i2-projection h2{font-size:22px;line-height:1.35;margin:0;letter-spacing:.3px}
+.i2-head-note{font-size:12px;line-height:1.8;margin-top:8px;color:#cdd7ef}
+.i2-designed-body{padding:20px}
+#i2-simple-transfer .i2-simple-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:12px 0}
+#i2-simple-transfer label,#i2-projection .i2-assumption-label{display:flex;flex-direction:column;gap:7px;font-size:12px;font-weight:600;color:#3b4960;min-width:0}
+#i2-simple-transfer input,#i2-simple-transfer select,#i2-projection input[type=number]{width:100%;min-width:0;box-sizing:border-box;border:1px solid #dce3ee;padding:12px;border-radius:10px;background:#fbfcfe;font:inherit;font-size:14px;color:var(--i2-ink);outline:none;transition:border-color .15s,box-shadow .15s}
+#i2-simple-transfer input:focus,#i2-simple-transfer select:focus,#i2-projection input[type=number]:focus{border-color:#8a80df;box-shadow:0 0 0 3px #eeeaff}
+.i2-field-caption{font-size:11px;line-height:1.8;color:var(--i2-muted)}
+.i2-form-divider{height:1px;background:#edf0f6;margin:18px 0}
+.i2-quiet-button{border:0;background:#f0eefc;color:#6554b6;padding:7px 10px;border-radius:8px;font-size:11px;cursor:pointer}
+.i2-form-footer{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:14px 0;font-size:12px;flex-wrap:wrap}
+.i2-form-footer summary{cursor:pointer;color:#6554b6}
+.i2-output-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.i2-out-card{padding:16px;border:1px solid #e7eaf2;border-radius:14px;background:#fafbfe;min-width:0}
+.i2-out-step{font-size:10px;font-weight:800;letter-spacing:1px;color:#8b94a9;margin-bottom:8px}
+.i2-out-label{font-size:12px;color:#66758c;margin-bottom:7px;line-height:1.6;min-height:38px}
+.i2-out-value{font-size:22px;font-weight:800;color:#1e2a45;letter-spacing:-.4px;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.i2-out-meta{font-size:11px;color:#77849a;margin-top:6px;line-height:1.6}
+.i2-out-income{grid-column:1/-1;background:linear-gradient(110deg,#edf8f5,#e5f5ee);border-color:#d0e9df;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.i2-out-income .i2-out-value{color:#087f73;font-size:30px}.i2-out-income .i2-out-step{color:#399182}
+.i2-formula{font-size:11px;color:#77849a;margin-top:14px;line-height:1.9}.i2-formula summary{cursor:pointer}
+#i2-projection{background:linear-gradient(180deg,#f7f8ff,white 260px)}
+.i2-projection-head{padding:22px 20px 14px;display:flex;align-items:start;justify-content:space-between;gap:12px}
+.i2-projection-head .i2-eyebrow{color:#6a62a2;opacity:1}.i2-projection-head h2{color:var(--i2-ink)}
+.i2-model-badge{font-size:10px;white-space:nowrap;background:#ebe8fb;border:1px solid #dfd9f6;color:#7563b0;padding:5px 9px;border-radius:20px;margin-top:4px}
+.i2-projection-controls{padding:0 20px 18px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.i2-assumption-label{max-width:230px;flex:1;min-width:160px}.i2-rate-input{display:flex;align-items:center;gap:8px}.i2-rate-input input{max-width:105px}
+.i2-rate-presets{display:flex;gap:6px}.i2-rate-presets button{font-size:12px;padding:8px 13px;border:1px solid #e0ddee;background:white;color:#70668e;border-radius:9px;cursor:pointer}.i2-rate-presets button.active{background:#6252d9;border-color:#6252d9;color:white}
+.i2-projection-context{padding:0 20px 16px;font-size:12px;line-height:1.8;color:#6b7790}
+.i2-horizons{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:0 20px}
+.i2-horizon{border:1px solid #e3e7f0;border-radius:15px;background:white;padding:17px 15px;box-shadow:0 4px 12px rgba(38,51,80,.025);min-width:0}
+.i2-horizon-featured{border-color:#ada3e9;box-shadow:0 5px 18px rgba(98,82,217,.08)}
+.i2-horizon-title{display:flex;align-items:baseline;gap:5px;margin-bottom:18px;color:#283651}.i2-horizon-title strong{font-size:32px;line-height:1;font-weight:800;letter-spacing:-1px}.i2-horizon-title span{font-size:12px;color:#8b94a6}
+.i2-horizon-field{margin:13px 0}.i2-horizon-field span{display:block;font-size:11px;color:#8a94a7;margin-bottom:7px}.i2-horizon-field b{display:block;font-size:clamp(17px,2vw,23px);line-height:1.3;color:#24324c;font-variant-numeric:tabular-nums;overflow-wrap:anywhere;letter-spacing:-.4px}.i2-horizon-field.income b{color:#087f73}
+.i2-irr-row{border-top:1px solid #edf0f6;margin-top:17px;padding-top:12px;display:flex;justify-content:space-between;align-items:center;gap:5px;font-size:10px;color:#8190a5}.i2-irr-row strong{font-size:19px;font-weight:800;color:#6552c4;font-variant-numeric:tabular-nums}
+.i2-chart-wrap{margin:20px;background:#fbfcff;border:1px solid #e9edf5;border-radius:15px;padding:16px 12px 12px}
+.i2-chart-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:0 4px 8px;font-size:12px;color:#3a4860}
+.i2-chart-legend{display:flex;gap:12px;font-size:10px;color:#8792a5}.i2-chart-legend i{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:4px}
+#i2-projection-chart svg{display:block;width:100%;height:auto;overflow:visible}.i2-chart-focus{font-size:11px;line-height:1.8;color:#6e7e94;padding:2px 4px 8px;min-height:38px}
+.i2-chart-slider{display:flex;align-items:center;gap:10px;font-size:11px;color:#9aa4b4;padding:2px 4px}.i2-chart-slider span{flex:0 0 auto;white-space:nowrap}.i2-chart-slider input{flex:1;min-width:0;width:auto;accent-color:#6252d9;margin:0}
+.i2-projection-note{padding:0 20px 20px;font-size:11px;line-height:1.9;color:#8793a7}
+#i2-projection-status{padding:0 20px 16px;font-size:12px;line-height:1.7;color:#796789}
+#i2-projection-status:empty{display:none}
+#dynbt-tbl table{min-width:650px;border-collapse:collapse;width:100%;font-size:11px}#dynbt-tbl th,#dynbt-tbl td{padding:8px 7px;border-bottom:1px solid #e2e8f0;text-align:right;vertical-align:top}#dynbt-tbl th{background:#eef2ff;color:#3730a3}#dynbt-tbl th:first-child,#dynbt-tbl td:first-child{text-align:left}
+@media(max-width:520px){.i2-designed-body{padding:16px}.i2-projection-head{padding:20px 16px 12px}.i2-projection-controls{padding:0 16px 14px}.i2-projection-context{padding:0 16px 14px}.i2-horizons{padding:0 16px;gap:9px}.i2-horizon{padding:14px 10px}.i2-horizon-title strong{font-size:26px}.i2-horizon-field b{font-size:15px;letter-spacing:-.6px}.i2-horizon-field span{font-size:10px}.i2-irr-row{flex-direction:column;align-items:start;gap:5px}.i2-irr-row strong{font-size:17px}.i2-chart-wrap{margin:16px;padding:13px 8px}.i2-projection-note{padding:0 16px 18px}.i2-out-value{font-size:19px}.i2-out-income .i2-out-value{font-size:27px}.i2-out-income{align-items:start}.i2-form-footer{align-items:start}}
+@media(max-width:360px){.i2-horizons{grid-template-columns:1fr}.i2-horizon-title{margin-bottom:8px}.i2-horizon-field{display:flex;justify-content:space-between;align-items:center}.i2-irr-row{flex-direction:row}.i2-horizon-field b{font-size:22px}.i2-output-grid{grid-template-columns:1fr}.i2-out-income{grid-column:auto}}
 </style>
-<div class="card" id="i2-simple-transfer" data-income2-version="income2-moneydj-simple-20261224-v2" style="margin-bottom:12px;border:1.5px solid #8b5cf6">
-  <div class="card-head"><div class="card-title">🔄 轉倉後，買到幾單位、配多少息？</div></div>
-  <div class="card-body">
+<div class="card" id="i2-simple-transfer" data-income2-version="income2-designed-projection-20261224-v3">
+  <div class="i2-designed-head"><div class="i2-eyebrow">FUND SWITCHING</div><h2>每一次轉倉，都算得清楚</h2><div class="i2-head-note">賣出金額、新基金單位數與下一次配息，隨價格即時更新。</div></div>
+  <div class="i2-designed-body">
     <div class="i2-simple-grid">
       <label>目前持有基金<select id="i2-sell-fund" onchange="_i2HeldManual=false;i2SimpleReset()"></select></label>
       <label>準備轉入基金<select id="i2-buy-fund" onchange="i2SimpleReset()"></select></label>
@@ -1394,15 +1435,19 @@ body { font-family: -apple-system, BlinkMacSystemFont, 'PingFang TC', 'Microsoft
       <label>賣出淨值（美元）<input id="i2-sell-nav" type="number" min="0" step="any" oninput="i2SimpleCalculate()"></label>
       <label>新基金買入淨值（美元）<input id="i2-buy-nav" type="number" min="0" step="any" oninput="i2SimpleCalculate()"></label>
     </div>
-    <div style="font-size:11px;line-height:1.7;color:#64748b">單位數預設按上方本金及參考淨值估算，可直接改成實際持有數。淨值預填原頁MoneyDJ參考資料；填入實際轉出、轉入計價淨值，結果就會跟著更新。</div>
-    <details style="margin:10px 0;font-size:12px"><summary style="cursor:pointer;color:#6d28d9">查看／修改每單位配息與匯率</summary>
-      <div class="i2-simple-grid"><label>新基金每單位配息（美元）<input id="i2-next-div" type="number" min="0" step="any" oninput="i2SimpleCalculate()"></label><label>美元／台幣匯率<input id="i2-simple-fx" type="number" min="0" step="0.01" value="33.05" oninput="i2SimpleCalculate()"></label></div>
-      <div id="i2-quote-source" style="font-size:11px;color:#64748b;line-height:1.7"></div>
-    </details>
-    <div id="i2-simple-output" aria-live="polite"></div>
-    <div style="font-size:11px;color:#64748b;line-height:1.7">賣出淨值直接採你填的價格，不再重複扣除配息。此處未扣平台／保單的轉換費用。</div>
+    <div class="i2-field-caption">預填MoneyDJ參考資料，可直接改成實際持有單位與轉倉價格。</div>
+    <div class="i2-form-footer"><details><summary>修改配息金額與匯率</summary><div class="i2-simple-grid"><label>新基金每單位配息（美元）<input id="i2-next-div" type="number" min="0" step="any" oninput="i2SimpleCalculate()"></label><label>美元／台幣匯率<input id="i2-simple-fx" type="number" min="0" step="0.01" value="33.05" oninput="i2SimpleCalculate()"></label></div><div id="i2-quote-source" class="i2-field-caption"></div></details><button type="button" class="i2-quiet-button" onclick="i2SimpleReset()">重設參考價格</button></div>
+    <div class="i2-form-divider"></div><div id="i2-simple-output" aria-live="polite"></div>
   </div>
 </div>
+<section class="card" id="i2-projection" aria-labelledby="i2-projection-title">
+  <div class="i2-projection-head"><div><div class="i2-eyebrow">YOUR CASH FLOW OVER TIME</div><h2 id="i2-projection-title">5、10、20年後，可以領回多少？</h2></div><span class="i2-model-badge">假設試算</span></div>
+  <div class="i2-projection-controls"><label class="i2-assumption-label">年含息報酬率假設<div class="i2-rate-input"><input id="i2-projection-return" type="number" min="-50" max="30" step="0.5" value="0" oninput="i2ProjectionCalculate()"><span>%</span></div></label><div class="i2-rate-presets" aria-label="含息報酬假設"><button type="button" data-i2-rate="0" class="active" onclick="i2ProjectionRate(0)">0%</button><button type="button" data-i2-rate="4" onclick="i2ProjectionRate(4)">4%</button><button type="button" data-i2-rate="8" onclick="i2ProjectionRate(8)">8%</button></div></div>
+  <div id="i2-projection-context" class="i2-projection-context"></div><div id="i2-projection-status" role="status"></div>
+  <div id="i2-horizon-cards" class="i2-horizons"></div>
+  <div class="i2-chart-wrap"><div class="i2-chart-top"><strong>帳戶本金與累積領回</strong><div class="i2-chart-legend"><span><i style="background:#7768d5"></i>帳戶本金</span><span><i style="background:#149889"></i>累積領回</span></div></div><div id="i2-projection-chart"></div><div id="i2-chart-focus" class="i2-chart-focus" aria-live="polite"></div><div class="i2-chart-slider"><span>現在</span><input id="i2-projection-year" type="range" min="0" max="20" value="20" aria-label="查看不同年度預估" oninput="i2ProjectionFocus(this.value)"><span>20年</span></div></div>
+  <div class="i2-projection-note">按目前兩檔配息率、每月各領一次估算；每次領回後，以剩餘本金計算下一次配息。含息報酬先計入投資增減，再扣除領回現金。匯率固定，未另計保單／轉換費用與日後配息率調整。<br>IRR計入起始投入、每次領回與期末剩餘本金，並換算成年化。0%假設代表未加入投資增益；以上為未來情境，非歷史回測或配息承諾。</div>
+</section>
 
   <!-- 歷史回測（動態） -->
   <div class="card" style="margin-bottom:10px;border:1.5px solid #6366f1">
@@ -5101,7 +5146,42 @@ var I2_PROFILES = {
     });
     return {start:start,account:capital,cash:total,combined:capital+total,rows:rows};
   }
-  var api={transfer:transfer,backtest:backtest,version:'income2-moneydj-simple-20261224-v2'};
+  function annualIrr(initial,payments,terminal,periodsPerYear){
+    initial=valid(initial,'期初投入',false);terminal=valid(terminal,'期末本金',true);
+    if(!payments.length)throw new Error('缺少領回期間');
+    var future=payments.map(function(v){return valid(v,'領回金額',true);});
+    future[future.length-1]+=terminal;
+    if(future.every(function(v){return v===0;}))return -1;
+    function npv(rate){var discount=1,sum=-initial;for(var i=0;i<future.length;i++){discount*=1+rate;if(future[i]>0){if(discount===0)return Infinity;sum+=future[i]/discount;}}return sum;}
+    if(Math.abs(npv(0))<initial*1e-10)return 0;
+    var low=-0.9999,high=1;
+    if(npv(low)<0||npv(high)>0)return null;
+    for(var n=0;n<100;n++){var mid=(low+high)/2;if(npv(mid)>0)low=mid;else high=mid;}
+    return Math.pow(1+(low+high)/2,periodsPerYear)-1;
+  }
+  function project(options){
+    var o=options||{},capital=valid(o.capital,'起始本金',false);
+    var rate=Number(o.annualReturn==null?0:o.annualReturn),years=Number(o.years||20);
+    if(!Number.isFinite(rate)||rate<-.5||rate>.3)throw new Error('年含息報酬假設請介於−50%至30%');
+    if(!Number.isInteger(years)||years<1||years>50)throw new Error('預估年數超出範圍');
+    var yields=(o.yields||[]).map(function(v){var n=valid(v,'每期配息率',true);if(n>=1)throw new Error('每單位配息需低於參考淨值');return n;});
+    if(yields.length!==2)throw new Error('長期輪替預估需要兩檔基金');
+    var periodsPerYear=12*yields.length,factor=Math.pow(1+rate,1/periodsPerYear);
+    var balance=capital,received=0,payments=[],annual=[{year:0,account:capital,received:0,combined:capital,irr:null}];
+    for(var period=0;period<years*periodsPerYear;period++){
+      var opening=balance,available=opening*factor;
+      var payout=Math.min(available,opening*yields[period%yields.length]);
+      balance=Math.max(0,available-payout);received+=payout;payments.push(payout);
+      if((period+1)%periodsPerYear===0){
+        var year=(period+1)/periodsPerYear;
+        annual.push({year:year,account:balance,received:received,combined:balance+received,
+          irr:[5,10,20].indexOf(year)>=0?annualIrr(capital,payments,balance,periodsPerYear):null});
+      }
+    }
+    return {capital:capital,annualReturn:rate,yields:yields,periodsPerYear:periodsPerYear,
+      annual:annual,payments:payments,account:balance,received:received,combined:balance+received};
+  }
+  var api={transfer:transfer,backtest:backtest,project:project,annualIrr:annualIrr,version:'income2-designed-projection-20261224-v3'};
   if(typeof module!=='undefined'&&module.exports)module.exports=api;
   root.Income2Simple=api;
 })(typeof window!=='undefined'?window:globalThis);
@@ -5111,6 +5191,7 @@ function i2SimpleMoney(n){return Number(n).toLocaleString('zh-TW',{maximumFracti
 function i2SimpleNum(n,d){return Number(n).toLocaleString('zh-TW',{minimumFractionDigits:d,maximumFractionDigits:d});}
 function i2SimpleValue(id){return Number(document.getElementById(id).value);}
 function i2SimpleSet(id,value){var e=document.getElementById(id);if(e)e.textContent=value;}
+function i2ForwardDividend(id){return id==='ab'&&new Date()<new Date('2027-01-10T00:00:00+08:00')?0.7155:I2_FUNDS[id].divUSD;}
 function i2SimpleInit(){
   if(_i2SimpleReady)return;
   var options=I2_IDS.map(function(id){return '<option value="'+id+'">'+I2_NAMES[id]+'</option>';}).join('');
@@ -5124,7 +5205,7 @@ function i2SimpleReset(){
   var from=I2_FUNDS[sellId],to=I2_FUNDS[buyId];
   var fx=i2SimpleValue('i2-simple-fx')||I2_FX;
   document.getElementById('i2-sell-nav').value=from.navUSD;document.getElementById('i2-buy-nav').value=to.navUSD;
-  document.getElementById('i2-next-div').value=buyId==='ab'&&new Date()<new Date('2027-01-10T00:00:00+08:00')?0.7155:to.divUSD;
+  document.getElementById('i2-next-div').value=i2ForwardDividend(buyId);
   if(!_i2HeldManual)document.getElementById('i2-held-units').value=(_i2P/fx/from.navUSD).toFixed(5);
   document.getElementById('i2-quote-source').innerHTML='淨值／歷史配息：<a href="https://www.moneydj.com/funddj/ya/yp010001.djhtm?a='+I2_MONEYDJ[buyId]+'" target="_blank" rel="noopener">MoneyDJ ↗</a>'
     +(buyId==='ab'?'。聯博已公告2026/12該期每單位0.7155美元；歷史回測仍採當期配息。<a href="https://www.firstlife.com.tw/FirstWeb/file/DOCUMENT/11531" target="_blank" rel="noopener">公告 ↗</a>':'。預估金額可依最新配息公告調整。');
@@ -5137,11 +5218,12 @@ function i2SimpleCalculate(){
     if(from===to)throw new Error('請選擇不同的轉出與轉入基金');
     var r=Income2Simple.transfer(i2SimpleValue('i2-held-units'),i2SimpleValue('i2-sell-nav'),i2SimpleValue('i2-buy-nav'),i2SimpleValue('i2-next-div'),i2SimpleValue('i2-simple-fx'));
     _i2QuickResult=r;
-    document.getElementById('i2-simple-output').innerHTML='<div class="i2-simple-result">① 預估賣出金額<br><b>US$ '+i2SimpleNum(r.soldUsd,2)+'</b>　約台幣 '+i2SimpleMoney(r.soldTwd)+'元</div>'
-      +'<div class="i2-simple-result">② 轉入'+I2_NAMES[to]+'可買單位數<br><b>'+i2SimpleNum(r.newUnits,5)+' 單位</b></div>'
-      +'<div class="i2-simple-result">③ 新基金下次預估配息<br><b>US$ '+i2SimpleNum(r.payoutUsd,2)+'</b>　約台幣 <strong>'+i2SimpleMoney(r.payoutTwd)+'元</strong></div>'
-      +'<div style="font-size:11px;line-height:1.8;color:#64748b">'+i2SimpleNum(r.units,5)+'單位 × 賣出淨值'+r.sellNav+' ÷ 買入淨值'+r.buyNav+' = '+i2SimpleNum(r.newUnits,5)+'單位<br>'+i2SimpleNum(r.newUnits,5)+' × 每單位配息'+r.dividend+' = '+i2SimpleNum(r.payoutUsd,2)+'美元</div>';
-  }catch(error){_i2QuickResult=null;i2SimpleSet('i2-simple-output',error.message);}
+    document.getElementById('i2-simple-output').innerHTML='<div class="i2-output-grid"><div class="i2-out-card"><div class="i2-out-step">01 · SELL</div><div class="i2-out-label">預估賣出金額（USD）</div><div class="i2-out-value">'+i2SimpleNum(r.soldUsd,2)+'</div><div class="i2-out-meta">約台幣 '+i2SimpleMoney(r.soldTwd)+'元</div></div>'
+      +'<div class="i2-out-card"><div class="i2-out-step">02 · SWITCH</div><div class="i2-out-label">轉入'+I2_NAMES[to]+'可買單位數</div><div class="i2-out-value">'+i2SimpleNum(r.newUnits,5)+'</div><div class="i2-out-meta">基金單位</div></div>'
+      +'<div class="i2-out-card i2-out-income"><div><div class="i2-out-step">03 · RECEIVE</div><div class="i2-out-label">新基金下次預估配息</div><div class="i2-out-value">'+i2SimpleMoney(r.payoutTwd)+'<span style="font-size:13px;font-weight:500;margin-left:5px">元台幣</span></div></div><div class="i2-out-meta" style="text-align:right;align-self:end">US$ '+i2SimpleNum(r.payoutUsd,2)+'<br>每單位配息 $'+r.dividend+'</div></div></div>'
+      +'<details class="i2-formula"><summary>查看計算方式</summary>'+i2SimpleNum(r.units,5)+'單位 × 賣出淨值'+r.sellNav+' ÷ 買入淨值'+r.buyNav+' = '+i2SimpleNum(r.newUnits,5)+'單位<br>'+i2SimpleNum(r.newUnits,5)+' × 每單位配息'+r.dividend+' = '+i2SimpleNum(r.payoutUsd,2)+'美元。賣出淨值直接採用填入價格，不重複扣息；未另扣轉換費用。</details>';
+    if(typeof i2ProjectionCalculate==='function')i2ProjectionCalculate();
+  }catch(error){_i2QuickResult=null;i2SimpleSet('i2-simple-output',error.message);if(typeof i2ProjectionClear==='function')i2ProjectionClear('請先完成上方轉倉資料。');}
 }
 function calcIncome2(){
   var p=_i2P,total=0,std=0,groups={w2:0,w3:0,w4:0};
@@ -5181,11 +5263,65 @@ function printIncome2Report(){
   i2SimpleCalculate();if(!_i2QuickResult)return;
   var w=window.open('','_blank');if(!w){alert('請允許開啟列印視窗');return;}
   var from=I2_NAMES[document.getElementById('i2-sell-fund').value],to=I2_NAMES[document.getElementById('i2-buy-fund').value];
-  var report='<h1>基金轉倉試算</h1><p>'+from+' → '+to+'</p>'+document.getElementById('i2-simple-output').innerHTML;
+  var report='<h1>基金轉倉與長期領回試算</h1><p>'+from+' → '+to+'</p>'+document.getElementById('i2-simple-output').innerHTML;
+  if(typeof _i2LongResult!=='undefined'&&_i2LongResult){report+='<h2>5／10／20年領回預估</h2><p>年含息報酬假設 '+i2SimpleValue('i2-projection-return')+'%；每月兩檔各領一次，按目前配息率與剩餘本金重算。匯率固定，未另計保單及轉倉費用。</p><div class="i2-horizons">'+document.getElementById('i2-horizon-cards').innerHTML+'</div><p>IRR計入期初投入、各次領回與期末本金，換算成年化；未來數值為假設試算。</p>';}
   if(_i2BacktestResult)report+='<h2>MoneyDJ月度參考回推</h2>'+document.getElementById('dynbt-tbl').innerHTML+'<p>'+document.getElementById('dynbt-note').textContent+'</p>';
-  w.document.write('<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><title>基金轉倉試算</title><style>body{font:14px "Microsoft JhengHei",sans-serif;margin:30px;color:#172033}.i2-simple-result{padding:12px;border:1px solid #ddd;margin:10px 0}table{border-collapse:collapse;width:100%;font-size:10px}td,th{padding:6px;border-bottom:1px solid #ddd;text-align:right}</style>'+report+'<p>預估配息以新基金單位數乘每單位配息計算；未另扣轉換費用。</p></html>');w.document.close();w.focus();setTimeout(function(){w.print();},200);
+  w.document.write('<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><title>基金轉倉與領回試算</title><style>body{font:14px "Microsoft JhengHei",sans-serif;margin:30px;color:#172033}.i2-output-grid,.i2-horizons{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.i2-out-card,.i2-horizon{padding:14px;border:1px solid #ddd;border-radius:10px;margin:10px 0;break-inside:avoid}.i2-out-label,.i2-out-meta,.i2-out-step,.i2-horizon-field span{font-size:11px;color:#66758c;margin:7px 0}.i2-out-value,.i2-horizon-field b{font-size:20px;display:block;margin:8px 0}.i2-horizon-title strong{font-size:25px}.i2-horizon-field{margin:15px 0}.i2-horizon-field span{display:block}.i2-irr-row{border-top:1px solid #ddd;padding-top:8px}.i2-irr-row strong{font-size:20px;margin-left:12px}table{border-collapse:collapse;width:100%;font-size:10px}td,th{padding:6px;border-bottom:1px solid #ddd;text-align:right}details{font-size:11px}</style>'+report+'<p>預估配息以新基金單位數乘每單位配息計算；未另扣轉換費用。</p></html>');w.document.close();w.focus();setTimeout(function(){w.print();},200);
 }
 var I2_MONEYDJ={jpm:'JFZN3',aling:'TLZF9',mg:'MMG55',ab:'ALBT8',blk:'SHZW8',pima2:'PIMA2',brwt:'SHZV9'};
+
+var _i2LongResult=null,_i2PlotScale=null;
+function i2ProjectionClear(message){
+  _i2LongResult=null;i2SimpleSet('i2-projection-status',message);i2SimpleSet('i2-projection-context','');
+  ['i2-horizon-cards','i2-projection-chart','i2-chart-focus'].forEach(function(id){var e=document.getElementById(id);if(e)e.innerHTML='';});
+}
+function i2ProjectionRate(rate){document.getElementById('i2-projection-return').value=rate;i2ProjectionCalculate();}
+function i2ProjectionCalculate(){
+  if(!document.getElementById('i2-projection')||!_i2QuickResult)return;
+  try{
+    var r=_i2QuickResult,from=document.getElementById('i2-sell-fund').value,to=document.getElementById('i2-buy-fund').value;
+    var annual=i2SimpleValue('i2-projection-return')/100;
+    var yields=[r.dividend/r.buyNav,i2ForwardDividend(from)/r.sellNav];
+    _i2LongResult=Income2Simple.project({capital:r.soldTwd,annualReturn:annual,yields:yields,years:20});
+    i2SimpleSet('i2-projection-status','');
+    i2SimpleSet('i2-projection-context','以轉倉後 '+i2SimpleMoney(r.soldTwd)+'元起算，'+I2_NAMES[to]+' ↔ '+I2_NAMES[from]+'，每月各領一次。');
+    document.querySelectorAll('[data-i2-rate]').forEach(function(button){button.classList.toggle('active',Number(button.getAttribute('data-i2-rate'))===annual*100);});
+    document.getElementById('i2-horizon-cards').innerHTML=[5,10,20].map(function(year){
+      var row=_i2LongResult.annual[year],irr=row.irr==null?'—':(row.irr*100).toFixed(2)+'%';
+      return '<article class="i2-horizon'+(year===10?' i2-horizon-featured':'')+'" data-i2-horizon="'+year+'"><div class="i2-horizon-title"><strong>'+year+'</strong><span>年後</span></div>'
+        +'<div class="i2-horizon-field income"><span>累積可以領回</span><b id="i2-proj-cash-'+year+'">'+i2SimpleMoney(row.received)+'<small style="font-size:10px;font-weight:500;margin-left:3px">元</small></b></div>'
+        +'<div class="i2-horizon-field"><span>預估剩餘本金</span><b id="i2-proj-account-'+year+'">'+i2SimpleMoney(row.account)+'<small style="font-size:10px;font-weight:500;margin-left:3px">元</small></b></div>'
+        +'<div class="i2-irr-row"><span>年化 IRR</span><strong id="i2-proj-irr-'+year+'"'+(row.irr<0?' style="color:#b75266"':'')+'>'+irr+'</strong></div></article>';
+    }).join('');
+    i2ProjectionChart();i2ProjectionFocus(i2SimpleValue('i2-projection-year'));
+  }catch(error){i2ProjectionClear(error.message);}
+}
+function i2ProjectionChart(){
+  var data=_i2LongResult.annual,w=580,h=226,left=52,right=12,top=16,bottom=40;
+  var maximum=Math.max.apply(null,data.map(function(r){return Math.max(r.account,r.received);}));
+  var plotW=w-left-right,plotH=h-top-bottom;
+  _i2PlotScale={left:left,step:plotW/20,top:top,height:plotH,max:maximum,bottom:h-bottom};
+  function x(i){return left+i*plotW/20;}function y(v){return top+plotH*(1-v/maximum);}
+  function axis(v){return v>=1e8?(v/1e8).toFixed(1)+'億':v>=1e4?Math.round(v/1e4)+'萬':Math.round(v);}
+  var grid=[0,.5,1].map(function(t){var yy=y(maximum*t);return '<line x1="'+left+'" y1="'+yy+'" x2="'+(w-right)+'" y2="'+yy+'" stroke="#e9edf5"/><text x="'+(left-9)+'" y="'+(yy+5)+'" text-anchor="end" fill="#9aa5b6" font-size="15">'+axis(maximum*t)+'</text>';}).join('');
+  var labels=[0,5,10,15,20].map(function(i){return '<text x="'+x(i)+'" y="'+(h-13)+'" text-anchor="middle" fill="#9aa5b6" font-size="15">'+(i===0?'現在':i+'年')+'</text>';}).join('');
+  var account=data.map(function(r,i){return x(i)+','+y(r.account);}).join(' '),cash=data.map(function(r,i){return x(i)+','+y(r.received);}).join(' ');
+  var area=left+','+(h-bottom)+' '+account+' '+(w-right)+','+(h-bottom);
+  var milestones=[5,10,20].map(function(i){return '<circle cx="'+x(i)+'" cy="'+y(data[i].account)+'" r="4" fill="white" stroke="#7768d5" stroke-width="2"/><circle cx="'+x(i)+'" cy="'+y(data[i].received)+'" r="4" fill="white" stroke="#149889" stroke-width="2"/>';}).join('');
+  document.getElementById('i2-projection-chart').innerHTML='<svg viewBox="0 0 '+w+' '+h+'" role="img" aria-label="20年帳戶本金與累積領回趨勢" onpointermove="i2ProjectionPointer(event)" onpointerdown="i2ProjectionPointer(event)"><defs><linearGradient id="i2AccountArea" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#8c7fdf" stop-opacity=".18"/><stop offset="100%" stop-color="#8c7fdf" stop-opacity=".015"/></linearGradient></defs>'+grid+'<polygon points="'+area+'" fill="url(#i2AccountArea)"/><polyline points="'+account+'" fill="none" stroke="#7768d5" stroke-width="2.8" stroke-linejoin="round"/><polyline points="'+cash+'" fill="none" stroke="#149889" stroke-width="2.8" stroke-linejoin="round"/>'+milestones+'<line id="i2-chart-marker" x1="'+x(20)+'" x2="'+x(20)+'" y1="'+top+'" y2="'+(h-bottom)+'" stroke="#b6b1d3" stroke-dasharray="4 5"/>'+labels+'</svg>';
+}
+function i2ProjectionFocus(year){
+  if(!_i2LongResult)return;
+  year=Math.max(0,Math.min(20,Math.round(Number(year)||0)));
+  var row=_i2LongResult.annual[year],slider=document.getElementById('i2-projection-year');if(slider)slider.value=year;
+  i2SimpleSet('i2-chart-focus',(year===0?'起始金額':'第'+year+'年')+'｜帳戶本金 '+i2SimpleMoney(row.account)+'元 · 累積領回 '+i2SimpleMoney(row.received)+'元');
+  var marker=document.getElementById('i2-chart-marker');if(marker&&_i2PlotScale){var x=_i2PlotScale.left+year*_i2PlotScale.step;marker.setAttribute('x1',x);marker.setAttribute('x2',x);}
+}
+function i2ProjectionPointer(event){
+  var svg=event.currentTarget,rect=svg.getBoundingClientRect();
+  if(!_i2PlotScale||rect.width<=0)return;
+  var x=(event.clientX-rect.left)/rect.width*580;i2ProjectionFocus((x-_i2PlotScale.left)/_i2PlotScale.step);
+}
 
 // 選擇平台情境切換
 var _WF_SCENE_CFG = {
