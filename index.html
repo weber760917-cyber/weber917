@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Weber的豐功韋曄－財商分享</title>
 <meta name="description" content="每日市場重點、資產配置建議、真實理財案例，Weber 理財顧問為你整理。">
+<meta name="weber-platform-version" content="skl-dali-20261225-v1">
+<script src="assets/skl-dali.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.0/dist/chart.umd.js" integrity="sha384-iU8HYtnGQ8Cy4zl7gbNMOhsDTTKX02BTXptVP/vqAWIaTfM7isw76iyZCsjL2eVi" crossorigin="anonymous"></script>
 <style>
 :root {
@@ -1322,8 +1324,8 @@ window.I2_FUND_CARDS = {"fetchedAt":"2026-12-25T05:29:43.725Z","funds":{"jpm":{"
         <div style="font-size:10px;font-weight:700;color:#64748b;margin-bottom:5px">👤 年齡</div>
         <input id="wf-age" type="number" value="45" min="0" max="80"
           style="width:55px;border:1.5px solid #e2e8f0;border-radius:8px;padding:5px;font-size:17px;font-weight:800;text-align:center"
-          oninput="calcWorkflow()">
-        <div style="font-size:10px;color:#94a3b8;margin-top:2px">歲</div>
+          oninput="calcWorkflow();calcPlatform()">
+        <div style="font-size:10px;color:#94a3b8;margin-top:2px">保險年齡</div>
       </div>
     </div>
 
@@ -1333,6 +1335,15 @@ window.I2_FUND_CARDS = {"fetchedAt":"2026-12-25T05:29:43.725Z","funds":{"jpm":{"
         <span style="background:#1e40af;color:white;border-radius:50%;width:20px;height:20px;display:inline-flex;align-items:center;justify-content:center;font-size:10px;font-weight:900;margin-right:5px">1</span>選擇保單平台
       </div>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:5px" id="wf-plat-grid"></div>
+    </div>
+
+    <div style="background:#fff1f2;border:1.5px solid #fecdd3;border-radius:9px;padding:10px;margin-bottom:14px;font-size:11px;line-height:1.7">
+      <label for="wf-dali-sex" style="font-weight:800;color:#9f1239">超吉大利試算設定（台幣甲型）</label>
+      <select id="wf-dali-sex" onchange="calcWorkflow();calcPlatform()" style="margin-left:5px;padding:4px;border:1px solid #fda4af;border-radius:6px;font-size:12px" aria-label="超吉大利標準體費率性別">
+        <option value="male">男性標準體</option><option value="female">女性標準體</option>
+      </select>
+      <div id="wf-dali-info" aria-live="polite" style="color:#9f1239;margin-top:4px"></div>
+      <div style="color:#64748b">年齡使用上方保險年齡；以首次保費下限比例投保，基本保額固定，不套用自動調整批註。假設不追加、不部分提領、無保險金扣除額；實際費用依核保及條款。美元條件見下方商品說明。</div>
     </div>
 
     <!-- ② 配息基金 -->
@@ -1356,7 +1367,7 @@ window.I2_FUND_CARDS = {"fetchedAt":"2026-12-25T05:29:43.725Z","funds":{"jpm":{"
     <div style="margin-bottom:14px">
       <div style="font-size:12px;font-weight:800;color:#0f172a;margin-bottom:8px">
         <span style="background:#7c3aed;color:white;border-radius:50%;width:20px;height:20px;display:inline-flex;align-items:center;justify-content:center;font-size:10px;font-weight:900;margin-right:5px">3</span>配股基金（累積型）
-        <span style="font-size:10px;color:#94a3b8;font-weight:400;margin-left:4px">平台費從這裡扣 → 配息穩定</span>
+        <span style="font-size:10px;color:#94a3b8;font-weight:400;margin-left:4px">費用優先由配股帳戶扣除</span>
       </div>
       <div style="display:grid;grid-template-columns:1fr;gap:5px" id="wf-grw-grid"></div>
       <div id="wf-alloc-row" style="display:none;margin-top:8px;background:#f5f3ff;border-radius:9px;padding:11px;border:1.5px solid #ddd6fe">
@@ -1381,8 +1392,8 @@ window.I2_FUND_CARDS = {"fetchedAt":"2026-12-25T05:29:43.725Z","funds":{"jpm":{"
         <div style="font-size:10px;color:#4ade80;margin-top:2px">平台費全由配股基金承擔，配息帳戶不受影響</div>
       </div>
       <!-- 試算備注 -->
-      <div style="font-size:10px;color:#94a3b8;margin-bottom:8px;padding:7px 10px;background:#f8faff;border-radius:7px;line-height:1.6">
-        ⚠️ 試算採第4年後穩定費率；配股基金報酬率為歷史估算，不保證未來績效。
+      <div id="wf-projection-note" style="font-size:10px;color:#94a3b8;margin-bottom:8px;padding:7px 10px;background:#f8faff;border-radius:7px;line-height:1.6">
+        ⚠️ 試算依各平台年度帳戶費率；配股基金報酬率為歷史估算，不保證未來績效。
       </div>
       <!-- 情境選擇 -->
       <div style="display:flex;gap:6px;margin-bottom:7px">
@@ -1536,9 +1547,16 @@ window.I2_FUND_CARDS = {"fetchedAt":"2026-12-25T05:29:43.725Z","funds":{"jpm":{"
   <td style="padding:8px 10px;text-align:right;font-weight:700;color:#1e40af"><span id="plat-n1-yuanta">—</span></td>
   <td style="padding:8px 10px;text-align:right;font-weight:800;color:#dc2626"><span id="plat-n2-yuanta">—</span></td>
   <td style="padding:8px 10px;text-align:center;font-size:11px"><span id="plat-pct-yuanta">—</span></td>
+</tr><tr id="plat-row-skl-dali" style="border-bottom:1px solid #f1f5f9;background:#fff1f2">
+  <td style="padding:8px 10px;font-weight:800;color:#be123c">超吉大利<br><span style="font-size:10px;color:#94a3b8;font-weight:400">新光人壽 · 台幣甲型</span></td>
+  <td style="padding:8px 10px;text-align:center"><span style="font-weight:800" id="plat-fee-skl-dali">0%</span><br><span id="plat-extra-skl-dali" style="font-size:10px;color:#64748b">行政費及保險成本另計</span></td>
+  <td style="padding:8px 10px;text-align:right;font-weight:700;color:#1e40af"><span id="plat-n1-skl-dali">—</span></td>
+  <td style="padding:8px 10px;text-align:right;font-weight:800;color:#be123c"><span id="plat-n2-skl-dali">—</span></td>
+  <td style="padding:8px 10px;text-align:center;font-size:11px"><span id="plat-pct-skl-dali">—</span></td>
 </tr></tbody>
       </table>
     </div>
+    <div style="padding:9px 12px;font-size:10px;color:#64748b;line-height:1.7;border-top:1px solid #e2e8f0">超吉大利採台幣新契約示意：帳戶價值假設等於投入本金，含帳戶費、行政費及標準體保險成本；投保年齡與性別使用上方設定。保險成本以投保年齡加保單年度減1計，第4年以後選項以第4年示意。未計標的內扣費用、額外轉換及匯款費。基金可連結清單與輪替交易條件須另依投資標的批註確認。</div>
   </div>
 
   <!-- Feature cards -->
@@ -1775,7 +1793,42 @@ window.I2_FUND_CARDS = {"fetchedAt":"2026-12-25T05:29:43.725Z","funds":{"jpm":{"
     <div style="font-size:12px;color:#475569;line-height:1.7;margin-bottom:8px">最大特色：僅第1年收費0.18%/月，第2年起完全歸零！另收每月100元保單管理費（帳戶≥300萬免收）。第5年起享加值給付金+0.4%。</div>
     <div style="display:flex;flex-wrap:wrap;gap:4px"><span style="font-size:11px;background:#f1f5f9;border-radius:6px;padding:3px 8px;color:#334155;display:inline-block;margin:2px">✓ 第2年起月費率歸零</span><span style="font-size:11px;background:#f1f5f9;border-radius:6px;padding:3px 8px;color:#334155;display:inline-block;margin:2px">✓ 第5年起加值給付金+0.4%</span><span style="font-size:11px;background:#f1f5f9;border-radius:6px;padding:3px 8px;color:#334155;display:inline-block;margin:2px">✓ 每年12次免費標的轉換</span><span style="font-size:11px;background:#f1f5f9;border-radius:6px;padding:3px 8px;color:#334155;display:inline-block;margin:2px">✓ 解約費5年後歸零</span><span style="font-size:11px;background:#f1f5f9;border-radius:6px;padding:3px 8px;color:#334155;display:inline-block;margin:2px">✓ 300萬以上免管費</span></div>
   </div>
-</div></div>
+</div>
+<div id="platform-skl-dali" style="border:1.5px solid #fecdd3;border-radius:12px;overflow:hidden">
+  <div style="background:#be123c;padding:10px 14px;color:white">
+    <div style="font-weight:800;font-size:14px">超吉大利 <span style="font-size:11px;font-weight:400;opacity:0.85">— 新光人壽</span></div>
+    <div style="font-size:10px;opacity:0.9;margin-top:3px">變額萬能壽險／外幣變額萬能壽險 · 甲型 · 115/11/02 販售</div>
+  </div>
+  <div style="padding:10px 14px;font-size:12px;color:#475569;line-height:1.8">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:10px">
+      <div style="background:#f8fafc;border-radius:7px;padding:7px;font-size:11px"><div style="color:#64748b;font-weight:600">帳戶管理費</div><b style="color:#1e293b">第1年每月0.17%<br>第2年起0%</b><div>按當時帳戶價值計收；保費費用：無</div></div>
+      <div style="background:#f8fafc;border-radius:7px;padding:7px;font-size:11px"><div style="color:#64748b;font-weight:600">解約／部分提領費率</div><b style="color:#1e293b">第1年7%／第2年5%<br>第3、4年3%／第5年起0%</b><div>按解約帳戶價值／部分提領金額計收</div></div>
+      <div style="background:#f8fafc;border-radius:7px;padding:7px;font-size:11px"><div style="color:#64748b;font-weight:600">保單借款上限／利率</div><b style="color:#0891b2">台幣60%／美元20%</b><div>按借款日帳戶價值計；利率PDF未載，依申請時公告</div></div>
+      <div style="background:#f8fafc;border-radius:7px;padding:7px;font-size:11px"><div style="color:#64748b;font-weight:600">標的轉換</div><b style="color:#7c3aed">每保單年度12次免費</b><div>超過每次台幣500元／美元15元；指定計價日批註僅限適用標的及受理時點</div></div>
+    </div>
+    <div style="background:#fff1f2;border-radius:8px;padding:9px 10px;margin-bottom:10px;color:#9f1239"><b>第2年起免帳戶管理費，仍有行政管理費與保險成本。</b><br>行政費每月台幣100元／美元3元；「累積所繳保費－累積部分提領」達台幣300萬元／美元10萬元，免當月行政費。此條件依保費餘額判定。保險成本另依性別、體況、扣款時保險年齡及淨危險保額按月計收，採自然保費。</div>
+    <div style="overflow-x:auto;margin-bottom:10px"><table style="width:100%;border-collapse:collapse;font-size:11px;text-align:left">
+      <thead><tr style="background:#f1f5f9"><th style="padding:6px">受理條件</th><th style="padding:6px">台幣 TVLAAN</th><th style="padding:6px">美元 UVLAAN</th></tr></thead>
+      <tbody>
+        <tr><td style="padding:6px">首次保費下限</td><td style="padding:6px">50萬元</td><td style="padding:6px">15,000元</td></tr>
+        <tr style="background:#f8fafc"><td style="padding:6px">追加保費下限</td><td style="padding:6px">1萬元</td><td style="padding:6px">350元</td></tr>
+        <tr><td style="padding:6px">累積保費／基本保額上限</td><td style="padding:6px">各3億元</td><td style="padding:6px">各1,000萬元</td></tr>
+        <tr style="background:#f8fafc"><td style="padding:6px">基本保額最低門檻</td><td style="padding:6px">51萬元</td><td style="padding:6px">15,300元</td></tr>
+        <tr><td style="padding:6px">現金收益匯款最低額</td><td style="padding:6px">1,000元</td><td style="padding:6px">30元</td></tr>
+      </tbody></table></div>
+    <p>投保年齡15足歲至80歲，彈性繳費；首繳可轉帳或匯款，追加以自行匯款辦理。保障至保險年齡111歲之保單週年日，提供身故、完全失能及祝壽給付；不得附加附約。</p>
+    <details style="margin-top:9px;border-top:1px solid #e2e8f0;padding-top:8px"><summary style="font-weight:800;color:#be123c;cursor:pointer">基本保額、交易與保障細節</summary>
+      <p style="margin-top:6px">甲型最低基本保額＝首次保費×年齡比例，無條件進位至整數，且不低於上表門檻：15足歲～30歲190%、31～40歲160%、41～50歲140%、51～60歲120%、61～70歲110%、71～80歲102%。65歲（含）以上投保須等於上述下限；40歲（含）以下最高為累積保費10倍，超過40歲為5倍，並受合計保額上限限制。追加／變更保額須符合當時死亡給付最低比率。</p>
+      <p style="margin-top:6px">淨危險保額＝基本保額－保險金扣除額－帳戶價值，最低為0；一般身故或完全失能給付為淨危險保額加帳戶價值，給付後契約終止。受監護宣告者另適用喪葬費用保險金規定。滿期仍生存且契約有效時，按滿期日後第一個資產評價日帳戶價值給付祝壽保險金並依條款加計利息。</p>
+      <p style="margin-top:6px">可申請自動調整基本保額批註：於保單週年日達31、41、51、61、71、91歲時，依帳戶價值及約定比例調整；本頁試算未套用。指定交易計價日批註適用時，轉換賣出採T日、買入採T+1日，跨幣別匯率另依規定；不保證所有基金均適用。</p>
+      <p style="margin-top:6px">共同基金及貨幣帳戶無申購費；ETF申購／轉入費1%，另有每年保管費0.1%、管理費1.4%及標的經理費；委託投資帳戶另依條款附表。標的費用可能反映於淨值。現金收益未達最低額或未提供合規帳號時配置貨幣帳戶；合作銀行帳號例外及指定再投入依條款。外幣匯款費負擔與指定銀行優惠另依契約。</p>
+      <p style="margin-top:6px">65歲（含）以上之要保人、被保險人或繳款人須填高齡投保評估量表；投保仍須符合適合度、核保及必要體檢規範。</p>
+    </details>
+    <div style="display:flex;flex-wrap:wrap;gap:4px;margin-top:9px"><span style="font-size:11px;background:#f1f5f9;border-radius:6px;padding:3px 8px">✓ 第2年起免帳戶費</span><span style="font-size:11px;background:#f1f5f9;border-radius:6px;padding:3px 8px">✓ 第5年起解約費0%</span><span style="font-size:11px;background:#f1f5f9;border-radius:6px;padding:3px 8px">✓ 台幣／美元雙幣別</span></div>
+    <p style="font-size:10px;color:#64748b;margin-top:9px">整理依據：2026/10/27受理規定第1～8頁、11510教育訓練教材第6、8～13、18～21頁。此為萬能壽險商品整理；教材的年金險另屬不同商品。未附完整保單條款，權利義務仍依正式契約及保險公司核保為準。投資不保本，配息可能來自本金且不代表報酬率；匯率、費用及市場變動均影響實際結果。</p>
+  </div>
+</div>
+</div>
 
 </div><!-- end rview-platform -->
 
@@ -4241,6 +4294,16 @@ var PLAT_DATA = [
     highlight:'第2年起0費率',
     desc:'元大人壽旗艦投資型保單，最大特色是僅第1年收費0.18%/月，第2年起費率完全歸零！另收每月100元保單管理費（帳戶價值≥300萬免收）。第5年起享加值給付金0.4%（按前12月平均帳戶價值），等同額外多拿0.4%年化報酬。每年12次免費轉換。',
     features:['第2年起月費率歸零，長期持有成本最低','第5年起加值給付金+0.4%（額外獎勵）','每年12次免費標的轉換','解約費最低之一（5年後歸零）','300萬以上帳戶：保單管理費100元/月免收']
+  },
+  { id:'skl-dali', name:'超吉大利', company:'新光人壽', col:'#be123c',
+    fee:[0.0017,0,0,0], feePost:0,
+    surrender:[7,5,3,3,0], loanRatio:60,
+    loanRate:'PDF未載明，依申請時公告', transfer:'指定計價日批註適用時 T / T+1',
+    bonus:null, adminFee:100,
+    feeSummary:'首年0.17%／月，第2年起帳戶費0%',
+    highlight:'第2年起免帳戶管理費',
+    desc:'台幣／美元甲型變額萬能壽險，保費費用為0。首年帳戶管理費每月0.17%，第2年起免收；行政管理費及保險成本另計。行政費優惠依累積保費減累積部分提領判定。',
+    features:['15足歲至80歲','首繳台幣50萬／美元1.5萬起','每年12次免費轉換','第5年起解約費0%','台幣貸款上限60%／美元20%']
   }
 ];
 
@@ -4274,7 +4337,7 @@ function setWfAmt(v){
   highlightAmtBtn(v);
 }
 function syncPlatAmt(){
-  var v=+(document.getElementById('wf-amt')||{value:3000000}).value||3000000;
+  var v=Number((document.getElementById('wf-amt')||{value:3000000}).value);
   var el=document.getElementById('plat-amt'); if(el){el.value=v; calcPlatform();}
 }
 
@@ -4296,7 +4359,7 @@ function initWorkflow(){
   PLAT_DATA.forEach(function(p){
     var d = document.createElement('div');
     d.style.cssText = 'border:1.5px solid #e2e8f0;border-radius:8px;padding:8px 10px;cursor:pointer';
-    var feeLabel = p.fee[3]===0 ? '第4年起0%' : '月費'+(p.fee[3]*100).toFixed(2)+'%';
+    var feeLabel = p.feeSummary || (p.fee[3]===0 ? '第4年起0%' : '月費'+(p.fee[3]*100).toFixed(2)+'%');
     d.innerHTML = '<label style="display:flex;align-items:center;gap:8px;cursor:pointer">'
       +'<input type="radio" name="wf-plat" value="'+p.id+'" onchange="calcWorkflow()" style="accent-color:'+p.col+';width:15px;height:15px;flex-shrink:0">'
       +'<div><div style="font-size:11px;font-weight:800;color:'+p.col+'">'+p.name+'</div>'
@@ -4363,10 +4426,22 @@ function wfGrwChange(){
   calcWorkflow();
 }
 
+
+function daliSex(){ return (document.getElementById('wf-dali-sex')||{value:'male'}).value; }
+function updateDaliInfo(principal,age){
+  var el=document.getElementById('wf-dali-info');
+  try {
+    var basic=SklDali.basicAmount(principal,age);
+    if(el) el.textContent='最低基本保額：'+basic.toLocaleString()+'元；行政費：'+SklDali.adminFee(principal,0)+'元／月。';
+    return basic;
+  } catch(error){ if(el) el.textContent=error.message; return null; }
+}
+
 function calcWorkflow(){
   if(!_wfInited) return;
-  var P = +(document.getElementById('wf-amt')||{value:3000000}).value || 3000000;
-  var age = +(document.getElementById('wf-age')||{value:45}).value || 45;
+  var P = Number((document.getElementById('wf-amt')||{value:3000000}).value);
+  var age = Number((document.getElementById('wf-age')||{value:45}).value);
+  var daliBasic = updateDaliInfo(P,age);
 
   // Update amt display
   var ad = document.getElementById('wf-amt-display');
@@ -4377,6 +4452,7 @@ function calcWorkflow(){
   if(!pr) return;
   var plat = PLAT_DATA.find(function(x){return x.id===pr.value;});
   if(!plat) return;
+  if(plat.id==='skl-dali' && daliBasic===null){document.getElementById('wf-results').style.display='none';return;}
   // fee: per-year schedule; feePost = rate after 48 months (0 if stops)
 
   // Income funds
@@ -4441,6 +4517,24 @@ function calcWorkflow(){
   if(!tbody) return;
   tbody.innerHTML='';
 
+  var daliProjection = plat.id==='skl-dali' ? SklDali.project({premium:P,age:age,sex:daliSex(),
+    incomeShare:incPct/100,monthlyIncomeRate:effInc/12,monthlyIncomeNavReturn:adjCapErosion,
+    monthlyGrowthReturn:adjGrw/12,shock:scShock}) : null;
+  var projectionNote=document.getElementById('wf-projection-note');
+  if(projectionNote) projectionNote.textContent=daliProjection
+    ? '超吉大利逐月扣除首年0.17%帳戶費、適用行政費及隨年齡變動的標準體保險成本；優先從配股帳戶扣，不足再扣配息單位，配息會隨單位減少。帳戶耗盡後停止配息。本表為假設情境，未含標的內扣費用與額外交易費，並非契約效力或報酬保證。'
+    : '試算依各平台年度帳戶費率；配股基金報酬率為歷史估算，不保證未來績效。';
+  var sceneDescription=document.getElementById('wf-sc-desc');
+  if(sceneDescription && typeof _WF_SCENE_CFG!=='undefined'){
+    sceneDescription.textContent=daliProjection
+      ? ({opt:'樂觀',neu:'中立',pes:'悲觀'}[window._wfScene||'opt'])+'：依所選情境調整配股報酬、淨值衝擊及資本侵蝕；配息採初始假設，扣費出售配息單位後將遞減，並非固定或保證給付。'
+      : _WF_SCENE_CFG[window._wfScene||'opt'].desc;
+  }
+  var incomeBanner=document.getElementById('wf-mo-banner');
+  if(incomeBanner){
+    incomeBanner.firstElementChild.textContent=daliProjection?'假設初始每月配息（扣費後可能減少）':'📌 每月穩定配息（全程不變）';
+    incomeBanner.lastElementChild.textContent=daliProjection?'配息為情境假設；扣費出售配息單位後將遞減':'平台費全由配股基金承擔，配息帳戶不受影響';
+  }
   [5,10,20].forEach(function(yr){
     var months = yr*12;
     // Income fund: stays at P_inc (no fees, dividends paid out)
@@ -4476,6 +4570,12 @@ function calcWorkflow(){
       }
     }
 
+    var depletionLabel='';
+    if(daliProjection){
+      var ds=daliProjection.snapshots[yr];
+      inc_acc=ds.income;grw_acc=ds.growth;cumDiv=ds.dividends;
+      if(ds.depletedMonth) depletionLabel='<br><span style="font-size:9px;color:#dc2626">第'+ds.depletedMonth+'月帳戶耗盡</span>';
+    }
     var totalWealth = cumDiv + inc_acc + grw_acc;
     var annRet = (Math.pow(totalWealth/P, 1/yr) - 1) * 100;
     var diff = totalWealth - P;
@@ -4486,7 +4586,7 @@ function calcWorkflow(){
     tr.style.cssText='border-bottom:1px solid #f1f5f9;background:'+bgCol;
     tr.innerHTML=
       '<td style="padding:9px 8px;font-weight:900;font-size:12px">'+yr+'年後<br>'
-        +'<span style="font-size:9px;color:#94a3b8;font-weight:400">約'+(age+yr)+'歲</span></td>'
+        +'<span style="font-size:9px;color:#94a3b8;font-weight:400">約'+(age+yr)+'歲</span>'+depletionLabel+'</td>'
       +'<td style="padding:9px 6px;text-align:right;font-weight:800;color:#059669">'+fmt(inc_acc)+'</td>'
       +'<td style="padding:9px 6px;text-align:right;font-weight:800;color:#1e40af">'+fmt(grw_acc)+'</td>'
       +'<td style="padding:9px 6px;text-align:right;font-weight:800;color:#d97706">'+fmt(cumDiv)+'</td>'
@@ -4497,7 +4597,7 @@ function calcWorkflow(){
 
 
 function calcPlatform(){
-  var principal = +(document.getElementById('plat-amt')||{value:3000000}).value || 3000000;
+  var principal = Number((document.getElementById('plat-amt')||{value:3000000}).value);
   var yr = +((document.getElementById('plat-year')||{value:4}).value||4);
   var div1 = +((document.getElementById('plat-div1')||{value:10}).value||10);
   var div2 = +((document.getElementById('plat-div2')||{value:22}).value||22);
@@ -4517,7 +4617,21 @@ function calcPlatform(){
     var mFee = p.fee[feeIdx];
     var mFeeAmt = principal * mFee;
     var adminFeeAmt = (p.adminFee && principal < 3000000) ? p.adminFee : 0;
-    var totalFeeAmt = mFeeAmt + adminFeeAmt;
+    var insuranceFeeAmt=0;
+    if(p.id==='skl-dali'){
+      try {
+        var entryAge=Number((document.getElementById('wf-age')||{value:45}).value);
+        var basic=SklDali.basicAmount(principal,entryAge);
+        var cost=SklDali.monthlyCost({year:yr,age:entryAge+yr-1,sex:daliSex(),
+          accountValue:principal,basic:basic,paidPremiums:principal,withdrawals:0});
+        mFeeAmt=cost.account;adminFeeAmt=cost.admin;insuranceFeeAmt=cost.insurance;
+        setEl('plat-extra-skl-dali','行政'+cost.admin+'元＋保險成本'+cost.insurance.toFixed(2)+'元／月');
+      } catch(error){
+        ['fee','n1','n2','pct'].forEach(function(field){setEl('plat-'+field+'-skl-dali','—');});
+        setEl('plat-extra-skl-dali',error.message);return;
+      }
+    }
+    var totalFeeAmt = mFeeAmt + adminFeeAmt + insuranceFeeAmt;
     var bonusAmt = (p.bonus && yr >= 5) ? principal * p.bonus / 12 : 0;
     var net1 = gross1 - totalFeeAmt + bonusAmt;
     var net2 = gross2 - totalFeeAmt + bonusAmt;
