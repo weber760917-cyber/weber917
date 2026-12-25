@@ -1070,7 +1070,7 @@ body { font-family: -apple-system, BlinkMacSystemFont, 'PingFang TC', 'Microsoft
 
 </div>
 
-<div id="rview-income2" style="display:none;padding:8px 0" data-income2-version="income2-2025-backtest-20261225-v8">
+<div id="rview-income2" style="display:none;padding:8px 0" data-income2-version="income2-color-refresh-20261225-v9">
 <style>
 #rview-income2{--ic-ink:#223047;--ic-muted:#8390a0;--ic-purple:#415571;--ic-green:#138879;--ic-gold:#bb965d;--ic-line:#e6e9ed;color:var(--ic-ink)}
 #rview-income2 [hidden]{display:none!important}
@@ -1091,6 +1091,90 @@ body { font-family: -apple-system, BlinkMacSystemFont, 'PingFang TC', 'Microsoft
 @media(max-width:350px){.fc-metrics{grid-template-columns:1fr 1fr;gap:10px}.fc-metric:nth-child(3){border-left:0;padding-left:0}.fc-metric strong{font-size:21px}.fc-metric>span{font-size:9px}.fc-metric small{font-size:8px}.fc-footer{flex-wrap:wrap}.fc-title{font-size:12px}.fc-date b{font-size:10px}}
 @media(min-width:521px){.fc-metric>span{font-size:10px}.fc-desc{font-size:11px}.fc-footer{font-size:10px}.fc-metric small{font-size:9px}}
 @media(max-width:520px){.fc-metrics{grid-template-columns:1fr 1fr;gap:13px;padding:6px 14px 15px}.fc-metric{padding-left:13px}.fc-metric:nth-child(3){border-left:0;padding-left:0}.fc-metric>span{font-size:10px}.fc-metric strong{font-size:23px;letter-spacing:-.4px}.fc-metric small{font-size:9px;white-space:normal}.fc-desc{font-size:10px}.fc-footer,.fc-footer a{font-size:9px}.fc-title{font-size:13px}.fc-type{font-size:9px}.fc-date b{font-size:12px}}
+
+
+/* Income2 color and number-weight refresh */
+#rview-income2{--ic-ink:#1b2a4a;--ic-muted:#71829d;--ic-purple:#7c3aed;--ic-green:#059669;--ic-gold:#d97706;--ic-line:#e0e8f3}
+#rview-income2 .ic-hero{background:linear-gradient(125deg,#0f3460 0%,#304493 57%,#7041a7 100%);box-shadow:0 12px 30px #27478c1c}
+#rview-income2 .ic-hero:before,#rview-income2 .ic-hero:after{border-color:#a5b4fc4a}
+#rview-income2 .ic-hero .ic-eyebrow{color:#c4d8ff;font-weight:800}
+#rview-income2 .ic-hero h1{font-weight:800}
+#rview-income2 .ic-hero p{color:#e0e7ff}
+#rview-income2 .ic-hero-bottom{color:#fde68a;font-weight:600}
+#rview-income2 .ic-hero-bottom i{background:#fbbf24}
+#rview-income2 .ic-card{border-color:#e0e8f3;box-shadow:0 6px 22px #243f7609}
+#rview-income2 .ic-label{font-weight:800;color:#173b67}
+#rview-income2 .ic-number{background:#eaf2ff;border-color:#d5e4ff;color:#2563eb;font-weight:900}
+#rview-income2 #i2-client-settings>.ic-section:nth-child(2) .ic-number{background:#e9faf2;border-color:#c6efd9;color:#059669}
+#rview-income2 .ic-preset{color:#365b8c;border-color:#dbe5f5;font-weight:700}
+#rview-income2 .ic-preset:hover{background:#f0f5ff;border-color:#a5b4fc}
+#rview-income2 .ic-preset[aria-pressed=true]{background:linear-gradient(120deg,#2563eb,#6d3bd0);border-color:#5960cf;color:white;font-weight:800;box-shadow:0 5px 12px #4f46e526}
+#rview-income2 .ic-capital{background:linear-gradient(110deg,#eff6ff,#f7f4ff);border-color:#cbdcff}
+#rview-income2 .ic-capital input{color:#1e40af;font-weight:800;font-variant-numeric:tabular-nums}
+#rview-income2 .ic-currency{color:#6c87ba;font-weight:800}
+#rview-income2 .ic-count{background:#f3efff;border-color:#e2d7ff;color:#8361be}
+#rview-income2 .ic-count b{color:#6d28d9;font-weight:900}
+#i2-client-fund-jpm{--fc-accent:#b7790a;--fc-tint:#fffbeb;--fc-border:#f4deb1}
+#i2-client-fund-aling{--fc-accent:#7c3aed;--fc-tint:#f5f0ff;--fc-border:#ddd0fc}
+#i2-client-fund-mg{--fc-accent:#0284c7;--fc-tint:#f0f9ff;--fc-border:#bae6fd}
+#i2-client-fund-pima2{--fc-accent:#059669;--fc-tint:#ecfdf5;--fc-border:#a7eed4}
+#i2-client-fund-ab{--fc-accent:#e34b65;--fc-tint:#fff1f3;--fc-border:#fecdd5}
+#i2-client-fund-brwt{--fc-accent:#0891b2;--fc-tint:#ecfeff;--fc-border:#b1eaf2}
+#i2-client-fund-blk{--fc-accent:#4f46e5;--fc-tint:#f0f0ff;--fc-border:#d4d2ff}
+#rview-income2 .ic-fund{border-color:var(--fc-border)}
+#rview-income2 .ic-fund:hover{border-color:var(--fc-accent);box-shadow:0 5px 16px #2e478a0c}
+#rview-income2 .ic-fund[aria-checked=true]{background:linear-gradient(105deg,var(--fc-tint),#fff 85%);border-color:var(--fc-accent);box-shadow:0 5px 16px #2e478a0c}
+#rview-income2 .ic-fund[aria-checked=true]:before{background:var(--fc-accent);width:4px}
+#rview-income2 .fc-top{background:linear-gradient(110deg,var(--fc-tint),#fff 96%)}
+#rview-income2 .fc-title{color:var(--fc-accent);font-weight:800}
+#rview-income2 .ic-fund[aria-checked=true] .ic-fund-check{background:var(--fc-accent);border-color:var(--fc-accent)}
+#rview-income2 .fc-type{background:#dff6ec;color:#14775d;font-weight:700}
+#rview-income2 .fc-type.stock{background:#ffe2e8;color:#b93d64}
+#rview-income2 .fc-type.bond{background:#e0eeff;color:#2264aa}
+#rview-income2 .fc-date{background:#ffffffb3;border:1px solid var(--fc-border);border-radius:7px;padding:4px 7px;color:var(--fc-accent)}
+#rview-income2 .fc-date b{color:var(--fc-accent);font-weight:800}
+#rview-income2 .fc-desc{color:#7f8da3}
+#rview-income2 .fc-metric>span{color:#7d8da5;font-weight:600}
+#rview-income2 .fc-metric strong{font-weight:800;color:#1e40af;letter-spacing:-.5px}
+#rview-income2 .fc-metric:nth-child(2) strong{color:#475569}
+#rview-income2 .fc-metric.return strong{color:#059669}
+#rview-income2 .fc-metric.yield strong{color:#d97706}
+#rview-income2 .fc-footer{background:#f8faff;border-color:#e8edf7}
+#rview-income2 .fc-footer a{color:var(--fc-accent);font-weight:700}
+#rview-income2 .ic-run{background:linear-gradient(120deg,#1d4ed8,#7050c5);box-shadow:0 6px 16px #4f46e522;font-weight:800}
+#rview-income2 .ic-run:hover{background:linear-gradient(120deg,#1e40af,#643dc0)}
+#rview-income2 .ic-run span{color:#d7edff;font-weight:700}
+#rview-income2 .ic-selected{color:#6f60a3;font-weight:600}
+#rview-income2 .ic-result-header{background:linear-gradient(120deg,#0f3460,#43388c)}
+#rview-income2 .ic-result-header .ic-eyebrow{color:#b3dcff;font-weight:800}
+#rview-income2 .ic-result-header h2{font-weight:800}
+#rview-income2 .ic-result-caption{color:#d3dcf5}
+#rview-income2 .ic-print{color:#e1ddff;border-color:#b9b0ee7a;background:#ffffff0d;font-weight:700}
+#rview-income2 .ic-print:hover{background:#ffffff20}
+#rview-income2 .ic-horizon:nth-child(1){--hc-accent:#2563eb;--hc-tint:#eff6ff;--hc-border:#c6dcff}
+#rview-income2 .ic-horizon:nth-child(2){--hc-accent:#7c3aed;--hc-tint:#f5f0ff;--hc-border:#e0d2fc}
+#rview-income2 .ic-horizon:nth-child(3){--hc-accent:#059669;--hc-tint:#edfcf5;--hc-border:#b9ebd4}
+#rview-income2 .ic-horizon{border-color:var(--hc-border);border-top:4px solid var(--hc-accent);background:linear-gradient(180deg,var(--hc-tint),#fff 78%)}
+#rview-income2 .ic-year{color:var(--hc-accent);font-weight:700}
+#rview-income2 .ic-year strong{font-family:inherit;font-weight:900;color:var(--hc-accent)}
+#rview-income2 .ic-field span{color:#7c8ca3;font-weight:600}
+#rview-income2 .ic-field b{font-weight:800;color:#1e40af;letter-spacing:-.6px}
+#rview-income2 .ic-field.income b{color:#059669}
+#rview-income2 .ic-field:nth-child(4) b{color:#d97706}
+#rview-income2 .ic-field b small{font-weight:600}
+#rview-income2 .ic-irr{border-color:var(--hc-border)}
+#rview-income2 .ic-irr strong{font-weight:800;color:var(--hc-accent)}
+#rview-income2 .ic-table-head h3{font-weight:800;color:#1d4272}
+#rview-income2 .ic-table-head select{background:#f5f1ff;border-color:#ddd2f5;color:#6d3db3;font-weight:700}
+#rview-income2 .ic-table th{background:#eef3ff;color:#516d98;font-weight:700;border-color:#dce6f7}
+#rview-income2 .ic-table td{font-weight:700;color:#405c83}
+#rview-income2 .ic-table tbody tr:nth-child(even){background:#f9fbff}
+#rview-income2 .ic-table td.ic-income{font-weight:800;color:#059669}
+#rview-income2 .ic-table td:last-child{color:#1d4ed8;font-weight:800}
+#rview-income2 .ic-table tfoot td{background:#ecf3ff;color:#1e40af;font-weight:800}
+#rview-income2 .ic-details summary{color:#7452b5;font-weight:700}
+#rview-income2 .ic-source a{color:#5c63be}
+@media(max-width:520px){#rview-income2 .fc-date{padding:3px 5px}#rview-income2 .ic-horizon{border-top-width:4px}}
 
 </style>
 <header class="ic-hero"><div class="ic-eyebrow">WEBER · INCOME PLANNING</div><h1>基金輪替・配息規劃</h1><p>每月領回多少，未來本金剩多少。<br>從基金選擇到客戶報表，讓數字說清楚。</p><div class="ic-hero-bottom"><i></i> MoneyDJ 回測基準 · 2025/01/02–2025/12/31</div></header>
@@ -4752,7 +4836,7 @@ var I2_PROFILES = {
     var c=context(data,[id]),units=1/data.funds[id].nav[c.start],payments=c.events.filter(function(e){return e.recordDate>=c.start;}).map(function(e){return{id:id,exDate:e.exDate,payDate:e.payDate,recordDate:e.recordDate,dividend:e.dividend,units:units,cash:units*e.dividend};});
     return result(data,c,id,id,units,payments,[],{pair:[id]});
   }
-  var api={xirr:xirr,backtest:backtest,single:single,valuation:valuation,version:'income2-2025-backtest-20261225-v8'};
+  var api={xirr:xirr,backtest:backtest,single:single,valuation:valuation,version:'income2-color-refresh-20261225-v9'};
   if(typeof module!=='undefined'&&module.exports)module.exports=api;root.Income2History=api;
 })(typeof window!=='undefined'?window:globalThis);
 
@@ -4831,7 +4915,7 @@ var I2_PROFILES = {
     }
     return{capital:capital,pair:basis.pair,basis:basis,monthly:monthly,annual:annual,milestones:[5,10,20].map(function(year){return annual[year-1];})};
   }
-  var api={pairOrder:pairOrder,multiHistory:multiHistory,monthlyBasis:monthlyBasis,annualIrr:annualIrr,project:project,version:'income2-2025-backtest-20261225-v8'};
+  var api={pairOrder:pairOrder,multiHistory:multiHistory,monthlyBasis:monthlyBasis,annualIrr:annualIrr,project:project,version:'income2-color-refresh-20261225-v9'};
   if(typeof module!=='undefined'&&module.exports)module.exports=api;root.Income2Rotation=api;
 })(typeof window!=='undefined'?window:globalThis);
 
@@ -4912,7 +4996,7 @@ function printIncome2Report(){
   var year=Number(document.getElementById('i2-client-year').value)||1,date=new Date().toLocaleDateString('zh-TW');
   var report='<section class="report-page"><div class="report-brand">WEBER · 理財規劃</div><h1>基金輪替配息試算</h1><p class="report-sub">'+date+'｜歷史資料延伸估算</p><div class="report-info"><b>投入本金 '+i2ClientMoney(result.capital)+' 元</b><br>'+result.pair.map(function(id){var f=window.I2_FUND_CARDS.funds[id];return I2_NAMES[id]+'（'+f.type+' · 基準日約'+i2ClientRecordDays(f)+'日）';}).join('<br>')+'<br>'+(result.pair.length===1?'單檔持有':'整筆本金輪替')+'；配息領出、不再投入。</div><div class="ic-horizons">'+i2ClientHorizonHtml(result)+'</div><h2>第 '+year+' 年｜每月配息明細</h2>'+i2ClientMonthlyHtml(result,year)+'<p class="report-note">金額單位：新台幣元。第5／10／20年平均月配指該年度配息總額除以12，不代表每月固定領取相同金額。</p></section>'
     +'<section class="report-page"><div class="report-brand">WEBER · 理財規劃</div><h1>每年領回與本金變化</h1><p class="report-sub">投入本金 '+i2ClientMoney(result.capital)+' 元｜'+result.pair.map(function(id){return I2_NAMES[id];}).join(' ↔ ')+'</p>'+i2ClientAnnualHtml(result)+'<div class="report-method"><b>計算依據</b><p>'+i2ClientMethod(result)+'</p><p>'+document.getElementById('i2-client-source').textContent+'</p><p>本表為歷史情境試算，並非配息或本金保證；實際結果依基金淨值、配息公告、匯率及平台轉換條件而異。</p></div></section>';
-  w.document.write('<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><title>基金輪替配息試算</title><style>@page{size:A4 portrait;margin:14mm}*{box-sizing:border-box}body{font:11px "Microsoft JhengHei",Arial,sans-serif;color:#2e3b56;margin:0}.report-page{break-after:page}.report-page:last-child{break-after:auto}.report-brand{font-size:10px;letter-spacing:1.5px;color:#ab8d59;margin-bottom:12px}h1{font-size:25px;margin:0 0 9px}h2{font-size:14px;margin:22px 0 10px}.report-sub{font-size:10px;color:#8c96a8;margin:0 0 18px}.report-info{font-size:11px;line-height:1.9;background:#f6f8fa;padding:12px 15px;border-radius:8px;margin-bottom:17px}.ic-horizons{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.ic-horizon{border:1px solid #e3e8ee;border-radius:10px;padding:13px}.ic-year{color:#af9162;font-size:10px;margin-bottom:13px}.ic-year strong{font-size:26px;margin-right:4px;color:#425873}.ic-field{margin-top:12px}.ic-field span{display:block;font-size:9px;color:#9098a8}.ic-field b{display:block;font-size:19px;color:#4a5c78;margin-top:5px;font-weight:600}.ic-field.income b{color:#0b8877}.ic-field b small{font-size:9px;margin-left:2px}.ic-irr{display:flex;align-items:center;justify-content:space-between;border-top:1px solid #e5dfef;margin-top:13px;padding-top:10px;color:#9a8dab;font-size:9px}.ic-irr strong{font-size:17px;color:#425873}.ic-table{width:100%;border-collapse:collapse;font-size:10px}.ic-table th{background:#f4f5fa;color:#8390a4;font-size:9px;font-weight:500;padding:8px 6px;text-align:right;border-bottom:1px solid #e2e6ed}.ic-table td{padding:8px 6px;text-align:right;border-bottom:1px solid #edf0f4}.ic-table th:first-child,.ic-table td:first-child{text-align:left}.ic-income{color:#0b8877}.ic-table tfoot td{background:#f7f8fc;font-weight:600}.report-note,.report-method{font-size:9px;line-height:1.9;color:#8992a4;margin-top:14px}.report-method p{margin:6px 0}.report-page .ic-table td{padding:6px 5px}.report-page .ic-table th{padding:7px 5px}tr,.ic-horizon{break-inside:avoid}a{color:inherit;text-decoration:none}body{-webkit-print-color-adjust:exact;print-color-adjust:exact}</style></head><body>'+report+'</body></html>');
+  w.document.write('<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><title>基金輪替配息試算</title><style>@page{size:A4 portrait;margin:14mm}*{box-sizing:border-box}body{font:11px "Microsoft JhengHei",Arial,sans-serif;color:#2e3b56;margin:0}.report-page{break-after:page}.report-page:last-child{break-after:auto}.report-brand{font-size:10px;letter-spacing:1.5px;color:#ab8d59;margin-bottom:12px}h1{font-size:25px;margin:0 0 9px}h2{font-size:14px;margin:22px 0 10px}.report-sub{font-size:10px;color:#8c96a8;margin:0 0 18px}.report-info{font-size:11px;line-height:1.9;background:#f6f8fa;padding:12px 15px;border-radius:8px;margin-bottom:17px}.ic-horizons{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.ic-horizon{border:1px solid #e3e8ee;border-radius:10px;padding:13px}.ic-year{color:#af9162;font-size:10px;margin-bottom:13px}.ic-year strong{font-size:26px;margin-right:4px;color:#425873}.ic-field{margin-top:12px}.ic-field span{display:block;font-size:9px;color:#9098a8}.ic-field b{display:block;font-size:19px;color:#4a5c78;margin-top:5px;font-weight:600}.ic-field.income b{color:#0b8877}.ic-field b small{font-size:9px;margin-left:2px}.ic-irr{display:flex;align-items:center;justify-content:space-between;border-top:1px solid #e5dfef;margin-top:13px;padding-top:10px;color:#9a8dab;font-size:9px}.ic-irr strong{font-size:17px;color:#425873}.ic-table{width:100%;border-collapse:collapse;font-size:10px}.ic-table th{background:#f4f5fa;color:#8390a4;font-size:9px;font-weight:500;padding:8px 6px;text-align:right;border-bottom:1px solid #e2e6ed}.ic-table td{padding:8px 6px;text-align:right;border-bottom:1px solid #edf0f4}.ic-table th:first-child,.ic-table td:first-child{text-align:left}.ic-income{color:#0b8877}.ic-table tfoot td{background:#f7f8fc;font-weight:600}.report-note,.report-method{font-size:9px;line-height:1.9;color:#8992a4;margin-top:14px}.report-method p{margin:6px 0}.report-page .ic-table td{padding:6px 5px}.report-page .ic-table th{padding:7px 5px}tr,.ic-horizon{break-inside:avoid}a{color:inherit;text-decoration:none}body{-webkit-print-color-adjust:exact;print-color-adjust:exact}.report-brand{color:#4f46e5;font-weight:800} h1{color:#0f3460;font-weight:800} h2{color:#1d4ed8;font-weight:800} .report-info{background:#eff6ff;border-left:3px solid #4f6cce;color:#2a4773} .report-info b{color:#1e40af;font-weight:800} .ic-horizon{border-top-width:3px} .ic-horizon:nth-child(1){border-color:#c6dcff;border-top-color:#2563eb;background:#f2f7ff} .ic-horizon:nth-child(2){border-color:#e0d2fc;border-top-color:#7c3aed;background:#f7f3ff} .ic-horizon:nth-child(3){border-color:#b9ebd4;border-top-color:#059669;background:#f1fcf7} .ic-year{color:#607393;font-weight:700} .ic-year strong{font-family:Arial,sans-serif;font-weight:900} .ic-horizon:nth-child(1) .ic-year strong,.ic-horizon:nth-child(1) .ic-irr strong{color:#2563eb} .ic-horizon:nth-child(2) .ic-year strong,.ic-horizon:nth-child(2) .ic-irr strong{color:#7c3aed} .ic-horizon:nth-child(3) .ic-year strong,.ic-horizon:nth-child(3) .ic-irr strong{color:#059669} .ic-field b{font-weight:800;color:#1e40af} .ic-field.income b{color:#059669} .ic-field:nth-child(4) b{color:#d97706} .ic-irr strong{font-weight:800} .ic-table th{background:#edf3ff;color:#4c6691;font-weight:700} .ic-table td{font-weight:700;color:#405b80} .ic-table td.ic-income{font-weight:800;color:#059669} .ic-table td:last-child{font-weight:800;color:#1d4ed8} .ic-table tfoot td{background:#edf3ff;color:#1e40af;font-weight:800} </style></head><body>'+report+'</body></html>');
   w.document.close();w.focus();setTimeout(function(){w.print();},200);
 }
 
