@@ -1070,7 +1070,7 @@ body { font-family: -apple-system, BlinkMacSystemFont, 'PingFang TC', 'Microsoft
 
 </div>
 
-<div id="rview-income2" style="display:none;padding:8px 0" data-income2-version="income2-recommendations-20261225-v11">
+<div id="rview-income2" style="display:none;padding:8px 0" data-income2-version="income2-client-print-20261225-v12">
 <style>
 #rview-income2{--ic-ink:#223047;--ic-muted:#8390a0;--ic-purple:#415571;--ic-green:#138879;--ic-gold:#bb965d;--ic-line:#e6e9ed;color:var(--ic-ink)}
 #rview-income2 [hidden]{display:none!important}
@@ -1237,6 +1237,19 @@ body { font-family: -apple-system, BlinkMacSystemFont, 'PingFang TC', 'Microsoft
 #rview-income2 .i2r-note{font-size:10px;line-height:1.9;color:#98a2b4;margin:11px 0 0}
 @media(max-width:520px){#rview-income2 .i2r-head{padding:21px 17px;gap:9px}#rview-income2 .i2r-head h2{font-size:18px}#rview-income2 .i2r-head .ic-eyebrow{font-size:8px;letter-spacing:1.3px}#rview-income2 .i2r-badge{font-size:8px;padding:5px 7px}#rview-income2 .i2r-head p{font-size:10px}#rview-income2 .i2r-card-top{padding:17px 14px 11px}#rview-income2 .i2r-pair{font-size:15px;gap:6px}#rview-income2 .i2r-metrics{grid-template-columns:1fr 1fr;gap:13px 12px;padding:8px 14px 16px}#rview-income2 .i2r-metric strong{font-size:23px}#rview-income2 .i2r-foot{padding:12px 14px}#rview-income2 .i2r-use{width:100%;text-align:center;padding:12px}#rview-income2 .i2r-frequency{width:100%}}
 
+
+/* Client report actions */
+#rview-income2 .ic-client-report-tools{display:flex;align-items:center;justify-content:space-between;gap:12px 15px;flex-wrap:wrap;background:linear-gradient(110deg,#eff6ff,#f5f0ff);border-bottom:1px solid #dce6f6;padding:19px 24px}
+#rview-income2 .ic-client-report-copy{flex:1;min-width:180px}
+#rview-income2 .ic-client-report-copy>strong{display:block;font-size:14px;font-weight:800;color:#254778;line-height:1.7}
+#rview-income2 .ic-client-report-copy p{font-size:10px;line-height:1.9;color:#7e8ba4;margin-top:3px}
+#rview-income2 .ic-client-report-button{border:0;border-radius:10px;background:linear-gradient(115deg,#2563eb,#6d3bc5);color:white;padding:13px 17px;font:inherit;font-size:12px;font-weight:800;line-height:1.7;cursor:pointer;white-space:nowrap;box-shadow:0 5px 12px #4f46e51c}
+#rview-income2 .ic-client-report-button:hover{filter:brightness(.95)}
+#rview-income2 .ic-client-report-hint{width:100%;font-size:10px;line-height:1.9;color:#8b95ab;margin:0}
+#rview-income2 .ic-client-report-status{width:100%;font-size:11px;color:#b24f64;line-height:1.8;margin:0}
+#rview-income2 .ic-client-report-status:empty{display:none}
+@media(max-width:520px){#rview-income2 .ic-client-report-tools{padding:18px 17px}#rview-income2 .ic-client-report-copy{min-width:100%}#rview-income2 .ic-client-report-button{width:100%;font-size:13px;padding:14px}#rview-income2 .ic-client-report-copy p{font-size:10px}}
+
 </style>
 <header class="ic-hero"><div class="ic-eyebrow">WEBER · INCOME PLANNING</div><h1>基金輪替・配息規劃</h1><p>每月領回多少，未來本金剩多少。<br>從基金選擇到客戶報表，讓數字說清楚。</p><div class="ic-hero-bottom"><i></i> MoneyDJ 回測基準 · 2025/01/02–2025/12/31</div></header>
 <div class="ic-card" id="i2-client-settings">
@@ -1252,7 +1265,14 @@ body { font-family: -apple-system, BlinkMacSystemFont, 'PingFang TC', 'Microsoft
 <div id="i2-client-empty" class="ic-empty">選好基金與本金，開始查看每月配息及未來本金。<br>試算完成後，可直接列印客戶報表。</div>
 
 <section id="i2-client-results" class="ic-card" hidden>
-  <div class="ic-result-header"><div><div class="ic-eyebrow">YOUR CASH FLOW PLAN</div><h2>輪替配息試算結果</h2><div id="i2-client-caption" class="ic-result-caption"></div></div><button type="button" id="i2-client-print" class="ic-print" onclick="printIncome2Report()">列印報表</button></div>
+  <div class="ic-result-header"><div><div class="ic-eyebrow">YOUR CASH FLOW PLAN</div><h2>輪替配息試算結果</h2><div id="i2-client-caption" class="ic-result-caption"></div></div></div>
+<div id="i2-client-report-tools" class="ic-client-report-tools">
+  <div class="ic-client-report-copy"><strong>回測完成，客戶報表已就緒</strong><p id="i2-client-report-meta"></p></div>
+  <button type="button" id="i2-client-print" class="ic-client-report-button" onclick="printIncome2Report()">列印客戶報表／存成 PDF</button>
+  <p class="ic-client-report-hint">報表包含回測摘要、5／10／20 年結果、目前檢視年度的月配明細與年度總表。</p>
+  <p id="i2-client-report-status" class="ic-client-report-status" role="status"></p>
+</div>
+
   <div class="ic-section"><div id="i2-client-horizons" class="ic-horizons"></div><div id="i2-client-method" class="ic-note"></div></div>
   <div class="ic-section"><div class="ic-table-head"><div><h3>每個月可以領多少？</h3><div class="ic-hint" style="margin-top:5px">各基金配息、本月合計與月底本金</div></div><select id="i2-client-year" aria-label="查看年度逐月配息" onchange="i2ClientMonthTable(this.value)"></select></div><div id="i2-client-monthly" class="ic-scroll"></div></div>
   <div class="ic-section"><details class="ic-details"><summary>查看每年累積領回與剩餘本金</summary><div id="i2-client-annual" class="ic-scroll"></div></details><div id="i2-client-source" class="ic-note ic-source"></div></div>
@@ -4902,7 +4922,7 @@ var I2_PROFILES = {
     var c=context(data,[id]),units=1/data.funds[id].nav[c.start],payments=c.events.filter(function(e){return e.recordDate>=c.start;}).map(function(e){return{id:id,exDate:e.exDate,payDate:e.payDate,recordDate:e.recordDate,dividend:e.dividend,units:units,cash:units*e.dividend};});
     return result(data,c,id,id,units,payments,[],{pair:[id]});
   }
-  var api={xirr:xirr,backtest:backtest,single:single,valuation:valuation,version:'income2-recommendations-20261225-v11'};
+  var api={xirr:xirr,backtest:backtest,single:single,valuation:valuation,version:'income2-client-print-20261225-v12'};
   if(typeof module!=='undefined'&&module.exports)module.exports=api;root.Income2History=api;
 })(typeof window!=='undefined'?window:globalThis);
 
@@ -4981,7 +5001,7 @@ var I2_PROFILES = {
     }
     return{capital:capital,pair:basis.pair,basis:basis,monthly:monthly,annual:annual,milestones:[5,10,20].map(function(year){return annual[year-1];})};
   }
-  var api={pairOrder:pairOrder,multiHistory:multiHistory,monthlyBasis:monthlyBasis,annualIrr:annualIrr,project:project,version:'income2-recommendations-20261225-v11'};
+  var api={pairOrder:pairOrder,multiHistory:multiHistory,monthlyBasis:monthlyBasis,annualIrr:annualIrr,project:project,version:'income2-client-print-20261225-v12'};
   if(typeof module!=='undefined'&&module.exports)module.exports=api;root.Income2Rotation=api;
 })(typeof window!=='undefined'?window:globalThis);
 
@@ -5061,15 +5081,45 @@ function runIncome2Client(){
   }catch(error){_i2ClientResult=null;document.getElementById('i2-client-results').hidden=true;document.getElementById('i2-client-empty').hidden=false;i2ClientText('i2-client-status',error.message);}
 }
 function i2ClientMonthTable(year){if(!_i2ClientResult)return;year=Number(year);if(!Number.isInteger(year)||year<1||year>20)return;document.getElementById('i2-client-monthly').innerHTML=i2ClientMonthlyHtml(_i2ClientResult,year);}
-function printIncome2Report(){
-  if(!_i2ClientResult){i2ClientText('i2-client-status','請先完成試算，再列印報表。');return;}
-  var result=_i2ClientResult,w=window.open('','_blank');if(!w){alert('請允許開啟列印視窗');return;}
-  var year=Number(document.getElementById('i2-client-year').value)||1,date=new Date().toLocaleDateString('zh-TW');
-  var report='<section class="report-page"><div class="report-brand">WEBER · 理財規劃</div><h1>基金輪替配息試算</h1><p class="report-sub">'+date+'｜歷史資料延伸估算</p><div class="report-info"><b>投入本金 '+i2ClientMoney(result.capital)+' 元</b><br>'+result.pair.map(function(id){var f=window.I2_FUND_CARDS.funds[id];return I2_NAMES[id]+'（'+f.type+' · 基準日約'+i2ClientRecordDays(f)+'日）';}).join('<br>')+'<br>'+(result.pair.length===1?'單檔持有':'整筆本金輪替')+'；配息領出、不再投入。</div><div class="ic-horizons">'+i2ClientHorizonHtml(result)+'</div><h2>第 '+year+' 年｜每月配息明細</h2>'+i2ClientMonthlyHtml(result,year)+'<p class="report-note">金額單位：新台幣元。第5／10／20年平均月配指該年度配息總額除以12，不代表每月固定領取相同金額。</p></section>'
-    +'<section class="report-page"><div class="report-brand">WEBER · 理財規劃</div><h1>每年領回與本金變化</h1><p class="report-sub">投入本金 '+i2ClientMoney(result.capital)+' 元｜'+result.pair.map(function(id){return I2_NAMES[id];}).join(' ↔ ')+'</p>'+i2ClientAnnualHtml(result)+'<div class="report-method"><b>計算依據</b><p>'+i2ClientMethod(result)+'</p><p>'+document.getElementById('i2-client-source').textContent+'</p><p>本表為歷史情境試算，並非配息或本金保證；實際結果依基金淨值、配息公告、匯率及平台轉換條件而異。</p></div></section>';
-  w.document.write('<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><title>基金輪替配息試算</title><style>@page{size:A4 portrait;margin:14mm}*{box-sizing:border-box}body{font:11px "Microsoft JhengHei",Arial,sans-serif;color:#2e3b56;margin:0}.report-page{break-after:page}.report-page:last-child{break-after:auto}.report-brand{font-size:10px;letter-spacing:1.5px;color:#ab8d59;margin-bottom:12px}h1{font-size:25px;margin:0 0 9px}h2{font-size:14px;margin:22px 0 10px}.report-sub{font-size:10px;color:#8c96a8;margin:0 0 18px}.report-info{font-size:11px;line-height:1.9;background:#f6f8fa;padding:12px 15px;border-radius:8px;margin-bottom:17px}.ic-horizons{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.ic-horizon{border:1px solid #e3e8ee;border-radius:10px;padding:13px}.ic-year{color:#af9162;font-size:10px;margin-bottom:13px}.ic-year strong{font-size:26px;margin-right:4px;color:#425873}.ic-field{margin-top:12px}.ic-field span{display:block;font-size:9px;color:#9098a8}.ic-field b{display:block;font-size:19px;color:#4a5c78;margin-top:5px;font-weight:600}.ic-field.income b{color:#0b8877}.ic-field b small{font-size:9px;margin-left:2px}.ic-irr{display:flex;align-items:center;justify-content:space-between;border-top:1px solid #e5dfef;margin-top:13px;padding-top:10px;color:#9a8dab;font-size:9px}.ic-irr strong{font-size:17px;color:#425873}.ic-table{width:100%;border-collapse:collapse;font-size:10px}.ic-table th{background:#f4f5fa;color:#8390a4;font-size:9px;font-weight:500;padding:8px 6px;text-align:right;border-bottom:1px solid #e2e6ed}.ic-table td{padding:8px 6px;text-align:right;border-bottom:1px solid #edf0f4}.ic-table th:first-child,.ic-table td:first-child{text-align:left}.ic-income{color:#0b8877}.ic-table tfoot td{background:#f7f8fc;font-weight:600}.report-note,.report-method{font-size:9px;line-height:1.9;color:#8992a4;margin-top:14px}.report-method p{margin:6px 0}.report-page .ic-table td{padding:6px 5px}.report-page .ic-table th{padding:7px 5px}tr,.ic-horizon{break-inside:avoid}a{color:inherit;text-decoration:none}body{-webkit-print-color-adjust:exact;print-color-adjust:exact}.report-brand{color:#4f46e5;font-weight:800} h1{color:#0f3460;font-weight:800} h2{color:#1d4ed8;font-weight:800} .report-info{background:#eff6ff;border-left:3px solid #4f6cce;color:#2a4773} .report-info b{color:#1e40af;font-weight:800} .ic-horizon{border-top-width:3px} .ic-horizon:nth-child(1){border-color:#c6dcff;border-top-color:#2563eb;background:#f2f7ff} .ic-horizon:nth-child(2){border-color:#e0d2fc;border-top-color:#7c3aed;background:#f7f3ff} .ic-horizon:nth-child(3){border-color:#b9ebd4;border-top-color:#059669;background:#f1fcf7} .ic-year{color:#607393;font-weight:700} .ic-year strong{font-family:Arial,sans-serif;font-weight:900} .ic-horizon:nth-child(1) .ic-year strong,.ic-horizon:nth-child(1) .ic-irr strong{color:#2563eb} .ic-horizon:nth-child(2) .ic-year strong,.ic-horizon:nth-child(2) .ic-irr strong{color:#7c3aed} .ic-horizon:nth-child(3) .ic-year strong,.ic-horizon:nth-child(3) .ic-irr strong{color:#059669} .ic-field b{font-weight:800;color:#1e40af} .ic-field.income b{color:#059669} .ic-field:nth-child(4) b{color:#d97706} .ic-irr strong{font-weight:800} .ic-table th{background:#edf3ff;color:#4c6691;font-weight:700} .ic-table td{font-weight:700;color:#405b80} .ic-table td.ic-income{font-weight:800;color:#059669} .ic-table td:last-child{font-weight:800;color:#1d4ed8} .ic-table tfoot td{background:#edf3ff;color:#1e40af;font-weight:800} </style></head><body>'+report+'</body></html>');
-  w.document.close();w.focus();setTimeout(function(){w.print();},200);
+var I2_CLIENT_REPORT_CSS="@page{size:A4 portrait;margin:12mm 14mm}\n*{box-sizing:border-box}\nbody{font-family:\"Microsoft JhengHei\",Arial,sans-serif;font-size:10px;color:#334966;margin:0;background:#edf2f9;-webkit-print-color-adjust:exact;print-color-adjust:exact}\n.report-tools{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;max-width:850px;margin:0 auto;padding:13px 20px;background:#1e3656;color:#d9e6fb;box-shadow:0 3px 12px #1d355622}\n.report-tools strong{display:block;color:white;font-size:13px;font-weight:800}\n.report-tools small{display:block;font-size:10px;line-height:1.8;color:#b9c9e2;margin-top:3px}\n.report-tool-buttons{display:flex;gap:8px}\n.report-tools button{border:0;border-radius:7px;padding:10px 15px;background:#6551cc;color:white;font:inherit;font-size:12px;font-weight:800;cursor:pointer}\n.report-tools button.secondary{background:#ffffff12;border:1px solid #8b9ab055;color:#d1ddf1;font-weight:600}\n.report-page{width:210mm;min-height:297mm;margin:18px auto;padding:12mm 14mm;background:white;box-shadow:0 6px 24px #29456816}\n.report-brand{font-size:9px;letter-spacing:1.6px;color:#6665b8;font-weight:800;margin-bottom:6px}\nh1{font-size:23px;line-height:1.4;color:#173d6d;margin:0 0 6px;font-weight:800}\nh2{font-size:12px;line-height:1.5;color:#24599a;margin:10px 0 7px;font-weight:800}\n.report-sub{font-size:9px;line-height:1.8;color:#8a98ac;margin:0 0 10px}\n.report-info{padding:9px 13px;background:#f0f5ff;border-left:3px solid #5471d5;border-radius:7px;line-height:1.6;margin-bottom:10px}\n.report-capital{font-size:14px;color:#1e40af;font-weight:800;margin-bottom:6px}\n.report-funds{display:flex;gap:5px 9px;flex-wrap:wrap;margin:3px 0}\n.report-fund{font-size:10px;font-weight:700;color:#3f5c85}\n.report-fund small{font-size:8px;font-weight:500;color:#929cb0;margin-left:4px}\n.report-mode{font-size:9px;color:#8492aa;margin-top:4px}\n.report-history-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}\n.report-history-item{background:#f7f9fd;border:1px solid #e5ebf5;padding:7px 11px;border-radius:8px}\n.report-history-item span{display:block;font-size:8px;line-height:1.6;color:#8899b0}\n.report-history-item strong{display:block;font-size:17px;font-weight:800;letter-spacing:-.4px;margin-top:4px;color:#1e40af;font-variant-numeric:tabular-nums}\n.report-history-item:first-child strong{color:#059669}.report-history-item:last-child strong{color:#7c3aed}\n.report-history-item small{font-size:8px;font-weight:500;margin-left:2px}\n.ic-horizons{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}\n.ic-horizon{padding:10px;border:1px solid #cbdfff;border-top:3px solid #2563eb;border-radius:9px;background:#f4f8ff;min-width:0}\n.ic-horizon:nth-child(2){border-color:#ded2fa;border-top-color:#7c3aed;background:#f8f5ff}\n.ic-horizon:nth-child(3){border-color:#bee9d7;border-top-color:#059669;background:#f3fcf7}\n.ic-year{font-size:9px;color:#7c8fa9;margin-bottom:8px}\n.ic-year strong{font-family:Arial,sans-serif;font-size:25px;font-weight:900;margin-right:4px;color:#2563eb;line-height:1}\n.ic-horizon:nth-child(2) .ic-year strong,.ic-horizon:nth-child(2) .ic-irr strong{color:#7c3aed}\n.ic-horizon:nth-child(3) .ic-year strong,.ic-horizon:nth-child(3) .ic-irr strong{color:#059669}\n.ic-field{margin-top:8px}\n.ic-field span{display:block;font-size:8px;color:#8795a9;line-height:1.7}\n.ic-field b{display:block;font-size:17px;line-height:1.5;font-weight:800;color:#1e40af;margin-top:3px;letter-spacing:-.4px;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}\n.ic-field.income b{color:#059669}.ic-field:nth-child(4) b{color:#d97706}.ic-field small{font-size:8px;font-weight:500;margin-left:2px}\n.ic-irr{border-top:1px solid #dfe6f1;padding-top:7px;margin-top:8px;display:flex;align-items:center;justify-content:space-between;gap:5px;color:#8f9bb0;font-size:8px}\n.ic-irr strong{font-size:16px;color:#2563eb;font-weight:800}\n.ic-table{width:100%;border-collapse:collapse;font-size:9px;table-layout:auto;font-variant-numeric:tabular-nums}\n.ic-table th{padding:6px 5px;background:#edf3ff;color:#5f78a1;border-bottom:1px solid #dfe7f3;font-size:8px;font-weight:700;text-align:right;line-height:1.6}\n.ic-table td{padding:6px 5px;border-bottom:1px solid #edf1f6;text-align:right;font-weight:700;color:#425e84;line-height:1.55}\n.ic-table th:first-child,.ic-table td:first-child{text-align:left}\n.ic-table .ic-income{color:#059669;font-weight:800}.ic-table td:last-child{color:#1e40af;font-weight:800}\n.ic-table tfoot td{background:#f1f5ff;color:#25467c;font-weight:800}\n.report-year-focus td{background:#f5f2ff;border-color:#e4ddf6}\n.report-note,.report-method{font-size:8px;line-height:1.85;color:#909bb0;margin-top:10px}\n.report-note p,.report-method p{margin:5px 0}.report-method>b{font-size:9px;color:#7484a1}\n.report-footer{font-size:8px;color:#a0aabc;line-height:1.8;margin-top:8px;text-align:right}\ntr,.ic-horizon,.report-history-item{break-inside:avoid}\n@media screen and (max-width:850px){.report-page{width:100%;min-height:0;margin:12px 0;padding:23px 16px}.report-tools{padding:13px 16px}.report-history-item{padding:9px 7px}.report-history-item strong{font-size:15px}.ic-field b{font-size:15px}.ic-table{font-size:8px}.ic-table td,.ic-table th{padding:6px 3px}.report-tool-buttons{width:100%}.report-tools button:first-child{flex:1}}\n@media print{body{background:white}.report-tools{display:none!important}.report-page{width:auto;min-height:0;margin:0;padding:0;box-shadow:none;break-after:page}.report-page:last-child{break-after:auto}}\n";
+function i2ClientReportToolsUpdate(){
+  var element=document.getElementById('i2-client-report-meta');if(!element||!_i2ClientResult)return;
+  var result=_i2ClientResult,year=Number(document.getElementById('i2-client-year').value)||1;
+  element.textContent='投入 '+i2ClientMoney(result.capital)+' 元 · '+result.pair.length+' 檔基金 · 月配明細採第 '+year+' 年';
+  i2ClientText('i2-client-report-status','');
 }
+function i2ClientReportHtml(result,year){
+  year=Number(year);if(!Number.isInteger(year)||year<1||year>20)year=1;
+  var h=result.basis.history,esc=i2ClientEsc,names=result.pair.map(function(id){return I2_NAMES[id];}),now=new Date(),date=now.toLocaleDateString('zh-TW'),stamp=now.getFullYear()+String(now.getMonth()+1).padStart(2,'0')+String(now.getDate()).padStart(2,'0');
+  var period=h.startDate.replace(/-/g,'/')+'～'+h.endDate.replace(/-/g,'/'),total=h.cash+h.account-1,monthlyTitle=year===1?'2025年回測基準月配明細':'第 '+year+' 年延伸試算月配明細';
+  var source=document.getElementById('i2-client-source');var sourceText=source?source.textContent.replace(/\s*↗/g,''):'';
+  var annual=i2ClientAnnualHtml(result);[5,10,20].forEach(function(n){annual=annual.replace('<tr><td>第 '+n+' 年</td>','<tr class="report-year-focus"><td>第 '+n+' 年</td>');});
+  var header='<div class="report-brand">WEBER · 理財規劃</div>';
+  var report='<section class="report-page">'+header+'<h1>基金輪替配息規劃書</h1><p class="report-sub">客戶試算報表 · 產製日期 '+esc(date)+' · 回測基準 '+period+'</p>'
+    +'<div class="report-info"><div class="report-capital">投入本金 '+i2ClientMoney(result.capital)+' 元</div><div class="report-funds">'+result.pair.map(function(id){var f=window.I2_FUND_CARDS.funds[id];return '<span class="report-fund">'+esc(I2_NAMES[id])+'<small>'+esc(f.type)+'</small></span>';}).join('')+'</div><div class="report-mode">'+(result.pair.length===1?'單檔持有':'整筆本金於所選基金間輪替')+' · 配息領出、不再投入</div></div>'
+    +'<h2>2025年歷史資料回測摘要</h2><div class="report-history-grid"><div class="report-history-item"><span>期間累積配息</span><strong>'+i2ClientMoney(h.cash*result.capital)+'<small>元</small></strong></div><div class="report-history-item"><span>回測期末本金</span><strong>'+i2ClientMoney(h.account*result.capital)+'<small>元</small></strong></div><div class="report-history-item"><span>回測含息總報酬</span><strong>'+(total>0?'+':'')+(total*100).toFixed(2)+'%</strong></div></div>'
+    +'<h2>5／10／20年延伸試算</h2><div class="ic-horizons">'+i2ClientHorizonHtml(result)+'</div><h2>'+monthlyTitle+'</h2>'+i2ClientMonthlyHtml(result,year)
+    +'<p class="report-note">金額單位：新台幣元。回測按除息日認列配息；第1年以回測期間各月資料推算，其他年度為歷史情境延伸。平均月配不代表每月固定領取相同金額。</p><div class="report-footer">WEBER 理財規劃 · 第 1／2 頁</div></section>'
+    +'<section class="report-page">'+header+'<h1>各年度領回與本金預估</h1><p class="report-sub">投入 '+i2ClientMoney(result.capital)+' 元 · '+esc(names.join(' ↔ '))+' · 歷史資料延伸估算</p>'+annual
+    +'<div class="report-method"><b>計算依據與資料來源</b><p>'+esc(i2ClientMethod(result))+'</p><p>'+esc(sourceText)+'</p><p>回測含息總報酬＝（回測期末本金＋期間配息－期初投入）÷期初投入，與年化IRR不同。回測為歷史資料模擬，並非客戶實際成交績效；延伸試算也不代表完整5／10／20年的實際回測。</p><p>本報表並非收益或本金保證，實際結果依基金淨值、配息公告、匯率與保單平台的轉換條件及費用而異。</p></div><div class="report-footer">WEBER 理財規劃 · 第 2／2 頁</div></section>';
+  var toolbar='<nav class="report-tools" aria-label="客戶報表操作"><div><strong>客戶報表預覽</strong><small>列印視窗可選擇「另存為 PDF」，保留檔案後即可提供給客戶。</small></div><div class="report-tool-buttons"><button type="button" id="client-report-print-button" onclick="window.print()">列印／另存 PDF</button><button type="button" class="secondary" onclick="window.close()">關閉報表</button></div></nav>';
+  var title='基金配息規劃_'+names.join('_')+'_'+stamp;
+  return '<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+esc(title)+'</title><style>'+I2_CLIENT_REPORT_CSS+'</style></head><body>'+toolbar+report+'</body></html>';
+}
+function printIncome2Report(){
+  if(!_i2ClientResult){i2ClientText('i2-client-status','請先完成基金選擇與回測，再列印客戶報表。');return;}
+  i2ClientText('i2-client-report-status','');
+  var result=_i2ClientResult,year=Number(document.getElementById('i2-client-year').value)||1,w=window.open('','_blank');
+  if(!w){i2ClientText('i2-client-report-status','瀏覽器未開啟報表分頁，請允許此網站開啟新分頁，再按一次列印。');return;}
+  w.document.write(i2ClientReportHtml(result,year));w.document.close();w.focus();
+  var ready=w.document.fonts&&w.document.fonts.ready?w.document.fonts.ready:Promise.resolve();
+  ready.then(function(){setTimeout(function(){if(!w.closed){w.focus();w.print();}},180);});
+}
+var _i2BeforeClientReportRun=runIncome2Client;
+runIncome2Client=function(){_i2BeforeClientReportRun();i2ClientReportToolsUpdate();};
+var _i2BeforeClientReportMonth=i2ClientMonthTable;
+i2ClientMonthTable=function(year){_i2BeforeClientReportMonth(year);i2ClientReportToolsUpdate();};
+
 
 (function(root){
   'use strict';
@@ -5089,7 +5139,7 @@ function printIncome2Report(){
     criteria.forEach(function(goal){var winner=eligible.slice().sort(compare(goal.field))[0];if(!winner)return;var card=recommendations.find(function(c){return c.key===winner.key;});if(!card){card=Object.assign({},winner,{goals:[]});recommendations.push(card);}card.goals.push({id:goal.id,label:goal.label});});
     return{startDate:data.analysis.startDate,endDate:data.analysis.endDate,months:months,comparedPairs:rows.length,eligiblePairs:eligible.length,criteria:criteria,recommendations:recommendations,rows:rows.slice().sort(compare('totalReturn'))};
   }
-  var api={analyze:analyze,version:'income2-recommendations-20261225-v11'};
+  var api={analyze:analyze,version:'income2-client-print-20261225-v12'};
   if(typeof module!=='undefined'&&module.exports)module.exports=api;root.Income2Recommendations=api;
 })(typeof window!=='undefined'?window:globalThis);
 
