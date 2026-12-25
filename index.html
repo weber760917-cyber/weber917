@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Weber的豐功韋曄－財商分享</title>
 <meta name="description" content="每日市場重點、資產配置建議、真實理財案例，Weber 理財顧問為你整理。">
-<meta name="weber-platform-version" content="skl-dali-20261225-v1">
+<meta name="weber-platform-version" content="skl-dali-20261225-v2">
 <script src="assets/skl-dali.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.0/dist/chart.umd.js" integrity="sha384-iU8HYtnGQ8Cy4zl7gbNMOhsDTTKX02BTXptVP/vqAWIaTfM7isw76iyZCsjL2eVi" crossorigin="anonymous"></script>
 <style>
@@ -2290,6 +2290,7 @@ window.I2_FUND_CARDS = {"fetchedAt":"2026-12-25T05:29:43.725Z","funds":{"jpm":{"
 
 <script>
 var _initialIncome2DeepLink = window.location.hash === '#income2';
+var _initialPlatformDeepLink = window.location.hash === '#platform';
 // ── DATE ──
 const NOW = new Date();
 (function(){
@@ -5493,7 +5494,7 @@ function calcFund() {
     calcLoan();
     // Deep link: auto-navigate based on URL hash
     (function() {
-      var h = _initialIncome2DeepLink ? '#income2' : window.location.hash;
+      var h = _initialIncome2DeepLink ? '#income2' : (_initialPlatformDeepLink ? '#platform' : window.location.hash);
       if (h === '#income2') {
         switchTab('retire');
         switchRetireSub('rview-income2','rtab-income2');
@@ -5505,6 +5506,9 @@ function calcFund() {
       } else if (h === '#loan') {
         switchTab('retire');
         switchRetireSub('rview-loan','rtab-loan');
+      } else if (h === '#platform') {
+        switchTab('retire');
+        switchRetireSub('rview-platform','rtab-platform');
       } else if (['#stories','#news','#retire','#about','#market','#copy'].indexOf(h) >= 0) {
         switchTab(h.slice(1));
       }
