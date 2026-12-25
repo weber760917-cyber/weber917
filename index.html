@@ -1070,7 +1070,7 @@ body { font-family: -apple-system, BlinkMacSystemFont, 'PingFang TC', 'Microsoft
 
 </div>
 
-<div id="rview-income2" style="display:none;padding:8px 0" data-income2-version="income2-return-periods-20261225-v10">
+<div id="rview-income2" style="display:none;padding:8px 0" data-income2-version="income2-recommendations-20261225-v11">
 <style>
 #rview-income2{--ic-ink:#223047;--ic-muted:#8390a0;--ic-purple:#415571;--ic-green:#138879;--ic-gold:#bb965d;--ic-line:#e6e9ed;color:var(--ic-ink)}
 #rview-income2 [hidden]{display:none!important}
@@ -1197,6 +1197,46 @@ body { font-family: -apple-system, BlinkMacSystemFont, 'PingFang TC', 'Microsoft
   #rview-income2 .fc-metric.yield>small{grid-column:1;grid-row:2;color:#b18b5b}
 }
 
+
+/* Historical pair recommendations */
+#rview-income2 .i2r-section{border-color:#dfe5f5}
+#rview-income2 .i2r-head{display:flex;align-items:start;justify-content:space-between;gap:12px;padding:24px;background:linear-gradient(110deg,#eef4ff,#f7f0ff)}
+#rview-income2 .i2r-head .ic-eyebrow{color:#6677c1;font-weight:800;font-size:9px}
+#rview-income2 .i2r-head h2{font-size:21px;font-weight:800;line-height:1.5;color:#243f73;margin:7px 0}
+#rview-income2 .i2r-head p{font-size:11px;line-height:1.8;color:#7d8ba4;margin:0}
+#rview-income2 .i2r-badge{border:1px solid #d8d7f5;background:white;border-radius:20px;padding:6px 10px;font-size:10px;color:#7c61b7;white-space:nowrap}
+#rview-income2 .i2r-intro{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:17px;flex-wrap:wrap;font-size:11px;line-height:1.8;color:#8090a7}
+#rview-income2 .i2r-intro strong{font-size:11px;color:#4d67ad;font-weight:800}
+#rview-income2 .i2r-card{--i2r-color:#6155c8;--i2r-tint:#f5f3ff;--i2r-line:#dfd8fa;border:1px solid var(--i2r-line);border-radius:14px;overflow:hidden;margin-bottom:15px;background:linear-gradient(120deg,var(--i2r-tint),#fff 76%)}
+#rview-income2 .i2r-card:nth-child(2){--i2r-color:#059669;--i2r-tint:#f0fdf7;--i2r-line:#c7eddc}
+#rview-income2 .i2r-card:nth-child(3){--i2r-color:#2563eb;--i2r-tint:#eff6ff;--i2r-line:#cbdfff}
+#rview-income2 .i2r-card-top{padding:18px 17px 12px}
+#rview-income2 .i2r-goals{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+#rview-income2 .i2r-goal{background:#fff;border:1px solid var(--i2r-line);border-radius:5px;padding:3px 7px;font-size:9px;font-weight:700;color:var(--i2r-color)}
+#rview-income2 .i2r-goal.primary{background:var(--i2r-color);border-color:var(--i2r-color);color:white}
+#rview-income2 .i2r-pair{display:flex;align-items:center;gap:9px;flex-wrap:wrap;font-size:16px;line-height:1.7;color:#2f4268}
+#rview-income2 .i2r-pair b{font-weight:800}
+#rview-income2 .i2r-pair>span{color:#a6a2bf;font-size:14px}
+#rview-income2 .i2r-types{font-size:10px;line-height:1.9;color:#8896aa;margin-top:5px}
+#rview-income2 .i2r-reason{font-size:11px;line-height:1.9;color:#75849c;margin-top:11px}
+#rview-income2 .i2r-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;padding:8px 17px 17px}
+#rview-income2 .i2r-metric{min-width:0}
+#rview-income2 .i2r-metric>span{display:block;font-size:9px;line-height:1.7;color:#8e9bb0}
+#rview-income2 .i2r-metric strong{display:block;font-size:20px;font-weight:800;letter-spacing:-.6px;line-height:1.5;color:#059669;margin-top:4px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+#rview-income2 .i2r-metric:nth-child(3) strong{color:#1d4ed8}
+#rview-income2 .i2r-metric:nth-child(4) strong{color:var(--i2r-color)}
+#rview-income2 .i2r-metric small{font-size:9px;font-weight:500;margin-left:2px}
+#rview-income2 .i2r-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 17px;background:#ffffffa8;border-top:1px solid var(--i2r-line);flex-wrap:wrap}
+#rview-income2 .i2r-frequency{font-size:10px;line-height:1.8;color:#8b97a8}
+#rview-income2 .i2r-frequency b{font-weight:800;color:var(--i2r-color)}
+#rview-income2 .i2r-use{border:0;background:var(--i2r-color);color:white;font:inherit;font-size:11px;font-weight:700;padding:10px 13px;border-radius:8px;cursor:pointer;white-space:nowrap}
+#rview-income2 .i2r-use:hover{filter:brightness(.94)}
+#rview-income2 .i2r-method{font-size:10px;line-height:1.9;color:#8795ab;margin-top:17px}
+#rview-income2 .i2r-method summary{font-size:11px;color:#7b66b2;cursor:pointer;font-weight:600}
+#rview-income2 .i2r-method p{margin:8px 0}
+#rview-income2 .i2r-note{font-size:10px;line-height:1.9;color:#98a2b4;margin:11px 0 0}
+@media(max-width:520px){#rview-income2 .i2r-head{padding:21px 17px;gap:9px}#rview-income2 .i2r-head h2{font-size:18px}#rview-income2 .i2r-head .ic-eyebrow{font-size:8px;letter-spacing:1.3px}#rview-income2 .i2r-badge{font-size:8px;padding:5px 7px}#rview-income2 .i2r-head p{font-size:10px}#rview-income2 .i2r-card-top{padding:17px 14px 11px}#rview-income2 .i2r-pair{font-size:15px;gap:6px}#rview-income2 .i2r-metrics{grid-template-columns:1fr 1fr;gap:13px 12px;padding:8px 14px 16px}#rview-income2 .i2r-metric strong{font-size:23px}#rview-income2 .i2r-foot{padding:12px 14px}#rview-income2 .i2r-use{width:100%;text-align:center;padding:12px}#rview-income2 .i2r-frequency{width:100%}}
+
 </style>
 <header class="ic-hero"><div class="ic-eyebrow">WEBER · INCOME PLANNING</div><h1>基金輪替・配息規劃</h1><p>每月領回多少，未來本金剩多少。<br>從基金選擇到客戶報表，讓數字說清楚。</p><div class="ic-hero-bottom"><i></i> MoneyDJ 回測基準 · 2025/01/02–2025/12/31</div></header>
 <div class="ic-card" id="i2-client-settings">
@@ -1204,6 +1244,11 @@ body { font-family: -apple-system, BlinkMacSystemFont, 'PingFang TC', 'Microsoft
   <div class="ic-section"><div class="ic-step-head"><div class="ic-label"><span class="ic-number">02</span>挑選配息基金</div><span id="i2-selection-count" class="ic-count">已選 <b>2</b>／4</span></div><div class="ic-hint ic-top-hint">可選 1～4 檔，依配息基準日由早到晚排列。</div><div id="i2-fund-status" class="ic-fund-status" role="status"></div><div id="i2-client-funds" class="ic-funds"></div><details class="fc-definitions"><summary>資料口徑與日期說明</summary><p>報酬率分別採 MoneyDJ「近1年」及「成立日」單筆申購年化（原幣、含息），與年化配息率不同。成立以來以各基金級別成立日起算；來源未提供時以「—」標示，不以0%代替。配息率為最近每單位月配息×12÷目前參考淨值；聯博採已公告2026/12的每單位0.7155美元。</p><p>歷史最低淨值採 MoneyDJ 可取得的全部淨值區間，各卡片列出資料起點及低點日期，未宣稱涵蓋成立以來每一天。配息基準日範圍取最近12次資料；實際日期及配息金額依基金公告。</p></details></div>
   <div class="ic-section"><div class="ic-actions"><button type="button" id="i2-client-run" class="ic-run" onclick="runIncome2Client()">開始配息試算 <span>→</span></button><div id="i2-client-selected" class="ic-selected"></div></div><div id="i2-client-status" class="ic-status" role="status"></div><div id="i2-selection-mode" class="ic-hint"></div></div>
 </div>
+<section id="i2-recommendations" class="ic-card i2r-section" aria-labelledby="i2r-title">
+  <header class="i2r-head"><div><div class="ic-eyebrow">HISTORICAL PAIR SELECTION</div><h2 id="i2r-title">推薦兩檔基金搭配</h2><p>先看配息能否錯開，再比較領回金額與年底本金。</p></div><span class="i2r-badge">2025 回測參考</span></header>
+  <div class="ic-section"><div class="i2r-intro"><span id="i2r-coverage"></span><strong id="i2r-capital"></strong></div><div id="i2r-cards"></div><div id="i2r-status" class="ic-status" role="status"></div><details class="i2r-method"><summary>推薦依據與計算口徑</summary><div id="i2r-method-body"></div></details><p class="i2r-note">配息以除息日認列、匯率固定。依指定期間的歷史資料篩選，並非未來績效或本金保證；實際可選基金、轉換費用及生效日，仍依保單平台規定。</p></div>
+</section>
+
 <div id="i2-client-empty" class="ic-empty">選好基金與本金，開始查看每月配息及未來本金。<br>試算完成後，可直接列印客戶報表。</div>
 
 <section id="i2-client-results" class="ic-card" hidden>
@@ -4857,7 +4902,7 @@ var I2_PROFILES = {
     var c=context(data,[id]),units=1/data.funds[id].nav[c.start],payments=c.events.filter(function(e){return e.recordDate>=c.start;}).map(function(e){return{id:id,exDate:e.exDate,payDate:e.payDate,recordDate:e.recordDate,dividend:e.dividend,units:units,cash:units*e.dividend};});
     return result(data,c,id,id,units,payments,[],{pair:[id]});
   }
-  var api={xirr:xirr,backtest:backtest,single:single,valuation:valuation,version:'income2-return-periods-20261225-v10'};
+  var api={xirr:xirr,backtest:backtest,single:single,valuation:valuation,version:'income2-recommendations-20261225-v11'};
   if(typeof module!=='undefined'&&module.exports)module.exports=api;root.Income2History=api;
 })(typeof window!=='undefined'?window:globalThis);
 
@@ -4936,7 +4981,7 @@ var I2_PROFILES = {
     }
     return{capital:capital,pair:basis.pair,basis:basis,monthly:monthly,annual:annual,milestones:[5,10,20].map(function(year){return annual[year-1];})};
   }
-  var api={pairOrder:pairOrder,multiHistory:multiHistory,monthlyBasis:monthlyBasis,annualIrr:annualIrr,project:project,version:'income2-return-periods-20261225-v10'};
+  var api={pairOrder:pairOrder,multiHistory:multiHistory,monthlyBasis:monthlyBasis,annualIrr:annualIrr,project:project,version:'income2-recommendations-20261225-v11'};
   if(typeof module!=='undefined'&&module.exports)module.exports=api;root.Income2Rotation=api;
 })(typeof window!=='undefined'?window:globalThis);
 
@@ -5025,6 +5070,58 @@ function printIncome2Report(){
   w.document.write('<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><title>基金輪替配息試算</title><style>@page{size:A4 portrait;margin:14mm}*{box-sizing:border-box}body{font:11px "Microsoft JhengHei",Arial,sans-serif;color:#2e3b56;margin:0}.report-page{break-after:page}.report-page:last-child{break-after:auto}.report-brand{font-size:10px;letter-spacing:1.5px;color:#ab8d59;margin-bottom:12px}h1{font-size:25px;margin:0 0 9px}h2{font-size:14px;margin:22px 0 10px}.report-sub{font-size:10px;color:#8c96a8;margin:0 0 18px}.report-info{font-size:11px;line-height:1.9;background:#f6f8fa;padding:12px 15px;border-radius:8px;margin-bottom:17px}.ic-horizons{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.ic-horizon{border:1px solid #e3e8ee;border-radius:10px;padding:13px}.ic-year{color:#af9162;font-size:10px;margin-bottom:13px}.ic-year strong{font-size:26px;margin-right:4px;color:#425873}.ic-field{margin-top:12px}.ic-field span{display:block;font-size:9px;color:#9098a8}.ic-field b{display:block;font-size:19px;color:#4a5c78;margin-top:5px;font-weight:600}.ic-field.income b{color:#0b8877}.ic-field b small{font-size:9px;margin-left:2px}.ic-irr{display:flex;align-items:center;justify-content:space-between;border-top:1px solid #e5dfef;margin-top:13px;padding-top:10px;color:#9a8dab;font-size:9px}.ic-irr strong{font-size:17px;color:#425873}.ic-table{width:100%;border-collapse:collapse;font-size:10px}.ic-table th{background:#f4f5fa;color:#8390a4;font-size:9px;font-weight:500;padding:8px 6px;text-align:right;border-bottom:1px solid #e2e6ed}.ic-table td{padding:8px 6px;text-align:right;border-bottom:1px solid #edf0f4}.ic-table th:first-child,.ic-table td:first-child{text-align:left}.ic-income{color:#0b8877}.ic-table tfoot td{background:#f7f8fc;font-weight:600}.report-note,.report-method{font-size:9px;line-height:1.9;color:#8992a4;margin-top:14px}.report-method p{margin:6px 0}.report-page .ic-table td{padding:6px 5px}.report-page .ic-table th{padding:7px 5px}tr,.ic-horizon{break-inside:avoid}a{color:inherit;text-decoration:none}body{-webkit-print-color-adjust:exact;print-color-adjust:exact}.report-brand{color:#4f46e5;font-weight:800} h1{color:#0f3460;font-weight:800} h2{color:#1d4ed8;font-weight:800} .report-info{background:#eff6ff;border-left:3px solid #4f6cce;color:#2a4773} .report-info b{color:#1e40af;font-weight:800} .ic-horizon{border-top-width:3px} .ic-horizon:nth-child(1){border-color:#c6dcff;border-top-color:#2563eb;background:#f2f7ff} .ic-horizon:nth-child(2){border-color:#e0d2fc;border-top-color:#7c3aed;background:#f7f3ff} .ic-horizon:nth-child(3){border-color:#b9ebd4;border-top-color:#059669;background:#f1fcf7} .ic-year{color:#607393;font-weight:700} .ic-year strong{font-family:Arial,sans-serif;font-weight:900} .ic-horizon:nth-child(1) .ic-year strong,.ic-horizon:nth-child(1) .ic-irr strong{color:#2563eb} .ic-horizon:nth-child(2) .ic-year strong,.ic-horizon:nth-child(2) .ic-irr strong{color:#7c3aed} .ic-horizon:nth-child(3) .ic-year strong,.ic-horizon:nth-child(3) .ic-irr strong{color:#059669} .ic-field b{font-weight:800;color:#1e40af} .ic-field.income b{color:#059669} .ic-field:nth-child(4) b{color:#d97706} .ic-irr strong{font-weight:800} .ic-table th{background:#edf3ff;color:#4c6691;font-weight:700} .ic-table td{font-weight:700;color:#405b80} .ic-table td.ic-income{font-weight:800;color:#059669} .ic-table td:last-child{font-weight:800;color:#1d4ed8} .ic-table tfoot td{background:#edf3ff;color:#1e40af;font-weight:800} </style></head><body>'+report+'</body></html>');
   w.document.close();w.focus();setTimeout(function(){w.print();},200);
 }
+
+(function(root){
+  'use strict';
+  var rotation=typeof module!=='undefined'&&module.exports?require('./income2-client-model.cjs'):root.Income2Rotation;
+  function monthsBetween(start,end){var out=[],date=new Date(start.slice(0,7)+'-01T00:00:00Z');while(date.toISOString().slice(0,7)<=end.slice(0,7)){out.push(date.toISOString().slice(0,7));date.setUTCMonth(date.getUTCMonth()+1);}return out;}
+  function compare(field){return function(a,b){return b[field]-a[field]||b.totalReturn-a.totalReturn||b.accountFactor-a.accountFactor||a.key.localeCompare(b.key);};}
+  function analyze(data,profiles){
+    var ids=profiles.order.slice(),months=monthsBetween(data.analysis.startDate,data.analysis.endDate),rows=[];
+    for(var a=0;a<ids.length;a++)for(var b=a+1;b<ids.length;b++){
+      var basis=rotation.monthlyBasis(data,[ids[a],ids[b]]),h=basis.history,byMonth={};months.forEach(function(month){byMonth[month]=new Set();});
+      h.payments.forEach(function(p){var month=p.exDate.slice(0,7);if(byMonth[month])byMonth[month].add(p.id);});
+      var dualMonths=months.filter(function(month){return byMonth[month].size===2;}).length;
+      var calendars=h.pair.map(function(id){var days=data.funds[id].dividends.filter(function(e){return e.exDate>h.startDate&&e.exDate<=h.endDate;}).map(function(e){return Number(e.recordDate.slice(-2));});return{id:id,min:Math.min.apply(null,days),max:Math.max.apply(null,days)};});
+      rows.push({key:h.pair.slice().sort().join('|'),pair:h.pair.slice(),cashFactor:h.cash,accountFactor:h.account,totalReturn:h.cash+h.account-1,irr:h.irr,payments:h.count,dualMonths:dualMonths,monthCount:months.length,eligible:dualMonths===months.length,calendars:calendars});
+    }
+    var eligible=rows.filter(function(row){return row.eligible;}),criteria=[{id:'total',label:'總報酬優先',field:'totalReturn'},{id:'cash',label:'配息金額優先',field:'cashFactor'},{id:'principal',label:'本金保留優先',field:'accountFactor'}],recommendations=[];
+    criteria.forEach(function(goal){var winner=eligible.slice().sort(compare(goal.field))[0];if(!winner)return;var card=recommendations.find(function(c){return c.key===winner.key;});if(!card){card=Object.assign({},winner,{goals:[]});recommendations.push(card);}card.goals.push({id:goal.id,label:goal.label});});
+    return{startDate:data.analysis.startDate,endDate:data.analysis.endDate,months:months,comparedPairs:rows.length,eligiblePairs:eligible.length,criteria:criteria,recommendations:recommendations,rows:rows.slice().sort(compare('totalReturn'))};
+  }
+  var api={analyze:analyze,version:'income2-recommendations-20261225-v11'};
+  if(typeof module!=='undefined'&&module.exports)module.exports=api;root.Income2Recommendations=api;
+})(typeof window!=='undefined'?window:globalThis);
+
+var _i2RecommendationAnalysis=null;
+function i2RecommendationData(){if(!_i2RecommendationAnalysis)_i2RecommendationAnalysis=Income2Recommendations.analyze(window.I2_ALL_HISTORY,window.I2_FUND_CARDS);return _i2RecommendationAnalysis;}
+function i2RecommendationPercent(value){return(value>0?'+':'')+(value*100).toFixed(2)+'%';}
+function i2RecommendationsRender(){
+  if(!document.getElementById('i2-recommendations')||!document.getElementById('i2-client-capital'))return;
+  try{
+    var analysis=i2RecommendationData(),value=Number(document.getElementById('i2-client-capital').value),valid=Number.isFinite(value)&&value>0&&value<=1000000000,capital=valid?value:1000000,profiles=window.I2_FUND_CARDS.funds,current=i2ClientSelected().slice().sort().join('|');
+    i2ClientText('i2r-status','');i2ClientText('i2r-coverage','比較 '+analysis.comparedPairs+' 組；其中 '+analysis.eligiblePairs+' 組在每個月均符合雙配息。');i2ClientText('i2r-capital',(valid?'依目前本金 ':'以下以標準本金 ')+i2ClientMoney(capital)+' 元比較');
+    document.getElementById('i2r-cards').innerHTML=analysis.recommendations.map(function(row,index){
+      var goals=row.goals.map(function(g){return g.label;}).join('、'),reason='在符合每月雙配息的 '+analysis.eligiblePairs+' 組中，'+goals+'的比較結果領先。';
+      if(row.accountFactor<1)reason+='2025年底本金為期初的 '+(row.accountFactor*100).toFixed(2)+'%，配息金額與本金減少需一起看。';
+      var calendar=row.calendars.map(function(c){return profiles[c.id].name+'約'+c.min+'–'+c.max+'日';}).join('／');
+      return '<article class="i2r-card" data-i2-recommendation="'+row.key+'"><div class="i2r-card-top"><div class="i2r-goals">'+(index===0?'<span class="i2r-goal primary">優先參考</span>':'')+row.goals.map(function(g){return '<span class="i2r-goal">'+g.label+'</span>';}).join('')+'</div><div class="i2r-pair"><b>'+i2ClientEsc(profiles[row.pair[0]].name)+'</b><span>↔</span><b>'+i2ClientEsc(profiles[row.pair[1]].name)+'</b></div><div class="i2r-types">'+row.pair.map(function(id){return profiles[id].type;}).join(' ＋ ')+' · 2025年基準日：'+calendar+'</div><p class="i2r-reason">'+reason+'</p></div>'
+        +'<div class="i2r-metrics"><div class="i2r-metric"><span>平均每月配息</span><strong>'+i2ClientMoney(row.cashFactor*capital/analysis.months.length)+'<small>元</small></strong></div><div class="i2r-metric"><span>期間累積配息</span><strong>'+i2ClientMoney(row.cashFactor*capital)+'<small>元</small></strong></div><div class="i2r-metric"><span>年底剩餘本金</span><strong>'+i2ClientMoney(row.accountFactor*capital)+'<small>元</small></strong></div><div class="i2r-metric"><span>含息總報酬</span><strong>'+i2RecommendationPercent(row.totalReturn)+'</strong></div></div>'
+        +'<div class="i2r-foot"><div class="i2r-frequency"><b>'+row.dualMonths+'／'+row.monthCount+' 個月</b>符合雙配息 · 共認列 '+row.payments+' 次配息</div><button type="button" class="i2r-use" data-i2-apply="'+row.key+'" onclick="i2ApplyRecommendation(\''+row.key+'\')">'+(current===row.key?'以目前這組重新試算':'套用這組並試算')+' →</button></div></article>';
+    }).join('');
+    if(!analysis.eligiblePairs)i2ClientText('i2r-status','這段期間沒有每個月都符合雙配息的搭配，可繼續手動選擇基金試算。');
+    document.getElementById('i2r-method-body').innerHTML='<p>以 MoneyDJ '+analysis.startDate.replace(/-/g,'/')+'～'+analysis.endDate.replace(/-/g,'/')+' 的相同淨值與配息資料，比較全部 '+analysis.comparedPairs+' 組兩檔搭配。先篩選每個月份都能計入兩檔不同基金配息的組合，再分別依含息總報酬、累積配息與期末本金排序；同一組符合多個目標時合併顯示。</p><p>含息總報酬＝（期末本金＋累積配息－期初本金）÷期初本金，與年化IRR不同。平均每月配息為期間配息除以 '+analysis.months.length+'，不代表每個月金額相同；本金保留只比較期末餘額，不代表保本或期間跌幅較小。</p><p>整筆本金輪替、配息領出不再投入；按除息日認列，假設同日轉換。未扣保單及轉換費用，未納入平台上架與轉換空窗限制；實際配息資格以平台轉換生效日確認。</p>';
+  }catch(error){document.getElementById('i2r-cards').innerHTML='';i2ClientText('i2r-status','推薦資料暫時無法計算：'+error.message);}
+}
+function i2ApplyRecommendation(key){
+  var row=i2RecommendationData().recommendations.find(function(item){return item.key===key;});if(!row)return;
+  I2_IDS.forEach(function(id){_i2Chk[id]=row.pair.indexOf(id)>=0;var card=document.getElementById('i2-client-fund-'+id);if(card)card.setAttribute('aria-checked',String(_i2Chk[id]));});
+  i2ClientChanged();runIncome2Client();
+}
+var _i2BeforeRecommendationsInit=initIncome2Tab;
+initIncome2Tab=function(){_i2BeforeRecommendationsInit();i2RecommendationsRender();};
+var _i2BeforeRecommendationsChanged=i2ClientChanged;
+i2ClientChanged=function(){_i2BeforeRecommendationsChanged();i2RecommendationsRender();};
 
 // 選擇平台情境切換
 var _WF_SCENE_CFG = {
