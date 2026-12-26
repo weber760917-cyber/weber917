@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Weber的豐功韋曄－財商分享</title>
 <meta name="description" content="每日市場重點、資產配置建議、真實理財案例，Weber 理財顧問為你整理。">
-<meta name="weber-platform-version" content="skl-dali-description-20261225-v3">
+<meta name="weber-platform-version" content="skl-dali-layout-20261225-v4">
 <script src="assets/skl-dali.js?v=description-v3"></script>
-<script src="assets/skl-dali-ui.js?v=description-v3" defer></script>
+<script src="assets/skl-dali-ui.js?v=layout-v4" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.0/dist/chart.umd.js" integrity="sha384-iU8HYtnGQ8Cy4zl7gbNMOhsDTTKX02BTXptVP/vqAWIaTfM7isw76iyZCsjL2eVi" crossorigin="anonymous"></script>
 <style>
 :root {
@@ -1338,8 +1338,9 @@ window.I2_FUND_CARDS = {"fetchedAt":"2026-12-25T05:29:43.725Z","funds":{"jpm":{"
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:5px" id="wf-plat-grid"></div>
     </div>
 
-    <div id="wf-dali-settings" style="background:#fff1f2;border:1.5px solid #fecdd3;border-radius:9px;padding:10px;margin-bottom:14px;font-size:11px;line-height:1.7">
-      <div style="font-weight:800;color:#9f1239;margin-bottom:6px">超吉大利｜商品說明書試算設定（台幣甲型）</div>
+    <details id="wf-dali-settings" style="display:none;background:#f8fafc;border:1.5px solid #e2e8f0;border-radius:8px;padding:8px 10px;margin-bottom:14px;font-size:11px;line-height:1.7">
+      <summary style="font-weight:700;color:#64748b;cursor:pointer">超吉大利試算設定（性別／基本保額）</summary>
+      <div style="padding-top:8px">
       <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
         <label>費率性別 <select id="wf-dali-sex" onchange="calcWorkflow();calcPlatform()" style="padding:5px;border:1px solid #fda4af;border-radius:6px"><option value="male">男性標準體</option><option value="female">女性標準體</option></select></label>
         <label>約定基本保額（元，可留空） <input id="wf-dali-basic" type="number" min="1" step="1" placeholder="依年齡比例提供預設值" oninput="calcWorkflow();calcPlatform()" style="width:180px;padding:5px;border:1px solid #fda4af;border-radius:6px"></label>
@@ -1349,7 +1350,9 @@ window.I2_FUND_CARDS = {"fetchedAt":"2026-12-25T05:29:43.725Z","funds":{"jpm":{"
       <div style="color:#64748b">本頁以15～90歲作20年情境估算，不代表承保年齡。預設保額依第10條年齡比例作參考，可改填約定保額；實際受理條件另依公司規定。新契約假設無追加、部提或借款，保險金扣除額為0；先扣首月費用再投入，後續費用按帳戶比例扣除。</div>
       <div id="wf-dali-availability-note" style="display:none;margin-top:6px;color:#9f1239">僅開放本PDF列入的級別；配息率仍為頁面既有情境假設。報酬情境改採說明書6%、2%、0%、-6%，配息自帳戶領出並減少本金。一般轉換非同日完成，且有短線交易限制，故不套用雙配息輪替。</div>
       <div id="wf-dali-allocation" style="color:#64748b;margin-top:3px"></div>
-    </div>
+          <button id="wf-zero-scene" class="wf-sc-btn" data-s="zero" onclick="setWfScene('zero')" style="display:none;width:100%;padding:7px;border-radius:9px;border:1.5px solid #e2e8f0;background:#f8fafc;font-size:11px;font-weight:800;color:#475569;margin-bottom:7px;cursor:pointer">0% 情境</button>
+      </div>
+    </details>
 
     <!-- ② 配息基金 -->
     <div style="margin-bottom:14px">
@@ -1409,7 +1412,6 @@ window.I2_FUND_CARDS = {"fetchedAt":"2026-12-25T05:29:43.725Z","funds":{"jpm":{"
         <button class="wf-sc-btn" data-s="pes" onclick="setWfScene('pes')"
           style="flex:1;padding:7px 4px;border-radius:9px;border:1.5px solid #e2e8f0;background:var(--bg);font-size:11px;font-weight:700;color:#374151;cursor:pointer">📉 悲觀</button>
       </div>
-      <button id="wf-zero-scene" class="wf-sc-btn" data-s="zero" onclick="setWfScene('zero')" style="display:none;width:100%;padding:7px;border-radius:9px;border:1.5px solid #e2e8f0;background:#f8fafc;font-size:11px;font-weight:800;color:#475569;margin-bottom:7px;cursor:pointer">0% 情境</button>
       <div id="wf-sc-desc" style="font-size:10px;background:#f0fdf4;border-radius:7px;padding:7px 10px;color:#166534;margin-bottom:8px;line-height:1.5">
         📈 樂觀：歷史年化報酬維持，資本侵蝕依模型估算。
       </div>
@@ -1554,16 +1556,16 @@ window.I2_FUND_CARDS = {"fetchedAt":"2026-12-25T05:29:43.725Z","funds":{"jpm":{"
   <td style="padding:8px 10px;text-align:right;font-weight:700;color:#1e40af"><span id="plat-n1-yuanta">—</span></td>
   <td style="padding:8px 10px;text-align:right;font-weight:800;color:#dc2626"><span id="plat-n2-yuanta">—</span></td>
   <td style="padding:8px 10px;text-align:center;font-size:11px"><span id="plat-pct-yuanta">—</span></td>
-</tr><tr id="plat-row-skl-dali" style="border-bottom:1px solid #f1f5f9;background:#fff1f2">
-  <td style="padding:8px 10px;font-weight:800;color:#be123c">超吉大利<br><span style="font-size:10px;color:#94a3b8;font-weight:400">新光人壽 · 台幣甲型</span></td>
-  <td style="padding:8px 10px;text-align:center"><span style="font-weight:800" id="plat-fee-skl-dali">0%</span><br><span id="plat-extra-skl-dali" style="font-size:10px;color:#64748b">行政費及保險成本另計</span></td>
+</tr><tr id="plat-row-skl-dali" style="border-bottom:1px solid #f1f5f9">
+  <td style="padding:8px 10px;font-weight:800;color:#be123c">超吉大利<br><span style="font-size:10px;color:#94a3b8;font-weight:400">新光人壽</span></td>
+  <td style="padding:8px 10px;text-align:center"><span style="font-weight:800" id="plat-fee-skl-dali">0%</span><br><span id="plat-extra-skl-dali" style="font-size:9px;color:#94a3b8">行政費及保險成本另計</span></td>
   <td style="padding:8px 10px;text-align:right;font-weight:700;color:#1e40af"><span id="plat-n1-skl-dali">—</span></td>
   <td style="padding:8px 10px;text-align:right;font-weight:800;color:#be123c"><span id="plat-n2-skl-dali">—</span></td>
   <td style="padding:8px 10px;text-align:center;font-size:11px"><span id="plat-pct-skl-dali">—</span></td>
 </tr></tbody>
       </table>
     </div>
-    <div style="padding:9px 12px;font-size:10px;color:#64748b;line-height:1.7;border-top:1px solid #e2e8f0">超吉大利為台幣商品說明書版：本表以帳戶價值等於投入本金作費用快照，含帳戶費、行政費及標準體保險成本；約定保額、年齡及性別使用上方設定。第4年以後選項的保險成本以第4年示意。一般轉換有評價日及短線交易限制，不套用雙倍配息假設。完整條件、第三年解約費差異與標的名單見下方。</div>
+    <details id="dali-comparison-details" style="padding:8px 12px;font-size:10px;color:#64748b;line-height:1.7;border-top:1px solid #e2e8f0"><summary style="cursor:pointer">超吉大利費用計算說明</summary><div style="padding-top:5px">超吉大利為台幣商品說明書版：本表以帳戶價值等於投入本金作費用快照，含帳戶費、行政費及標準體保險成本；約定保額、年齡及性別使用上方設定。第4年以後選項的保險成本以第4年示意。一般轉換有評價日及短線交易限制，不套用雙倍配息假設。完整條件、第三年解約費差異與標的名單見下方。</div></details>
   </div>
 
   <!-- Feature cards -->
@@ -1801,20 +1803,38 @@ window.I2_FUND_CARDS = {"fetchedAt":"2026-12-25T05:29:43.725Z","funds":{"jpm":{"
     <div style="display:flex;flex-wrap:wrap;gap:4px"><span style="font-size:11px;background:#f1f5f9;border-radius:6px;padding:3px 8px;color:#334155;display:inline-block;margin:2px">✓ 第2年起月費率歸零</span><span style="font-size:11px;background:#f1f5f9;border-radius:6px;padding:3px 8px;color:#334155;display:inline-block;margin:2px">✓ 第5年起加值給付金+0.4%</span><span style="font-size:11px;background:#f1f5f9;border-radius:6px;padding:3px 8px;color:#334155;display:inline-block;margin:2px">✓ 每年12次免費標的轉換</span><span style="font-size:11px;background:#f1f5f9;border-radius:6px;padding:3px 8px;color:#334155;display:inline-block;margin:2px">✓ 解約費5年後歸零</span><span style="font-size:11px;background:#f1f5f9;border-radius:6px;padding:3px 8px;color:#334155;display:inline-block;margin:2px">✓ 300萬以上免管費</span></div>
   </div>
 </div>
-<div id="platform-skl-dali" style="border:1.5px solid #fecdd3;border-radius:12px;overflow:hidden">
-  <div style="background:#be123c;padding:12px 14px;color:white">
-    <div style="font-weight:800;font-size:15px">超吉大利 <span style="font-size:11px;font-weight:400;opacity:.85">— 新光人壽</span></div>
-    <div style="font-size:11px;margin-top:3px">變額萬能壽險 · 台幣甲型 · 商品說明書版</div>
+<div id="platform-skl-dali" style="border:1.5px solid #e2e8f0;border-radius:12px;overflow:hidden">
+  <div style="background:#be123c;padding:10px 14px;display:flex;justify-content:space-between;align-items:center">
+    <div style="color:white;font-weight:800;font-size:14px">超吉大利 <span style="font-size:11px;font-weight:400;opacity:0.85">— 新光人壽</span></div>
+    <span style="background:rgba(255,255,255,0.25);color:white;font-size:11px;padding:2px 8px;border-radius:8px">★ 第2年起免帳戶費</span>
   </div>
-  <div style="padding:12px 14px;font-size:12px;color:#475569;line-height:1.8">
-    <p style="margin-bottom:10px">以新臺幣收付，提供身故／喪葬費用、完全失能及祝壽給付。可連結台幣或美元計價標的；投資美元標的仍有匯率風險，不等於美元保單。不分紅，投資及配息均非保證。</p>
+  <div style="padding:10px 14px">
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:10px">
-      <div style="background:#f8fafc;border-radius:7px;padding:8px;font-size:11px"><div style="color:#64748b;font-weight:600">保費／帳戶管理費</div><b>保費費用：無<br>第1年0.17%／月，第2年起0%</b><div>帳戶費按當時帳戶價值計算</div></div>
-      <div style="background:#f8fafc;border-radius:7px;padding:8px;font-size:11px"><div style="color:#64748b;font-weight:600">行政管理費</div><b>100元／月</b><div>累積保費減累積部分提領達300萬元，免當月行政費</div></div>
-      <div style="background:#f8fafc;border-radius:7px;padding:8px;font-size:11px"><div style="color:#64748b;font-weight:600">解約／部分提領費</div><b>第1年7%／第2年5%<br>第3年3%～5%待確認<br>第4年3%／第5年起0%</b></div>
-      <div style="background:#f8fafc;border-radius:7px;padding:8px;font-size:11px"><div style="color:#64748b;font-weight:600">借款／標的轉換</div><b>借款上限：帳戶價值60%<br>每保單年度12次免費轉換</b><div>超過每次500元；借款利率本PDF未列固定數值</div></div>
+      <div style="background:#f8fafc;border-radius:7px;padding:7px;font-size:11px">
+        <div style="color:#64748b;margin-bottom:3px;font-weight:600">各年月費率</div>
+        <div style="font-weight:700;color:#1e293b">Y1:0.17% / Y2:0% / Y3:0% / Y4:0%</div>
+        <div style="font-size:10px;color:#f59e0b;margin-top:3px">行政費100元/月（淨累積保費300萬免收），保險成本另計</div>
+      </div>
+      <div style="background:#f8fafc;border-radius:7px;padding:7px;font-size:11px">
+        <div style="color:#64748b;margin-bottom:3px;font-weight:600">解約費</div>
+        <div style="font-weight:700;color:#1e293b">Y1:7% / Y2:5% / Y3:待確認 / Y4:3% / Y5:0%</div>
+        <div style="font-size:10px;color:#94a3b8;margin-top:3px">第3年說明書列3%及5%，待公司確認</div>
+      </div>
+      <div style="background:#f8fafc;border-radius:7px;padding:7px;font-size:11px">
+        <div style="color:#64748b;margin-bottom:3px;font-weight:600">貸款成數 / 利率</div>
+        <div style="font-weight:800;color:#0891b2">60%</div>
+        <div style="color:#64748b">依公司公告（說明書未列固定利率）</div>
+      </div>
+      <div style="background:#f8fafc;border-radius:7px;padding:7px;font-size:11px">
+        <div style="color:#64748b;margin-bottom:3px;font-weight:600">轉換</div>
+        <div style="font-weight:700;color:#7c3aed">T+1/T+2（每年12次免費）</div>
+      </div>
     </div>
-    <div id="dali-doc-notice" style="background:#fffbeb;border:1px solid #fde68a;border-radius:8px;padding:10px;margin-bottom:10px;color:#92400e">
+    <div style="font-size:12px;color:#475569;line-height:1.7;margin-bottom:8px">台幣甲型，首年帳戶管理費0.17%/月，第2年起免收。行政費及保險成本另計；累積保費扣除部分提領達300萬免行政費，第5年起解約費歸零。</div>
+    <div style="display:flex;flex-wrap:wrap;gap:4px"><span style="font-size:11px;background:#f1f5f9;border-radius:6px;padding:3px 8px;color:#334155;display:inline-block;margin:2px">✓ 第2年起免帳戶管理費</span><span style="font-size:11px;background:#f1f5f9;border-radius:6px;padding:3px 8px;color:#334155;display:inline-block;margin:2px">✓ 每年12次免費標的轉換</span><span style="font-size:11px;background:#f1f5f9;border-radius:6px;padding:3px 8px;color:#334155;display:inline-block;margin:2px">✓ 解約費5年後歸零</span></div>
+    <details id="dali-more-details" style="margin-top:8px;font-size:11px;color:#64748b;line-height:1.8">
+      <summary style="cursor:pointer">查看詳細條款與基金名單</summary>
+      <div style="padding-top:10px">    <div id="dali-doc-notice" style="background:#fffbeb;border:1px solid #fde68a;border-radius:8px;padding:10px;margin-bottom:10px;color:#92400e">
       <b>本份說明書有兩處內容差異</b>
       <p>① 第3年解約／部提費：PDF第8頁（內頁6）為3%，第17頁（內頁15）為5%。本頁保留差異，該年度只顯示估值區間，待公司確認。</p>
       <p>② 6%報酬範例首年帳戶費列0，但PDF第7及16頁的費用表均為每月0.17%。本頁依一致的費用表逐月扣費，不直接沿用有差異的範例結果。</p>
@@ -1860,6 +1880,9 @@ window.I2_FUND_CARDS = {"fetchedAt":"2026-12-25T05:29:43.725Z","funds":{"jpm":{"
     </details>
     <p style="font-size:10px;color:#64748b;margin-top:12px;border-top:1px solid #e2e8f0;padding-top:8px">資料來源：使用者提供之《超吉大利變額萬能壽險商品說明書》，115.10.27版，115.09.24商二廣字第0107號。檔案共732頁，內文標示729頁；上列頁次均指PDF頁碼。商品、費用及條款摘要主要見PDF第3～20頁，標的配置限制見第66頁，名單見第68～90頁。此版取代先前依受理規定／教育教材整理的雙幣別內容。</p>
     <p style="font-size:10px;color:#64748b;margin-top:6px">投資最大可能損失為全部本金，收益分配可能來自本金；非存款且不受存款保險保障，投資部分依說明書不受人身保險安定基金保障。實際權利義務、核保及投資標的費用依正式契約與公司文件；說明書差異須由保險公司確認。</p>
+
+      </div>
+    </details>
   </div>
 </div>
 </div>
@@ -4662,7 +4685,8 @@ function calcPlatform(){
         var cost=SklDali.monthlyCost({year:yr,age:entryAge+yr-1,sex:daliSex(),
           accountValue:principal,basic:basic,paidPremiums:principal,withdrawals:0});
         mFeeAmt=cost.account;adminFeeAmt=cost.admin;insuranceFeeAmt=cost.insurance;
-        setEl('plat-extra-skl-dali','行政'+cost.admin+'元＋保險成本'+cost.insurance.toFixed(2)+'元／月');
+        setEl('plat-extra-skl-dali','另計'+(cost.admin+cost.insurance).toFixed(2)+'元／月');
+        document.getElementById('plat-extra-skl-dali').title='行政費'+cost.admin+'元＋保險成本'+cost.insurance.toFixed(2)+'元／月';
       } catch(error){
         ['fee','n1','n2','pct'].forEach(function(field){setEl('plat-'+field+'-skl-dali','—');});
         setEl('plat-extra-skl-dali',error.message);return;
@@ -4679,7 +4703,8 @@ function calcPlatform(){
     setCol('plat-fee-'+p.id, feeColor);
     setEl('plat-n1-'+p.id, fmtN(net1));
     setCol('plat-n1-'+p.id, net1>=0?'#1e40af':'#dc2626');
-    setEl('plat-n2-'+p.id,p.id==='skl-dali'?'不套用輪替假設':fmtN(net2));
+    setEl('plat-n2-'+p.id,p.id==='skl-dali'?'—':fmtN(net2));
+    if(p.id==='skl-dali')document.getElementById('plat-n2-skl-dali').title='依一般轉換時點，不採全額輪替雙倍配息假設';
     setEl('plat-pct-'+p.id, feeRat1);
     setCol('plat-pct-'+p.id, parseFloat(feeRat1)>20?'#dc2626':parseFloat(feeRat1)>10?'#d97706':'#16a34a');
   });

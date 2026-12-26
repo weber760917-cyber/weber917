@@ -18,6 +18,7 @@
   }
   function applyPlatform(id){
     var active=id==='skl-dali';
+    el('wf-dali-settings').style.display=active?'block':'none';
     el('wf-age').max=active?'90':'80';
     document.querySelectorAll('.wf-inc-check,.wf-grw-check').forEach(function(input){
       var listed=!!D.links[input.value],note=input.parentElement.querySelector('[data-dali-fund-note]');
@@ -30,8 +31,8 @@
       }
       input.parentElement.style.opacity=active&&!listed?'.45':'';
       if(active){
-        if(!note){note=document.createElement('div');note.dataset.daliFundNote='';note.style.cssText='font-size:10px;line-height:1.5;color:#9f1239;margin-top:3px';input.nextElementSibling.appendChild(note);}
-        note.textContent=listed?'PDF '+D.links[input.value].code+' · '+D.links[input.value].risk:'本PDF未列入此級別';
+        if(!note){note=document.createElement('div');note.dataset.daliFundNote='';note.style.cssText='font-size:9px;line-height:1.5;color:#94a3b8;margin-top:3px';input.nextElementSibling.appendChild(note);}
+        note.textContent=listed?D.links[input.value].risk+' · '+D.links[input.value].code:'本商品未列入此級別';
       }else if(note)note.remove();
     });
     var rotation=el('wf-rotation');
@@ -45,7 +46,7 @@
     el('wf-dali-breakdown').style.display=active?'block':'none';
     el('wf-zero-scene').style.display=active?'block':'none';
     if(!active&&root._wfScene==='zero')root._wfScene='opt';
-    var labels=active?{opt:'6% 情境',neu:'2% 情境',zero:'0% 情境',pes:'-6% 情境'}:{opt:'📈 樂觀',neu:'📊 中立',pes:'📉 悲觀'};
+    var labels={opt:'📈 樂觀',neu:'📊 中立',zero:'0% 情境',pes:'📉 悲觀'};
     document.querySelectorAll('.wf-sc-btn').forEach(function(button){
       var key=button.dataset.s;if(labels[key])button.textContent=labels[key];
       var selected=key===(root._wfScene||'opt'),cfg=root._WF_SCENE_CFG&&root._WF_SCENE_CFG[root._wfScene||'opt'];
@@ -66,10 +67,10 @@
   }
   function breakdown(projection){
     var target=el('wf-dali-breakdown');
-    target.innerHTML='<div style="font-size:11px;font-weight:800;color:#9f1239;margin:10px 0 5px">超吉大利｜逐月扣費與帳戶估算</div>'
-      +'<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:10px"><thead><tr style="background:#fff1f2"><th>年期</th><th>累積保單費用</th><th>其中保險成本</th><th>帳戶／解約估值</th></tr></thead><tbody>'
+    target.innerHTML='<details style="font-size:10px;color:#64748b;line-height:1.7;margin-top:8px"><summary style="cursor:pointer">查看超吉大利費用明細</summary><div style="padding-top:6px">'
+      +'<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:10px"><thead><tr style="background:#f1f5f9"><th>年期</th><th>累積保單費用</th><th>其中保險成本</th><th>帳戶／解約估值</th></tr></thead><tbody>'
       +[5,10,20].map(function(year){var row=projection.snapshots[year];return '<tr><td style="padding:6px">'+year+'年</td><td>'+money(row.fees)+'</td><td>'+money(row.insurance)+'</td><td>'+money(row.income+row.growth)+'</td></tr>';}).join('')
-      +'</tbody></table></div><div style="font-size:10px;color:#64748b;line-height:1.7;margin-top:5px">先扣首月費用再配置；後續費用按帳戶比例扣除（試算假設）。年報酬採說明書情境 '+(projection.annualReturn*100)+'%，配息自帳戶領出、不再投入；配息及費用會減少本金。年化為帳戶加累積領回的簡化換算，未計領回時點。第5年後解約費為0；未計借款及未到期保險成本返還。按月模型不預測實際催告與停效日。</div>';
+      +'</tbody></table></div><div style="font-size:10px;color:#64748b;line-height:1.7;margin-top:5px">先扣首月費用再配置；後續費用按帳戶比例扣除（試算假設）。年報酬採說明書情境 '+(projection.annualReturn*100)+'%，配息自帳戶領出、不再投入；配息及費用會減少本金。年化為帳戶加累積領回的簡化換算，未計領回時點。第5年後解約費為0；未計借款及未到期保險成本返還。按月模型不預測實際催告與停效日。</div></div></details>';
   }
   async function openCatalog(details){
     if(!details.open)return;
